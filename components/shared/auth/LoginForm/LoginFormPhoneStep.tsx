@@ -83,7 +83,7 @@ export default function LoginFormPhoneStep({onSuccess}: Props){
                         </button>
                     }
                 </div>
-                {errMsg && <span className={cls.errorText}>{errMsg}</span>}
+                {errorMessage && <span className={cls.errorText} role='alert'>{errorMessage}</span>}
             </div>
             <Button 
                 type={'button'} 
