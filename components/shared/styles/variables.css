@@ -1,0 +1,28 @@
+:root {
+    --bg-secondary: #E3E5E2;
+    --bg-accent: #FC4C03;
+    --bg-white: #fff;
+    --bg-contrast: #202121;
+    --content-primary: #161717;
+    --content-secondary: rgba(133, 137, 136, 1);
+    --content-error: #E52E2E;
+    --content-success: #009466;
+    --bg-success: #D1F7D2;
+    --content-warning: #875724;
+    --bg-warning: #FDE4A6;
+    --content-process: #7232C9;
+    --bg-process: #E8DEFA;
+    --content-planned: #076AEB;
+    --bg-planned: #DCE9FA;
+
+    --chart-violet: #B467F7;
+    --chart-blue: #96B7F6;
+    --chart-green: #5BB77F;
+    --chart-red: #FF6767;
+
+    --font-title: "CoFo Weather", sans-serif;
+
+    --border-low: rgba(0, 0, 0, 0.16);
+    --border-full: #202121;
+
+}

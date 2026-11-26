@@ -1,0 +1,13 @@
+/* .loginPageContent{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+.loginPageContentBottom{
+    flex: 1 0 0;
+} */
+
+.loginPageContent{
+    width: 424px;
+}

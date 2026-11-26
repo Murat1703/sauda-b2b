@@ -1,0 +1,20 @@
+.authLayout{
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 64px);
+    padding: 32px 24px;
+}
+.authBotttom{
+    display: flex;
+    align-self: stretch;
+    justify-content: space-between;
+    font-size: 14px;
+    line-height: 16px;
+}
+.authWrapper{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}

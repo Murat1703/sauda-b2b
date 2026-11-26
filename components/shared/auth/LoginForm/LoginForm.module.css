@@ -1,0 +1,121 @@
+.loginForm{
+    display: flex;
+    padding: 48px 56px;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    border-radius: 24px;
+    background-color: var(--bg-white);
+    /* align-self: stretch; */
+}
+.logoWrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    gap: 15px;
+}
+.logoWrapper > button{
+    display: flex;
+    width: 24px;
+    height: 24px;
+    padding: 3.25px 2.125px 3.25px 2.12px;
+    justify-content: center;
+    align-items: center;
+}
+.logo{
+    flex: 1 0 0;
+    justify-content: center;
+    display: flex;
+    align-items: flex-end;
+    gap: 4.923px;
+    font-feature-settings: 'salt' on;
+    font-family: var(--font-title);
+    font-size: 27.077px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.logoCircle{
+    background: var(--bg-accent);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 32px;
+}
+.loginInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+    text-align: center;
+}
+.loginInfo > h3{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 120%; /* 28.8px */
+    letter-spacing: 0.317px;
+    font-family: var(--font-title);
+}
+.formActions{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.formActions > div{
+    align-self: stretch;
+}
+.phoneInputWrapper{
+    display: flex;
+    flex: 1 0 0;
+    font-size: 18px;
+    line-height: 24px;
+    position: relative;
+    align-items: center;
+    gap: 8px;
+}
+.phoneInputWrapper > input{
+    align-self: stretch;
+    padding: 0;
+    flex: 1 0 0;
+    border-radius: none!important;
+    border: none!important;
+}
+.phoneInputWrapper > span {
+    display: none;
+}
+.phoneInputWrapper:has(input:not(:placeholder-shown)) > input{
+    /* padding-left: 40px; */
+}
+.phoneInputWrapper > input:focus{
+    border: 2px solid var(--border-full);
+}
+.phoneInputWrapper:has(input:not(:placeholder-shown)) > span {
+    display: block;
+}
+.phoneInputWrapper{
+    padding: 12px;
+    border-radius: 17px;
+    border: 1px solid var(--border-low);
+}
+.phoneInputWrapper:focus-within {
+    border-color: 2px solid var(--border-full)!important;
+}
+.errorBorder{
+    border: 1px solid var(--content-error);
+}
+.error{
+    border: 1px solid var(--content-error)!important;
+}
+.errorText{
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-error);
+    display: block;
+    margin-top: 8px;
+}

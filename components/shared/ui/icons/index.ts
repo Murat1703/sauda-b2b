@@ -1,0 +1,82 @@
+export { default as LogoIcon } from "./LogoIcon";
+export { default as SearchIcon } from "./SearchIcon";
+export { default as MessageIcon } from "./MessageIcon";
+export { default as NotificationIcon } from "./NotificationIcon";
+export { default as SettingsIcon } from "./SettingsIcon";
+export { default as HomeIcon } from "./HomeIcon";
+export { default as ProvidersIcon } from "./ProvidersIcon";
+export { default as AnalyticsIcon } from "./AnalyticsIcon";
+export { default as ApprovalsIcon } from "./ApprovalsIcon";
+
+export { default as LeadsIcon } from "./LeadsIcon";
+export { default as DealsIcon } from "./DealsIcon";
+
+export { default as DeliveriesIcon } from "./DeliveriesIcon";
+export { default as InvoicesIcon } from "./InvoicesIcon";
+export { default as DocumentsIcon } from './DocumentsIcon'
+
+export { default as ObjectsIcon } from './ObjectsIcon'
+export { default as UsersIcon } from './UsersIcon'
+
+export {default as PlusIcon} from './PlusIcon'
+export {default as EditIcon} from './EditIcon'
+export {default as MoreIcon} from './MoreIcon'
+
+export {default as ApprovedIcon} from './ApprovedIcon'
+export {default as ShowMoreIcon} from './ShowMoreIcon'
+
+export {default as CompareIcon } from './CompareIcon'
+export {default as CloseIcon } from './CloseIcon'
+
+export {default as ArrowIcon } from './ArrowIcon'
+export {default as ClockIcon } from './ClockIcon'
+
+export {default as DeliveryIcon } from './DeliveryIcon'
+export {default as PaymentIcon } from './PaymentIcon'
+
+export {default as ViewIcon } from './ViewIcon'
+export {default as DownloadIcon } from './DownloadIcon'
+
+export {default as CancelIcon } from './CancelIcon'
+export {default as CommentIcon } from './CommentIcon'
+
+export {default as LikeIcon } from './LikeIcon'
+export {default as ResponsesIcon } from './ResponsesIcon'
+
+export {default as StarIcon } from './StarIcon'
+export {default as ShieldIcon } from './ShieldIcon'
+
+export {default as ArrowRight } from './ArrowRight'
+export {default as CheckIcon } from './CheckIcon'
+
+export {default as BackIcon } from './BackIcon'
+export {default as RemoveIcon } from './RemoveIcon'
+
+export {default as MenuIcon } from './MenuIcon'
+export {default as ExcelIcon } from './ExcelIcon'
+
+export {default as RemoveRowIcon } from './RemoveRowIcon'
+export {default as GreenApprovedIcon } from './GreenApprovedIcon'
+
+export {default as FilterNewIcon } from './FilterNewIcon'
+export {default as CalendarIcon } from './CalendarIcon'
+
+export {default as CheckStatusIcon } from './CheckStatusIcon'
+export {default as LeadsFilledIcon } from './LeadsFilledIcon'
+
+export {default as ApprovalsFilledIcon } from './ApprovalsFilledIcon'
+export {default as DealsFilledIcon } from './DealsFilledIcon'
+
+export {default as DeliveriesFilledIcon } from './DeliveriesFilledIcon'
+export {default as InvoicesFilledIcon } from './InvoicesFilledIcon'
+
+export {default as DocumentsFilledIcon } from './DocumentsFilledIcon'
+export {default as PrivateIcon } from './PrivateIcon'
+
+export {default as WhiteCheckIcon} from './WhiteCheckIcon'
+export {default as SandWatchesIcon} from './SandWatchesIcon'
+
+export {default as HandShakeIcon} from './HandShakeIcon'
+
+export {default as PhoneInputCloseIcon} from './PhoneInputCloseIcon'
+export {default as ArrowBackIcon} from './ArrowBackIcon'

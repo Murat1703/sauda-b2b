@@ -1,0 +1,26 @@
+.wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    padding: 0 64px;
+}
+.wrapper > input {
+    padding: 16px 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    font-family: var(--font-title);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 120%; 
+    text-align: center;
+}
+.wrapper > input:focus{
+    border: 2px solid var(--border-full)
+}
+.error > input{
+    border: 1px solid var(--content-error)
+}
