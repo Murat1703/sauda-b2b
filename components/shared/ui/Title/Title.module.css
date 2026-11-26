@@ -1,0 +1,30 @@
+.title{
+    font-weight: 700;
+    line-height: 120%; 
+    color: var(--content-primary);
+    font-family: var(--font-title);
+    align-self: stretch;
+}
+
+.sm {
+    font-size: 14px;
+}
+
+.md {
+    font-size: 18px;
+}
+
+.lg {
+    font-size: 24px;
+    letter-spacing: 0.317px;
+}
+
+.l{
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.xl {
+    font-size: 44px;
+    letter-spacing: -0.176px;
+}

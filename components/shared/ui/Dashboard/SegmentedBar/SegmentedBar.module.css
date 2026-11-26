@@ -1,0 +1,12 @@
+.segmentedBar{
+    display: flex;
+    height: 8px;
+    align-items: flex-start;
+    gap: 6px;
+    align-self: stretch;
+    border-radius: 12px;
+}
+.segmentedBar > span{
+    border-radius: 32px;
+    height: 100%;
+}

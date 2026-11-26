@@ -1,0 +1,74 @@
+.dashBoardBuyerWrapper{
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    flex: 1 0 0;
+}
+.dashBoardMetricsContent{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1 0 0;
+}
+.dashBoardMetricsContent:nth-child(2){
+    flex: none;
+    width: 360px;
+}
+.dashboardMetricsTop{
+    flex: 1 0 0;
+    display: flex;
+    align-self: stretch;
+    gap: 16px;
+    align-items: center;
+}
+.dashBoardMetricsContent > div > h3{
+    flex: 1 0 0;
+}
+
+.metricsGroup{
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch;
+}
+
+.metricsBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+}
+.metricsBox > span{
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 400;
+}
+.metricsBoxTitle{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.metricsBoxTitle > button{
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+.metricsCounts{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+}
+.newResponses{
+    color: var(--content-planned)!important;
+}
+.problem{
+    color: var(--content-error)!important
+}

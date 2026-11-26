@@ -1,0 +1,47 @@
+.barLegendsList{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+.barLegendsList > li{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.barLegendsList > li > div > span:nth-child(1){
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+.withoutResponses{
+    background: var(--chart-gray);
+}
+.withResponses{
+    background: var(--chart-blue);
+}
+.closedToday{
+    background: var(--chart-green);
+}
+.rejected{
+    background: var(--chart-red);
+}
+.barLegendsList > li > div{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.barLegendsList > li > div > span{
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.barLegendsList > li > span{
+    width: 38px;
+    text-align: right;
+    font-size: 14px;
+    line-height: 16px; /* 114.286% */
+
+}

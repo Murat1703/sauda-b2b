@@ -80,3 +80,15 @@ export {default as HandShakeIcon} from './HandShakeIcon'
 
 export {default as PhoneInputCloseIcon} from './PhoneInputCloseIcon'
 export {default as ArrowBackIcon} from './ArrowBackIcon'
+
+export {default as HomeIconFilled} from './HomeIconFilled'
+export {default as ObjectsFilledIcon} from './ObjectsFilledIcon'
+
+export {default as UsersFilledIcon} from './UsersFilledIcon'
+export {default as SettingsFilledIcon} from './SettingsFilledIcon'
+
+export {default as SuppliersFilledIcon} from './SuppliersFilledIcon'
+export {default as ChevronRightIcon} from './ChevronRightIcon'
+
+export {default as ChevronRightBlueIcon} from './ChevronRightBlueIcon'
+export {default as ChevronRightRedIcon} from './ChevronRightRedIcon'

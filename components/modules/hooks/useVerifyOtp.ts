@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { authApi } from '../api/auth.api';
+import { authApi } from '../auth/api/auth.api';
 import { getApiError } from '@/components/shared/api/errrors';
-import type { VerifyOtpRequest } from '../auth.types';
+import type { VerifyOtpRequest } from '../auth/auth.types';
 import { useAuthStore } from '@/stores/useAuthStore';
 
 export function useVerifyOtp() {

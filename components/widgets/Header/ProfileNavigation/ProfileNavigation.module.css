@@ -1,0 +1,25 @@
+.profileNav{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2px;
+}
+.profileNav > button{
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 48px;
+}
+.avatarBtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-low);
+    background: var(--bg-secondary-light);
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--content-secondary);
+}

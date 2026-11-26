@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useCurrentUser } from '@/components/modules/hooks/useCurrentUser';
 
 export default function AuthGuard({
     children
@@ -13,6 +14,8 @@ export default function AuthGuard({
 
     const accessToken = useAuthStore((state) => state.accessToken);
     const hasHydrated = useAuthStore((state) => state.hasHydrated);
+
+    useCurrentUser();
 
     useEffect(() => {
         if (hasHydrated && !accessToken) {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { authApi } from '../api/auth.api';
+import { authApi } from '../auth/api/auth.api';
 import { getApiError } from '@/components/shared/api/errrors';
 
 export function useSendOtp() {

@@ -1,0 +1,142 @@
+export type DashboardStatus = {
+    value: string;
+    label: string;
+};
+
+export type DashboardReference = {
+    id: number;
+    number: string;
+};
+
+export type BuyerRfqs = {
+    active: number;
+    on_approval: number;
+    new_responses: number;
+
+    breakdown: {
+        without_responses: number;
+        with_responses: number;
+        closed_today: number;
+        rejected: number;
+    };
+};
+
+export type BuyerDeals = {
+    active: number;
+    on_approval: number;
+    problem: number;
+
+    breakdown: {
+        awaiting_payment: number;
+        in_progress: number;
+        closed_today: number;
+        rejected: number;
+    };
+};
+
+export type BuyerToSign = {
+    rfqs: number;
+    deals: number;
+};
+
+export type DeliveryObject = {
+    id: number;
+    number: string;
+    type: string;
+    type_label: string;
+    name: string;
+    display_name: string;
+    city: string;
+    address: string;
+    map_url: string | null;
+    acceptance_hours: unknown;
+};
+
+export type DeliveryCounterparty = {
+    id: number;
+    number: string;
+    type: string;
+    name: string;
+    bin: string | null;
+    logo_url: string | null;
+    city: string;
+    rating: number | null;
+};
+
+export type DeliveryItem = {
+    id: number;
+    number: string;
+    type: DashboardStatus;
+    status: DashboardStatus;
+    planned_date: string;
+    time_from: string | null;
+    time_to: string | null;
+    actual_at: string | null;
+    is_overdue: boolean;
+    items_count: number;
+
+    object: DeliveryObject;
+    counterparty: DeliveryCounterparty;
+
+    deal: DashboardReference;
+    rfq: DashboardReference;
+
+    rating: number | null;
+    actions: unknown[];
+};
+
+export type BuyerDeliveriesToday = {
+    summary: {
+        in_transit: number;
+        planned: number;
+        accepted: number;
+        discrepancies: number;
+    };
+
+    items: DeliveryItem[];
+};
+
+export type BuyerDebt = {
+    summary: {
+        current: number;
+        issued: number;
+        overdue: number;
+    };
+
+    items: unknown[];
+};
+
+export type BudgetTrendItem = {
+    date: string;
+    savings_percent: number | null;
+};
+
+export type BuyerBudget = {
+    spent: number;
+    planned: number;
+    savings_percent: number;
+    trend: BudgetTrendItem[];
+};
+
+export type DashboardEvent = {
+    id: number;
+    type: string;
+    message: string;
+
+    subject: {
+        type: string;
+        id: number;
+    };
+
+    created_at: string;
+};
+
+export type BuyerDashboardResponse = {
+    rfqs: BuyerRfqs;
+    deals: BuyerDeals;
+    to_sign: BuyerToSign;
+    deliveries_today: BuyerDeliveriesToday;
+    debt: BuyerDebt;
+    budget: BuyerBudget;
+    events: DashboardEvent[];
+};

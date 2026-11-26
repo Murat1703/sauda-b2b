@@ -6,7 +6,7 @@ import Button from "../../ui/Button";
 import { Input } from "../../ui/Input";
 import { formatPhone, validatePhone } from '../../lib/phone/phone';
 import { PhoneInputCloseIcon } from '../../ui/icons';
-import { useSendOtp } from '@/components/modules/auth/hooks/useSendOtp';
+import { useSendOtp } from '@/components/modules/hooks/useSendOtp';
 
 type Props = {
     onSuccess: (phone: string) => void;

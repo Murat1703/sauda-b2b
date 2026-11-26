@@ -4,7 +4,7 @@
     --bg-white: #fff;
     --bg-contrast: #202121;
     --content-primary: #161717;
-    --content-secondary: rgba(133, 137, 136, 1);
+    --content-secondary: #858988;
     --content-error: #E52E2E;
     --content-success: #009466;
     --bg-success: #D1F7D2;
@@ -19,10 +19,14 @@
     --chart-blue: #96B7F6;
     --chart-green: #5BB77F;
     --chart-red: #FF6767;
+    --chart-gray: #DCDDE0;
 
     --font-title: "CoFo Weather", sans-serif;
 
     --border-low: rgba(0, 0, 0, 0.16);
     --border-full: #202121;
+    --border-thin: rgba(0, 0, 0, 0.07);
+
+    --bg-secondary-light: #EDEEEB;
 
 }

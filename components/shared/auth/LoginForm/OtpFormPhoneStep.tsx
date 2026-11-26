@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Button from '../../ui/Button';
 import OtpInput from '../OtpInput';
-import { useVerifyOtp } from '@/components/modules/auth/hooks/useVerifyOtp';
+import { useVerifyOtp } from '@/components/modules/hooks/useVerifyOtp';
 // import { verify } from 'crypto';
 // import { verifyOtpAction } from '@/components/modules/auth/actions';
 

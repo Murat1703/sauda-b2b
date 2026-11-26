@@ -1,10 +1,13 @@
-export const instant = false;
+import Dashboard from './_components/Dashboard';
+import cls from './DashboardPage.module.css'
+
+///export const instant = false;
 
 
-export default function Dashboard() {
+export default function DashboardPage() {
   return (
-    <div>
-        Дашборд
+    <div className={cls.dashBoardPage}>
+        <Dashboard/>
     </div>
   );
 }

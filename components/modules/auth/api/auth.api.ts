@@ -1,6 +1,7 @@
 // import 'server-only';
 import { api } from '@/components/shared/api/client';
 import type { SendOtpRequest, SendOtpResponse, VerifyOtpRequest, VerifyOtpResponse } from '../auth.types';
+import type { User } from '@/stores/useAuthStore';
 
 export const authApi = {
 
@@ -19,7 +20,13 @@ export const authApi = {
         );
 
         return data;
-    }
+    },
+
+    async getMe() {
+        const { data } = await api.get<User>('/procurement/me');
+
+        return data;
+    },
 
 
 
