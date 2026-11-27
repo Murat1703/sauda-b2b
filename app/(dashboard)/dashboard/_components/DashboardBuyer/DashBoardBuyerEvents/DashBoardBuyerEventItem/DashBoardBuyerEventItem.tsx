@@ -1,4 +1,5 @@
 import cls from './DashBoardBuyerEventItem.module.css'
+import { formatRelativeDate } from '@/components/shared/lib/date/formatRelativeDate';
 
 
 type EventSubject = {
@@ -25,7 +26,7 @@ export default function DashBoardBuyerEventItem({event}:eventProps){
             <div className={cls.eventContent}>
                 <span>{event.type}</span>
                 <span>{event.message}</span>
-                <span>{event.created_at}</span>
+                <span>{formatRelativeDate(event.created_at)}</span>
             </div>
         </div>
 

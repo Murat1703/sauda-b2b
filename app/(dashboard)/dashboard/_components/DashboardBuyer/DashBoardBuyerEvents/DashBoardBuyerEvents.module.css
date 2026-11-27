@@ -1,7 +1,31 @@
-.eventsList{
+/* .eventsList{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
     align-self: stretch;
+}
+. */
+.eventsWrapper {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+.eventsWrapper > h3{
+    flex: 0!important;
+}
+
+.eventsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.eventsList > * {
+    flex-shrink: 0;
 }
