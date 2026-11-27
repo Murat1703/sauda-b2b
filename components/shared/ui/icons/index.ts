@@ -98,3 +98,5 @@ export {default as EmailIconWhite} from './EmailIconWhite'
 
 export {default as FavoriteIcon} from './FavoriteIcon'
 export {default as NoteBookIcon} from './NoteBookIcon'
+
+export {default as RecommendedIcon} from './RecommendedIcon'

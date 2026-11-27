@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { suppliersApi } from '@/api/suppliers.api';
-import type { SupplierFilter, SuppliersResponse } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type { SupplierFilter, SuppliersResponse, SupplierFilters } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 
-export function useSuppliers(tab: SupplierFilter) {
+export function useSuppliers(tab: SupplierFilter, filters: SupplierFilters) {
     const [data, setData] = useState<SuppliersResponse | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
@@ -21,6 +21,7 @@ export function useSuppliers(tab: SupplierFilter) {
                 const response = await suppliersApi.getSuppliers({
                     tab,
                     page: 1,
+                    filters,
                     signal: controller.signal,
                 });
 
@@ -45,7 +46,7 @@ export function useSuppliers(tab: SupplierFilter) {
         fetchSuppliers();
 
         return () => controller.abort();
-    }, [tab]);
+    }, [tab, filters.recommended, filters.category_id, filters.region_id]);
 
     return { data, isLoading, error };
 }

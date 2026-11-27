@@ -35,3 +35,9 @@ export type SuppliersResponse = {
     total: number;
     tabs: SupplierTabs;
 };
+
+export type SupplierFilters = {
+    recommended: boolean;
+    category_id: number | null;
+    region_id: number | null;
+};

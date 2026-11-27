@@ -10,3 +10,8 @@
     align-items: flex-end;
     align-self: stretch;
 }
+.filtersButtons{
+    display: flex;
+    flex: 1 0 0;
+    gap: 8px;
+}

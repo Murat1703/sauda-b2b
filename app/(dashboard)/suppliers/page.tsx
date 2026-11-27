@@ -4,13 +4,16 @@ import Title from '@/components/shared/ui/Title';
 import cls from './SuppliersPage.module.css'
 import { Metadata } from 'next';
 import Button from '@/components/shared/ui/Button';
-import { EmailIconWhite } from '@/components/shared/ui/icons';
+import { EmailIconWhite, RecommendedIcon } from '@/components/shared/ui/icons';
 import PageContent from '@/components/shared/ui/PageContent';
 import { useQueryTab } from '@/components/modules/hooks/useQueryTab';
 import Tabs from '@/components/shared/ui/Tabs';
 import { tabs, supplierFilters } from './suppliers.config';
 import { useSuppliers } from '@/components/modules/hooks/useSuppliers';
 import SuppliersList from './_components/SuppliersList';
+import FiltersList from './_components/SupplierItem/_components/FiltersList';
+import FilterButton from '@/components/shared/ui/FilterButton';
+import { useSupplierFilters } from '@/components/modules/hooks/useSupplierFilters';
 
 // export const metadata: Metadata = {
 //   title: "Sauda B2B - Поставщики",
@@ -22,8 +25,10 @@ export default function Suppliers() {
         'all',
         supplierFilters,
     );
+    
+  const {filters, setFilter, resetFilters} = useSupplierFilters();
 
-  const { data, isLoading, error } = useSuppliers(activeTab);
+  const { data, isLoading, error } = useSuppliers(activeTab, filters);
   if (!data) return
 
   // console.log(data)
@@ -51,6 +56,30 @@ export default function Suppliers() {
               value={activeTab}
               onChange={setActiveTab}
           />
+          <FiltersList>
+            <div className={cls.filtersButtons}>
+              <FilterButton
+                active={filters.recommended}
+                onClick={() =>
+                    setFilter(
+                        'recommended',
+                        !filters.recommended
+                    )
+                }
+
+              >
+                <RecommendedIcon />
+                <span>Рекомендуемые</span>
+              </FilterButton>
+              <FilterButton>
+                <span>Категории</span>
+              </FilterButton>
+              <FilterButton>
+                <span>Регион</span>
+              </FilterButton>
+            </div>
+
+          </FiltersList>
           <SuppliersList suppliers={data.data}/>
         </PageContent>
     </div>

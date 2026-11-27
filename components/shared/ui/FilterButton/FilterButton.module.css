@@ -1,0 +1,8 @@
+.filterButton{
+    display: flex;
+    padding: 9px 12px 9px 10px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: var(--bg-white);
+}
