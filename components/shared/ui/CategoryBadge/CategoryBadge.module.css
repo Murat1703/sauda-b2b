@@ -1,0 +1,12 @@
+.badge{
+    display: flex;
+    padding: 2px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--bg-secondary-light);
+    color: var(--content-secondary);
+    font-size: 14px;
+    line-height: 16px;
+}

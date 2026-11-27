@@ -95,3 +95,6 @@ export {default as ChevronRightRedIcon} from './ChevronRightRedIcon'
 
 export {default as ChevronRightWhiteIcon} from './ChevronRightWhiteIcon'
 export {default as EmailIconWhite} from './EmailIconWhite'
+
+export {default as FavoriteIcon} from './FavoriteIcon'
+export {default as NoteBookIcon} from './NoteBookIcon'
