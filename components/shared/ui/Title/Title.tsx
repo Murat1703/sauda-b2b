@@ -15,7 +15,7 @@ export default function Title({
     className
 }: TitleProps){
     return(
-        <Tag className={`${cls.title} ${cls[size]} ${className}`}
+        <Tag className={`${cls.title} ${cls[size]} ${className ?? ""}`}
         >
             {children}
         </Tag>

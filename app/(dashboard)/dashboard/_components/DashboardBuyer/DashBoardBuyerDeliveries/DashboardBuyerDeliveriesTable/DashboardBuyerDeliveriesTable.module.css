@@ -1,0 +1,46 @@
+.tableWrapper{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+.table > thead{
+    height: 28px;
+    
+    background: var(--bg-secondary-light);
+}
+.table{
+    border-spacing: 0;
+    border-radius: 10px;
+}
+.table > thead > tr> th {
+    padding: 0 12px;
+    text-align: left;
+    font-size: 11px;
+    color: var(--content-secondary);
+    line-height: 12px;
+    letter-spacing: .44px;
+    text-transform: uppercase;
+} 
+.table > thead > tr> th:first-child{
+    width: 129px;
+    table-layout: fixed
+}
+.table > thead > tr> th{
+    flex: 1 0 0;
+}
+.table tbody tr{
+    height: 48px;
+
+}
+.table td{
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 400;
+}
+.actionButton{
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

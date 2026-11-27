@@ -1,0 +1,26 @@
+.dashboardDebtsMetricsWrapper{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.dashboardDebtsMetricsCounter{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1 0 0;
+}
+.dashboardDebtsMetricsWrapper > div > button{
+    width: 20px;
+    height: 20px;
+    padding: 2.606px 6.299px 2.606px 6.354px;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1/1;
+    display: flex;
+}
+.error{
+    color: var(--content-error);
+}

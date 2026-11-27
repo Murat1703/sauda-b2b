@@ -1,0 +1,34 @@
+.deliveriesWrapper > h3{
+    font-weight: 600;
+}
+.deliveriesMetricsWrapper{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.counterBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1 0 0;
+}
+.counterBox > h3{
+    font-weight: 500;
+}
+.counterBox > button{
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.counterBox > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.error > h3{
+    color: var(--content-error);
+}   

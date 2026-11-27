@@ -1,0 +1,3 @@
+import DashboardBuyerDeliveriesTable from "./DashboardBuyerDeliveriesTable";
+
+export default DashboardBuyerDeliveriesTable

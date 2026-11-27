@@ -1,5 +1,79 @@
-export default function DashBoardBuyerDeliveries(){
+import DashboardMetrics from "@/components/widgets/DashboardMetrics"
+import Title from "@/components/shared/ui/Title"
+import { formatShortDate } from "@/components/shared/lib/date/formatShortDate"
+import cls from './DashBoardBuyerDeliveries.module.css'
+import DashboardMetricsCounter from "@/components/widgets/DashboardMetrics/DashboardMetricsCounter"
+import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon"
+import DashboardBuyerDeliveriesTable from "./DashboardBuyerDeliveriesTable"
+
+type buyerDeliveries = {
+    summary: {
+        on_acceptance: number;
+        planned: number;
+        accepted: number;
+        discrepancies: number;
+    };
+    items: unknown[];
+}
+
+type buyerDeliveriesProps = {
+    deliveries: buyerDeliveries
+}
+
+export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesProps){
+    console.log(deliveries)
     return(
-        <div></div>
+        <DashboardMetrics className={cls.deliveriesWrapper}>
+            <Title as='h3' size='lg'>
+                Поставки на {formatShortDate()}, сегодня
+            </Title>
+            <div className={cls.deliveriesMetricsWrapper}>
+                <DashboardMetricsCounter>
+                    <div className={cls.counterBox}>
+                        <Title as="h3" size="lg">
+                            {deliveries.summary.on_acceptance}
+                        </Title>
+                        <span>В пути</span>
+                    </div>
+                    <button>
+                        <ChevronRightIcon />
+                    </button>
+                </DashboardMetricsCounter>
+                <DashboardMetricsCounter>
+                    <div className={cls.counterBox}>
+                        <Title as="h3" size="lg">
+                            {deliveries.summary.planned}
+                        </Title>
+                        <span>Запланировано</span>
+                    </div>
+                    <button>
+                        <ChevronRightIcon />
+                    </button>
+                </DashboardMetricsCounter>
+                <DashboardMetricsCounter>
+                    <div className={cls.counterBox}>
+                        <Title as="h3" size="lg">
+                            {deliveries.summary.accepted}
+                        </Title>
+                        <span>Принято</span>
+                    </div>
+                    <button>
+                        <ChevronRightIcon />
+                    </button>
+                </DashboardMetricsCounter>
+                <DashboardMetricsCounter >
+                    <div className={`${cls.counterBox} ${cls.error}`}>
+                        <Title as="h3" size="lg">
+                            {deliveries.summary.discrepancies}
+                        </Title>
+                        <span>Расхождения</span>
+                    </div>
+                    <button>
+                        <ChevronRightIcon />
+                    </button>
+                </DashboardMetricsCounter>
+            </div>
+            <DashboardBuyerDeliveriesTable items={deliveries?.items}/>
+        </DashboardMetrics>
     )
 }

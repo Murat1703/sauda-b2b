@@ -50,44 +50,44 @@ export default function DashBoardBuyerDeals({deals}: dealsProps){
     ];
 
     return(
-                    <DashboardMetrics>
-                        <Title as='h3' size='lg'>
-                            Сделки
+        <DashboardMetrics>
+            <Title as='h3' size='lg'>
+                Сделки
+            </Title>
+            <div className={cls.metricsGroup}>
+                <div className={cls.metricsBox}>
+                    <Title as="h2" size="l">
+                        {deals?.active}
+                    </Title>
+                    <span>Активные</span>
+                </div>
+                <div className={cls.metricsBox}>
+                    <div className={cls.metricsBoxTitle}>
+                        <Title as="h2" size="l">
+                            {deals?.on_approval}
                         </Title>
-                        <div className={cls.metricsGroup}>
-                            <div className={cls.metricsBox}>
-                                <Title as="h2" size="l">
-                                    {deals?.active}
-                                </Title>
-                                <span>Активные</span>
-                            </div>
-                            <div className={cls.metricsBox}>
-                                <div className={cls.metricsBoxTitle}>
-                                    <Title as="h2" size="l">
-                                        {deals?.on_approval}
-                                    </Title>
-                                    <button>
-                                        <ChevronRightIcon />
-                                    </button>
-                                </div>
-                                <span>На согласовании</span>
-                            </div>
-                            <div className={cls.metricsBox}>
-                                <div className={cls.metricsBoxTitle}>
-                                    <Title as="h2" size="l" className={cls.problem}>
-                                        {deals?.problem}
-                                    </Title>
-                                    <button>
-                                        <ChevronRightRedIcon />
-                                    </button>
-                                </div>
-                                <span>Проблемные</span>
-                            </div>
-                        </div>
-                        <div className={cls.metricsCounts}>
-                            <SegmentedBar segments={deals_segments}/>
-                            <SegmentedList segments={deals_segments} />
-                        </div>
-
-                    </DashboardMetrics>    )
+                        <button>
+                            <ChevronRightIcon />
+                        </button>
+                    </div>
+                    <span>На согласовании</span>
+                </div>
+                <div className={cls.metricsBox}>
+                    <div className={cls.metricsBoxTitle}>
+                        <Title as="h2" size="l" className={cls.problem}>
+                            {deals?.problem}
+                        </Title>
+                        <button>
+                            <ChevronRightRedIcon />
+                        </button>
+                    </div>
+                    <span>Проблемные</span>
+                </div>
+            </div>
+            <div className={cls.metricsCounts}>
+                <SegmentedBar segments={deals_segments}/>
+                <SegmentedList segments={deals_segments} />
+            </div>
+        </DashboardMetrics>    
+    )
 }
