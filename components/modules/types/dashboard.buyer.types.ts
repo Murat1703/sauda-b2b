@@ -8,17 +8,19 @@ export type DashboardReference = {
     number: string;
 };
 
+type BuyerBreakDown = {
+    without_responses: number;
+    with_responses: number;
+    closed_today: number;
+    rejected: number;
+
+}
+
 export type BuyerRfqs = {
     active: number;
     on_approval: number;
     new_responses: number;
-
-    breakdown: {
-        without_responses: number;
-        with_responses: number;
-        closed_today: number;
-        rejected: number;
-    };
+    breakdown: BuyerBreakDown
 };
 
 export type BuyerDeals = {
@@ -87,12 +89,11 @@ export type DeliveryItem = {
 
 export type BuyerDeliveriesToday = {
     summary: {
-        in_transit: number;
-        planned: number;
         accepted: number;
         discrepancies: number;
+        on_acceptance: number;
+        planned: number;
     };
-
     items: DeliveryItem[];
 };
 

@@ -5,47 +5,34 @@ import SegmentedBar from "@/components/shared/ui/Dashboard/SegmentedBar"
 import SegmentedList from "@/components/shared/ui/Dashboard/SegmentedList"
 import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon"
 import { ChevronRightBlueIcon } from "@/components/shared/ui/icons"
+import type{ BuyerRfqs } from "@/components/modules/types/dashboard.buyer.types"
 
 
-
-type rfqsBreakDown = {
-    without_responses: number;
-    with_responses: number;
-    closed_today: number;
-    rejected: number;
-}
-
-type rfqsMetrics = {
-    active: number;
-    breakdown: rfqsBreakDown;
-    new_responses: number;
-    on_approval: number;
-}
 
 type rfqsProps = {
-    data: rfqsMetrics | undefined
+    data: BuyerRfqs
 }
 export default function DashBoardBuyuerRfqs({data}: rfqsProps){
 
     const segments = [
         {
             label: 'С предложениями',
-            value: data?.breakdown?.with_responses,
+            value: data.breakdown.with_responses,
             color: '#96b7f6'
         },
         {
             label: 'Без предложений',
-            value: data?.breakdown?.without_responses,
+            value: data.breakdown.without_responses,
             color: '#dcdde0'
         },
         {
             label: 'Закрыто сегодня',
-            value: data?.breakdown?.closed_today,
+            value: data.breakdown.closed_today,
             color: '#5bb77f'
         },
         {
             label: 'Отклонено',
-            value: data?.breakdown?.rejected,
+            value: data.breakdown.rejected,
             color: '#ff6767'
         }
     ];

@@ -5,19 +5,20 @@ import cls from './DashBoardBuyerDeliveries.module.css'
 import DashboardMetricsCounter from "@/components/widgets/DashboardMetrics/DashboardMetricsCounter"
 import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon"
 import DashboardBuyerDeliveriesTable from "./DashboardBuyerDeliveriesTable"
+import { BuyerDeliveriesToday } from "@/components/modules/types/dashboard.buyer.types"
 
-type buyerDeliveries = {
-    summary: {
-        on_acceptance: number;
-        planned: number;
-        accepted: number;
-        discrepancies: number;
-    };
-    items: unknown[];
-}
+// type buyerDeliveries = {
+//     summary: {
+//         on_acceptance: number;
+//         planned: number;
+//         accepted: number;
+//         discrepancies: number;
+//     };
+//     items: unknown[];
+// }
 
 type buyerDeliveriesProps = {
-    deliveries: buyerDeliveries
+    deliveries: BuyerDeliveriesToday
 }
 
 export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesProps){

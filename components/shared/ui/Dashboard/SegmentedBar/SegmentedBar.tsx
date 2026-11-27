@@ -1,8 +1,8 @@
 import cls from './SegmentedBar.module.css'
 
 export type Segment = {
-    label: string | undefined;
-    value: number | undefined;
+    label: string;
+    value: number ;
     color: string;
 };
 

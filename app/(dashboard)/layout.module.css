@@ -9,10 +9,13 @@
     display: flex;
     gap: 32px;
     padding-right: 20px;
-    height: calc(100% - 60px);
+    height: calc(100% - 76px);
 }
 .content > main{
     flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     overflow-y: auto;
     padding-bottom: 52px;
 }

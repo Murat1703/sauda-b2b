@@ -12,8 +12,8 @@ import DashBoardBuyerEvents from "./DashBoardBuyerEvents";
 
 export default function DashboardBuyer(){
 
-    const { data, isLoading, error } = useBuyerDashboard();    
-    console.log(data)
+    const { data, isLoading, error } = useBuyerDashboard();  
+    if (!data) return null;  
 
     if (isLoading) return <span>Загрузка</span>
     if (error) return <span>{error}</span>
@@ -22,16 +22,16 @@ export default function DashboardBuyer(){
         <div className={cls.dashBoardBuyerWrapper}>
             <div className={cls.dashBoardMetricsContent}>
                 <div className={cls.dashboardMetricsTop}>
-                    <DashBoardBuyuerRfqs data={data?.rfqs}/>
-                    <DashBoardBuyerDeals deals={data?.deals}/>
+                    <DashBoardBuyuerRfqs data={data.rfqs}/>
+                    <DashBoardBuyerDeals deals={data.deals}/>
                 </div>
                 <DashBoardBuyerDeliveries deliveries={data.deliveries_today}/>
                 <DashboardDebts debts={data.debt}/>
             </div>
             <div className={cls.dashBoardMetricsContent}>
-                <DashBoardBuyerToSign toSign={data?.to_sign}/>
-                <DashBoardBuyerBudget budget={data?.budget}/>
-                <DashBoardBuyerEvents events={data?.events} />
+                <DashBoardBuyerToSign toSign={data.to_sign}/>
+                <DashBoardBuyerBudget budget={data.budget}/>
+                <DashBoardBuyerEvents events={data.events} />
             </div>
         </div>
     )

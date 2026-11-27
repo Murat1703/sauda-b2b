@@ -3,28 +3,18 @@ import cls from './DashBoardBuyerBudget.module.css'
 import Title from "@/components/shared/ui/Title";
 import { formatNumber } from "@/components/shared/lib/counts/formatNumber";
 import DashBoardBuyerSparkline from "./DashBoardBuyerSparkline";
+import { BuyerBudget } from "@/components/modules/types/dashboard.buyer.types";
 
 
 
-type savingPercentByDate = {
-    date: string;
-    savings_percent: number
-}
-
-type budget = {
-    planned: number;
-    savings_percent: number;
-    spent: number;
-    trend: savingPercentByDate[]
-}
 
 type budgetProps = {
-    budget:budget
+    budget:BuyerBudget
 }
 
 export default function DashBoardBuyerBudget({budget}:budgetProps){
     return(
-        <DashboardMetrics className={cls.dashBoardBuyerBudget}>
+        <DashboardMetrics className={`${cls.dashBoardBuyerBudget} ${cls.budgetWrapper}` }>
             <Title as="h3" size="lg">
                 Освоение бюджета
             </Title>

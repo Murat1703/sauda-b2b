@@ -2,8 +2,13 @@ import cls from './DashboardBuyerDebtsTable.module.css'
 import { ShowMoreIcon } from '@/components/shared/ui/icons'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
+import type { BuyerDebtItem } from '@/components/modules/types/dashboard.buyer.types'
 
-export default function DashboardBuyerDebtsTable({items}){
+type props = {
+    items: BuyerDebtItem[]
+}
+
+export default function DashboardBuyerDebtsTable({items}:props){
     return(
         <div className={cls.tableWrapper}>
             <table className={cls.table}>

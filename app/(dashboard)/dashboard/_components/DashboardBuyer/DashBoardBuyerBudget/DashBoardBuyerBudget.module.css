@@ -1,6 +1,12 @@
 .dashBoardBuyerBudget{
     gap: 20px;
 }
+.budgetWrapper{
+    flex: 0;
+}
+.budgetWrapper > h3{
+    flex: 0 !important;
+}
 .budgetRows{
     display: flex;
     padding-bottom: 20px;

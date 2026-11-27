@@ -1,7 +1,12 @@
 import { ShowMoreIcon } from '@/components/shared/ui/icons'
 import cls from './DashboardBuyerDeliveriesTable.module.css'
+import { DeliveryItem } from '@/components/modules/types/dashboard.buyer.types'
 
-export default function DashboardBuyerDeliveriesTable({items}){
+type props = {
+    items: DeliveryItem[]
+}
+
+export default function DashboardBuyerDeliveriesTable({items}:props){
     return(
         <div className={cls.tableWrapper}>
             <table className={cls.table}>
