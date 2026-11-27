@@ -1,0 +1,40 @@
+.status{
+    display: flex;
+    padding: 3px 6px;
+    /* justify-content: center; */
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+
+.success {
+    background: var(--bg-success);
+    color: var(--content-success);
+}
+
+.warning {
+    background: var(--bg-warning);
+    color: var(--content-warning)
+}
+
+.purple {
+    background: #E8DEFA;
+    color: #7232C9;
+}
+
+.info {
+    background: var(--bg-planned);
+    color: var(--content-planned);
+}
+
+.error {
+    background: var(--bg-error);
+    color: var(--content-error);
+}
+
+.neutral {
+    background: #F0F1F3;
+    color: #717680;
+}

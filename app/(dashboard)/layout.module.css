@@ -9,7 +9,31 @@
     display: flex;
     gap: 32px;
     padding-right: 20px;
+    height: calc(100% - 60px);
 }
 .content > main{
     flex: 1 0 0;
+    overflow-y: auto;
+    padding-bottom: 52px;
+}
+main::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+main::-webkit-scrollbar-thumb {
+    background: #D4D7DD;
+    border-radius: 10px;
+}
+
+main::-webkit-scrollbar-thumb:hover {
+    background: #A0A5AF;
+}
+
+main::-webkit-scrollbar-corner {
+    background: transparent;
 }

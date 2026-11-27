@@ -4,6 +4,8 @@ import Title from "@/components/shared/ui/Title";
 import DashboardMetricsCounter from "@/components/widgets/DashboardMetrics/DashboardMetricsCounter";
 import { formatNumber } from "@/components/shared/lib/counts/formatNumber";
 import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon";
+import DashboardBuyerDebtsTable from "./DashboardBuyerDebtsTable/DashboardBuyerDebtsTable";
+import type { BuyerDebt } from "@/components/modules/types/dashboard.buyer.types";
 
 type debtsSummary = {
     current: number;
@@ -17,7 +19,7 @@ type debtsMetrics = {
 }
 
 type debtsProps = {
-    debts: debtsMetrics
+    debts: BuyerDebt
 }
 
 export default function DashboardDebts({debts}: debtsProps){
@@ -59,6 +61,7 @@ export default function DashboardDebts({debts}: debtsProps){
                     </button>
                 </DashboardMetricsCounter>
             </div>
+            <DashboardBuyerDebtsTable items={debts.items}/>
         </DashboardMetrics>
     )
 }

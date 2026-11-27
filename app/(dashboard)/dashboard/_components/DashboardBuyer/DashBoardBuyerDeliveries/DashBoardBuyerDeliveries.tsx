@@ -21,7 +21,6 @@ type buyerDeliveriesProps = {
 }
 
 export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesProps){
-    console.log(deliveries)
     return(
         <DashboardMetrics className={cls.deliveriesWrapper}>
             <Title as='h3' size='lg'>

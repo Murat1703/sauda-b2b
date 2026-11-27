@@ -7,7 +7,7 @@ type dashboardMetricsProps = {
 
 export default function DashboardMetrics({className, children}:dashboardMetricsProps){
     return(
-        <div className={`${cls.dashboardMetricsWidget} ${className}`} >
+        <div className={`${cls.dashboardMetricsWidget} ${className ?? ''}`} >
             {children}
         </div>
     )

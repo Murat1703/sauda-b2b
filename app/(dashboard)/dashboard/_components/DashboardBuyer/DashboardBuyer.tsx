@@ -5,6 +5,9 @@ import DashBoardBuyerDeliveries from "./DashBoardBuyerDeliveries";
 import DashBoardBuyuerRfqs from "./DashBoardBuyerRfqs";
 import DashBoardBuyerDeals from "./DashBoardBuyerDeals";
 import DashboardDebts from "./DashboardBuyerDebts";
+import DashBoardBuyerToSign from "./DashBoardBuyerToSign";
+import DashBoardBuyerBudget from "./DashBoardBuyerBudget";
+import DashBoardBuyerEvents from "./DashBoardBuyerEvents";
 
 
 export default function DashboardBuyer(){
@@ -22,10 +25,14 @@ export default function DashboardBuyer(){
                     <DashBoardBuyuerRfqs data={data?.rfqs}/>
                     <DashBoardBuyerDeals deals={data?.deals}/>
                 </div>
-                <DashBoardBuyerDeliveries deliveries={data?.deliveries_today}/>
-                <DashboardDebts debts={data?.debt}/>
+                <DashBoardBuyerDeliveries deliveries={data.deliveries_today}/>
+                <DashboardDebts debts={data.debt}/>
             </div>
-            <div className={cls.dashBoardMetricsContent}></div>
+            <div className={cls.dashBoardMetricsContent}>
+                <DashBoardBuyerToSign toSign={data?.to_sign}/>
+                <DashBoardBuyerBudget budget={data?.budget}/>
+                <DashBoardBuyerEvents events={data?.events} />
+            </div>
         </div>
     )
 }

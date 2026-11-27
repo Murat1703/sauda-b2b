@@ -103,7 +103,35 @@ export type BuyerDebt = {
         overdue: number;
     };
 
-    items: unknown[];
+    items: BuyerDebtItem[];
+};
+
+export type BuyerDebtItem = {
+    id: number;
+    number: string;
+    stage: number;
+    trigger: DashboardStatus;
+    percent: number;
+    status: DashboardStatus;
+    is_overdue: boolean;
+    overdue_days: number;
+
+    counterparty: DeliveryCounterparty;
+    deal: DashboardReference;
+    rfq: DashboardReference;
+
+    invoice_number: string | null;
+    invoice_issued_at: string | null;
+    due_date: string | null;
+
+    amount: number;
+    paid_amount: number;
+    remaining: number;
+
+    paid_at: string | null;
+    created_at: string;
+
+    actions: unknown[];
 };
 
 export type BudgetTrendItem = {

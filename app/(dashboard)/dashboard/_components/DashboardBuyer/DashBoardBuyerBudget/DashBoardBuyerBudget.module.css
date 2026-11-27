@@ -1,0 +1,72 @@
+.dashBoardBuyerBudget{
+    gap: 20px;
+}
+.budgetRows{
+    display: flex;
+    padding-bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--border-thin);
+}
+.budgetRows > div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+.budgetRows > div > span:nth-child(1){
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.budgetRows > div:nth-child(1) > span:nth-child(2){
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 133.333% */
+    letter-spacing: -0.007px;
+    color: var(--content-success);
+}
+.budgetRows > div:nth-child(2) > span:nth-child(2){
+    font-size: 14px;
+    line-height: 16px;
+}
+.economyInfo{
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    align-self: stretch;
+}
+.economyInfo > div{
+    flex: 1 0 0;
+}
+.economyInfoCounters{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+.economyInfoCounters > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.economyChart{
+    flex-direction: column;
+    display: flex;
+    gap: 8px;
+    align-self: stretch;
+}
+.economyChart > div{
+    display: flex;
+    height: 36px;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.economyChart > span{
+    font-size: 12px;
+    line-height: 14px;
+    color: var(--content-secondary);
+}
