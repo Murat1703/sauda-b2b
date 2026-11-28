@@ -1,0 +1,17 @@
+.switcherBtn{
+    display: flex;
+}
+.switcherBtn > div{
+    display: flex;
+    width: 32px;
+    padding: 2px;
+    gap: 8px;
+    border-radius: 200px;
+    background: var(--bg-tertiary, #D2D3D1);
+}
+.switcherBtn > div  >span{
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-white);
+}

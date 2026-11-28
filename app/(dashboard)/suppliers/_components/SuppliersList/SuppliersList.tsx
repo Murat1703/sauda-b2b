@@ -3,11 +3,13 @@ import SupplierItem from '../SupplierItem'
 import cls from './SuppliersList.module.css'
 
 type suppliersProps = {
-    suppliers: Supplier[]
+    suppliers: Supplier[],
+    isLoading: boolean
 }
 
-export default function SuppliersList({suppliers}: suppliersProps){
+export default function SuppliersList({suppliers, isLoading}: suppliersProps){
     console.log('suppliers', suppliers)
+    if (isLoading) return <span>Загрузка....</span>
     return(
         <div className={cls.suppliersList}>
             {suppliers.map((supplier)=>(

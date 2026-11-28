@@ -48,11 +48,13 @@ a, span, p{
     font-family: inherit;
 }
 button, input{
-    margin: none;
-    background: none;
-    outline: none;
-    border: none;
-    font-family: inherit;
+  margin: none;
+  background: none;
+  outline: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
 button{
     cursor: pointer;

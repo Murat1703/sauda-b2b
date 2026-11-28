@@ -14,4 +14,49 @@
     display: flex;
     flex: 1 0 0;
     gap: 8px;
+    align-items: center;
+}
+.recommendedBtn{
+    display: flex;
+    align-items: center;
+}
+.filterSearch{
+    display: flex;
+    width: 378px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 14px;
+    background: var(--bg-white);
+}
+.filterSearchBy{
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low);
+}
+.iconWrapper{
+    width: 16px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.filterSearchInput{
+    display: flex;
+    flex: 1 0 0;
+}
+.filterSearchInput > input{
+    align-self: stretch;
+    width: 100%;
+}
+.filterSearchIcon{
+    width: 20px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }

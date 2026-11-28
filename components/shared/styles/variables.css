@@ -29,5 +29,7 @@
     --border-thin: rgba(0, 0, 0, 0.07);
 
     --bg-secondary-light: #EDEEEB;
-    --hover-low: rgba(32, 33, 33, 0.10)
+    --hover-low: rgba(32, 33, 33, 0.10);
+
+    --bg-tertiary: #D2D3D1;
 }

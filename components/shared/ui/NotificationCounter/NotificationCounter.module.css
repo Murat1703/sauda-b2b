@@ -1,0 +1,17 @@
+.notificationCounter{
+    display: flex;
+    height: 20px;
+    min-width: 20px;
+    padding: 4px;
+    border-radius: 50%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--bg-white);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 100% */
+    letter-spacing: -0.12px;
+    background: var(--bg-accent);
+}

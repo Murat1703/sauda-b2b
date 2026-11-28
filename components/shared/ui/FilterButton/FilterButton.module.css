@@ -6,3 +6,11 @@
     border-radius: 14px;
     background: var(--bg-white);
 }
+.filterButton > div{
+    width: 16px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

@@ -100,3 +100,6 @@ export {default as FavoriteIcon} from './FavoriteIcon'
 export {default as NoteBookIcon} from './NoteBookIcon'
 
 export {default as RecommendedIcon} from './RecommendedIcon'
+export {default as ChevronDropDownIcon} from './ChevronDropDownIcon'
+
+export {default as SearchOpacityIcon} from './SearchOpacityIcon'
