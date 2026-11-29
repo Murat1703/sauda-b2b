@@ -21,11 +21,11 @@ export default function ProfileNavigation(){
             <button></button>
             <button>
                 <MessageIcon />
-                {counter?.chats > 0 && <NotificationCounter count={counter?.chats} className={cls.profileNavCounter}/>}
+                {(counter?.chats ?? 0) > 0 && <NotificationCounter count={counter?.chats ?? 0} className={cls.profileNavCounter}/>}
             </button>
             <button>
                 <NotificationIcon />
-                {counter?.notifications > 0 && <NotificationCounter count={counter?.notifications} className={cls.profileNavCounter}/>}
+                {(counter?.notifications ?? 0) > 0 && <NotificationCounter count={counter?.notifications?? 0} className={cls.profileNavCounter}/>}
             </button>
             <button>
                 <SettingsIcon />

@@ -20,10 +20,10 @@ import Switcher from '@/components/shared/ui/Switcher';
 
 export default function SupplierPageContent(){
 
-    const { activeTab, setActiveTab } = useQueryTab(
+  const { activeTab, setActiveTab } = useQueryTab(
         'all',
         supplierFilters,
-    );
+  );
     
   const {filters, setFilter, resetFilters} = useSupplierFilters();
 

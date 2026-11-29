@@ -1,14 +1,22 @@
+'use client'
 import cls from './SupplierItem.module.css'
 import type { Supplier } from '../../suppliers.types'
-import { FavoriteIcon, NoteBookIcon, ShowMoreIcon, StarIcon } from '@/components/shared/ui/icons'
+import { FavoriteFilledIcon, FavoriteIcon, NoteBookIcon, ShowMoreIcon, StarIcon } from '@/components/shared/ui/icons'
 import Image from 'next/image'
 import CategoryBadge from '@/components/shared/ui/CategoryBadge'
+import { useState } from 'react';
+import { suppliersApi } from '@/api/suppliers.api'
+import { useSuppliers } from '@/components/modules/hooks/useSuppliers'
+import { useFavoriteSuppliers, useToggleFavorite } from '@/components/modules/hooks/useFavoritesSuppliers'
+
 
 type suppplierItemProps = {
     item: Supplier
 }
 
 export default function SupplierItem({item}: suppplierItemProps){
+    
+    const favorite = useFavoriteSuppliers(item.id, item.is_favorite)
     return(
         <div className={cls.supplierItem}>
             <div className={cls.supplierInfo}>
@@ -40,8 +48,11 @@ export default function SupplierItem({item}: suppplierItemProps){
                 </div>
             </div>
             <div className={cls.supplierItemActions}>
-                <button>
-                    <FavoriteIcon />
+                <button onClick={favorite.toggleFavorite} >
+                    {favorite.isFavorite ? 
+                        <FavoriteFilledIcon /> 
+                        : <FavoriteIcon />
+                    }
                 </button>
                 <button>
                     <NoteBookIcon />

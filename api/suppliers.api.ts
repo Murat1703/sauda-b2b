@@ -32,4 +32,16 @@ export const suppliersApi = {
 
         return data;
     },
+    async addSupplierToFavorite(supplierId: number) {
+        const response = await api.post(
+            `/procurement/suppliers/${supplierId}/favorite`
+        );
+        return response.data;
+    },
+    async deleteSuppliersFromFavorite(supplierId: number) {
+        const response = await api.delete(
+            `/procurement/suppliers/${supplierId}/favorite`
+        );
+        return response.data;
+    }
 };

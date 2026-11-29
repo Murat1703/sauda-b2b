@@ -1,4 +1,5 @@
 import type { Supplier } from '../../suppliers.types'
+import EmptyList from '../EmptyList'
 import SupplierItem from '../SupplierItem'
 import cls from './SuppliersList.module.css'
 
@@ -15,6 +16,7 @@ export default function SuppliersList({suppliers, isLoading}: suppliersProps){
             {suppliers.map((supplier)=>(
                 <SupplierItem key={supplier.id} item={supplier}/>
             ))}
+            {suppliers.length == 0 && <EmptyList />}
         </div>
     )
 }

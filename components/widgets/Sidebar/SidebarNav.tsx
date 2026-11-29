@@ -13,7 +13,6 @@ export default function SidebarNav() {
             {sidebarNavigation.map(item => {
                 const Icon = item.icon;
                 const FilledIcon = item.filledIcon
-
                 const isActive =
                     pathname === item.href ||
                     pathname.startsWith(`${item.href}/`);
