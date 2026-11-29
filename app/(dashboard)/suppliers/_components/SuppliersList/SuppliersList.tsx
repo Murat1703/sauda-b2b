@@ -9,8 +9,9 @@ type suppliersProps = {
 }
 
 export default function SuppliersList({suppliers, isLoading}: suppliersProps){
-    console.log('suppliers', suppliers)
+    
     if (isLoading) return <span>Загрузка....</span>
+
     return(
         <div className={cls.suppliersList}>
             {suppliers.map((supplier)=>(

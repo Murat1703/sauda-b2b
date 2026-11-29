@@ -1,0 +1,81 @@
+.supplierDrawerWrapper{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100dvh;
+    background: var(--border-low);
+}
+.suppplierDrawerInner{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: end;
+}
+.supplierDrawerInfo{
+    width: 840px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--bg-white);
+    box-shadow: 0 8px 8px 0 rgba(41, 45, 51, 0.04), 0 12px 28px 0 rgba(41, 45, 51, 0.12);
+    height: 100%;
+}
+.supplierDrawerHeader{
+    display: flex;
+    padding: 24px 24px 16px 24px;
+    align-items: center;
+    gap: 16px;
+    align-self: stretch;
+}
+.titleBlock{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.titleImgWrapper{
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    border-radius: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.titleImgWrapper > img{
+    width: 100%;
+    height: 100%;
+}
+.supplierDrawerHeader > button{
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    gap: 6px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.supplierDrawerFooter{
+    display: flex;
+    padding: 12px 24px 16px 24px;
+    justify-content: flex-end;
+    align-items: flex-end;
+    align-self: stretch;
+    gap: 10px;
+}
+.supplierDrawerFooterBtn{
+    background: var(--bg-secondary);
+    color: var(--content-primary);
+    font-size: 16px;
+    line-height: 22px;
+}
+.moreIcon{
+    padding: 10px;
+    background: transparent;
+}

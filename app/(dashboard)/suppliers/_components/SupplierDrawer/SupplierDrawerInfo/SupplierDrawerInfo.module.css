@@ -1,0 +1,152 @@
+
+.supplierDrawerInfo{
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.supplierDrawerInfoCounters{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.supplierInfoCounter{
+    display: flex;
+    padding: 16px 12px 16px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.supplierInfoCounter > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    gap: 6px;
+    flex: 1 0 0;
+
+}
+.supplierInfoCounter > div > div{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    align-self: stretch;
+}
+.supplierInfoCounter > div > span{
+    font-size: 14px;
+    line-height: 16px;
+    text-align: center;
+    margin: auto;
+}
+.supplierTablesInfo{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.suppliersTablesInfo > h4{
+    font-size: 20px;
+    line-height: 120%;
+    font-weight: 700;
+}
+.supplierTablesInfoRow{
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch;
+}
+.left{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 0 0;
+}
+.right{
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+}
+.infoTable{
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.tableHeader{
+    display: flex;
+    height: 32px;
+    padding: 0 8px;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+    border-radius: 10px 10px 0 0;
+    background: var(--bg-secondary-light, #EDEEEB);
+}
+.tableHeader > span{
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 109.091% */
+    letter-spacing: 0.44px;
+    text-transform: uppercase;
+    font-feature-settings: 'liga' off, 'clig' off;
+    color: var(--content-secondary);
+}
+.tableInfoBody{
+    display: flex;
+    padding: 0 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+.tableInfoBody > li{
+    display: flex;    
+    align-self: stretch;
+}
+.tableInfoBody > li > span:nth-child(1){
+    width: 160px;
+    color: var(--content-secondary);
+}
+.tableInfoBody > li > div{
+    flex: 1 0 0;
+    text-align: right;
+}
+.tableInfoBody > li > div > span{
+    position: relative;
+    margin-right: 10px;
+}
+.tableInfoBody > li > div > span:last-child{
+    margin-right: 0;
+}
+.tableInfoBody > li > div > span::after{
+    content: ',';
+    position: absolute;
+}
+.tableInfoBody > li > div > span:last-child::after{
+    display: none;
+}
+.tableInfoBody > li > span:nth-child(2),
+.tableInfoBody > li > div > span{
+    flex: 1 0 0;
+    text-align: right;
+}
+.tableInfoBodyCopyRow > span::after{
+    display: none;
+}
+.tableInfoBodyCopyRow > span{
+    margin-right: 0!important;
+}
+.tableInfoBodyCopyRow{
+    display: flex;
+    flex: 1 0 0;
+    align-items: center;
+    gap: 8px;
+}
+.tableInfoBodyCopyRow > button{
+    padding: 0;
+    margin: 0;
+}

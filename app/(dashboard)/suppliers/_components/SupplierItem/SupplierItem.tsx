@@ -4,20 +4,33 @@ import type { Supplier } from '../../suppliers.types'
 import { FavoriteFilledIcon, FavoriteIcon, NoteBookIcon, ShowMoreIcon, StarIcon } from '@/components/shared/ui/icons'
 import Image from 'next/image'
 import CategoryBadge from '@/components/shared/ui/CategoryBadge'
-import { useState } from 'react';
-import { suppliersApi } from '@/api/suppliers.api'
-import { useSuppliers } from '@/components/modules/hooks/useSuppliers'
-import { useFavoriteSuppliers, useToggleFavorite } from '@/components/modules/hooks/useFavoritesSuppliers'
-
+import { useFavoriteSuppliers } from '@/components/modules/hooks/useFavoritesSuppliers'
+import { useState } from 'react'
+import SupplierDrawer from '../SupplierDrawer/SupplierDrawer'
+import { useSupplier } from '@/components/modules/hooks/useSupplier'
+import { useDrawer } from '@/components/modules/hooks/useDrawer'
 
 type suppplierItemProps = {
     item: Supplier
 }
 
 export default function SupplierItem({item}: suppplierItemProps){
-    
+
+
+    const handleToOpenDrawer = (id:number) =>{
+        drawer.open(id)
+    }
+
+    const handleToCloseDrawer = () => {
+        drawer.close();
+    };
+
     const favorite = useFavoriteSuppliers(item.id, item.is_favorite)
+
+    const drawer = useDrawer();
+
     return(
+        <>
         <div className={cls.supplierItem}>
             <div className={cls.supplierInfo}>
                 <div className={cls.supplierInfoTitle}>
@@ -57,10 +70,13 @@ export default function SupplierItem({item}: suppplierItemProps){
                 <button>
                     <NoteBookIcon />
                 </button>
-                <button>
+                <button onClick={()=>handleToOpenDrawer(item.id)}>
                     <ShowMoreIcon />
                 </button>
             </div>
         </div>
+        {(drawer.id === item.id) && <SupplierDrawer onClose={handleToCloseDrawer} id={item.id}/>
+}
+        </>
     )
 }

@@ -104,3 +104,5 @@ export {default as ChevronDropDownIcon} from './ChevronDropDownIcon'
 
 export {default as SearchOpacityIcon} from './SearchOpacityIcon'
 export {default as FavoriteFilledIcon} from './FavoriteFilledIcon'
+
+export {default as CopyIcon} from './CopyIcon'

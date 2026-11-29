@@ -1,4 +1,5 @@
 export type SupplierFilter = 'all' | 'favorites' | 'blacklist';
+export type SupplierDrawerFilter  =  'about' | 'responses' | 'deals';
 
 export type SupplierCategory = {
     id: number;
@@ -24,6 +25,56 @@ export type Supplier = {
     notes_count: number;
     verification_status: string;
 };
+
+export type SupplierInfoStats = {
+    rating: number | null;
+    deals_count: number | null;
+    deals_amount: number | null;
+    disputes_count: number | null;
+}
+
+export type SupplierInfoRequisites ={
+    bin: string | null;
+    iban: string | null;
+    bank_name: string | null;
+    bik: string | null;
+    owner_name: string | null;
+}
+export type SupplierInfoContacts ={
+    phone: string | null;
+    whatsapp: string | null;
+    telegram: string | null;
+    email: string | null;
+    address: string | null;
+    map_url: string | null;
+    website: string | null;
+}
+
+export type SupplierInfo = {
+    id: number,
+    number: string,
+    type: string,
+    name: string,
+    bin: string | null, 
+    logo_url: string | null, 
+    city: string,
+    rating: number | null,
+    categories: SupplierCategory[],
+    delivery_regions: string[],
+    is_favorite: boolean,
+    is_blacklisted: boolean,
+    notes_count: number,
+    verification_status: string, 
+    stats: SupplierInfoStats,
+    registered_at: string,
+    days_on_platform: number,
+    has_own_delivery: boolean,
+    requisites: SupplierInfoRequisites,
+    contacts: SupplierInfoContacts,
+    about: string | null,
+    attachments: string[],
+    blacklist_reason: string | null
+}
 
 export type SupplierTabs = Record<SupplierFilter, number>;
 

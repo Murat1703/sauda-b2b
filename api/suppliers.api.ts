@@ -43,5 +43,25 @@ export const suppliersApi = {
             `/procurement/suppliers/${supplierId}/favorite`
         );
         return response.data;
+    },
+    async getSupplier(supplierId: number, signal?: AbortSignal){
+        const response = await api.get(
+            `/procurement/suppliers/${supplierId}`,
+            {signal}
+        );
+        return response.data;
+    },
+    async getSupplierResponses(supplierId: number, signal?: AbortSignal){
+        const response = await api.get(
+            `/procurement/suppliers/${supplierId}/responses`,
+            {signal}
+        );
+        return response.data;
+    },
+    async getSupplierDeals(supplierId: number){
+        const response = await api.get(
+            `/procurement/suppliers/${supplierId}/deals`
+        );
+        return response.data;
     }
 };

@@ -7,7 +7,6 @@ export const countersApi = {
             '/procurement/me/counters',
             { signal }
         );
-
         return data.counters;
     }
 }

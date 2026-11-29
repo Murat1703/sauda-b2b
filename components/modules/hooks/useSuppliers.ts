@@ -50,3 +50,38 @@ export function useSuppliers(tab: SupplierFilter, filters: SupplierFilters) {
 
     return { data, isLoading, error };
 }
+
+// 'use client';
+
+// import { useQuery } from '@tanstack/react-query';
+// import { suppliersApi } from '@/api/suppliers.api';
+// import { queryKeys } from '@/components/shared/lib/queryKeys';
+
+// import type {
+//     SupplierFilter,
+//     SupplierFilters,
+// } from '@/app/(dashboard)/suppliers/suppliers.types';
+
+// export function useSuppliers(
+//     tab: SupplierFilter,
+//     filters: SupplierFilters,
+//     page = 1
+// ) {
+//     return useQuery({
+//         queryKey: queryKeys.suppliers.list(
+//             tab,
+//             filters,
+//             page
+//         ),
+
+//         queryFn: ({ signal }) =>
+//             suppliersApi.getSuppliers({
+//                 tab,
+//                 filters,
+//                 page,
+//                 signal,
+//             }),
+
+//         staleTime: 60_000,
+//     });
+// }
