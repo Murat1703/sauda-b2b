@@ -8,14 +8,16 @@ import { useAuthStore } from '@/stores/useAuthStore'
 
 type props = {
     user: User,
-    onClose: () => void
+    onClose: () => void,
+    openProfileModal: ()=>void
 }
 
-export default function ProfileBuyer({user, onClose}:props){
+export default function ProfileBuyer({user, onClose, openProfileModal}:props){
 
     const ref = useRef<HTMLDivElement>(null);
     const logout = useAuthStore(state => state.logout)
     useClickOutside(ref, onClose);
+
 
     return(
         <div ref={ref} className={cls.profileBuyer}>
@@ -26,7 +28,7 @@ export default function ProfileBuyer({user, onClose}:props){
                 </div>
             </div>
             <div className={cls.profileBuyerActions}>
-                <button>
+                <button onClick={()=>openProfileModal()}>
                     <ProfileIcon />
                     <span>Мой профиль</span>
                 </button>

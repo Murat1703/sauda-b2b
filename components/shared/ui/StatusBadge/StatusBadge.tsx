@@ -14,6 +14,7 @@ const statusColors: Record<string, string> = {
     on_confirmation: 'success',
     selected: 'success',
     closed: 'success',
+    active: 'success',
 
     partially_accepted: 'warning',
     awaiting_payment: 'warning',

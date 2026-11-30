@@ -7,6 +7,7 @@ import { useCountersStore } from '@/stores/useCounterStore'
 import NotificationCounter from '@/components/shared/ui/NotificationCounter'
 import { useState } from 'react'
 import ProfileBuyer from '@/components/shared/ui/Profile_buyer'
+import ProfileModal from '@/components/shared/ui/Profile_buyer/ProfileModal'
 
 export default function ProfileNavigation(){
 
@@ -26,6 +27,15 @@ export default function ProfileNavigation(){
         setShowProfileMenu(false)
     }
 
+    const [showProfileModal, setShowProfileModal] = useState(false)
+ 
+    const handleShowProfileModal = () =>{
+        setShowProfileModal(true)
+    }
+    const handleCloseProfileModal = () =>{
+        setShowProfileModal(false)
+    }
+
     return(
         <nav className={cls.profileNav}>
             <button></button>
@@ -43,7 +53,10 @@ export default function ProfileNavigation(){
             <button className={cls.avatarBtn} onClick={handleShowProfileMenu}>
                 <span>{initials}</span>
             </button>
-                {showProfileMenu && user && <ProfileBuyer user={user } onClose={handleCloseProfileMenu}/>}
+                {showProfileMenu && user && <ProfileBuyer user={user } onClose={handleCloseProfileMenu} openProfileModal={handleShowProfileModal}/>}
+                {showProfileModal && user 
+                && <ProfileModal user={user} onClose={handleCloseProfileModal}/>
+                }
 
         </nav>
     )
