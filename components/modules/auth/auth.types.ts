@@ -22,3 +22,8 @@ export type UpdateProfilePayload = {
     last_name?: string;
     middle_name?: string | null;
 };
+
+export type Contacts = {
+    type: string,
+    value: string
+}

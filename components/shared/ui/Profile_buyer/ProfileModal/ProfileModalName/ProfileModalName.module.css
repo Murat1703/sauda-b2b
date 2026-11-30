@@ -1,0 +1,67 @@
+
+.mainInfoTitle{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+.mainInfoList{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+.mainInfoList > li{
+    display: flex;
+    height: 22px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+.mainInfoList > li > span:nth-child(1){
+    width: 160px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+    color: var(--content-secondary);
+}
+.mainInfoList > li >div{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.mainInfoList > li >div > span,
+.mainInfoList > li >div > input{
+    font-size: 14px;
+    line-height: 16px;
+    text-align: right;
+    color: var(--content-primary);
+    flex: 1 0 0;
+}
+.mainInfoList > li >div > input{
+    border: 1px solid var(--border-low);
+    border-radius:6px;
+    padding: 4px 2px;
+}
+.mainInfoList > li >div > button{
+    width: 16px;
+    height: 16px;
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contactsBtn{
+    display: flex;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 11px;
+    background: var(--Bg-Secondary, #E3E5E2);
+    font-size: 14px;
+    line-height: 16px;
+}

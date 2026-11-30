@@ -1,3 +1,4 @@
+import { Contacts } from '@/components/modules/auth/auth.types';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
@@ -25,7 +26,7 @@ export type Member = {
 
     all_objects: boolean;
     objects: unknown[];
-    contacts: unknown[];
+    contacts: Contacts[];
     created_at: string;
 };
 
