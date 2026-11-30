@@ -72,10 +72,31 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.supplierInfoCompany > span:nth-child(1){
+.supplierInfoCompany > div > span:nth-child(1){
     font-size: 14px;
     line-height: 16px;
     color: var(--content-secondary);
+}
+.supplierInfoCompany > div{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.favorite, .blackList{
+    display: flex;
+    padding: 2px 6px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 16px;
+    background: var(--bg-success);
+    border-radius: 6px;
+    color: var(--content-success);
+}
+.blackList{
+    background: #E52E2E;
+    color: var(--bg-white);
 }
 .supplierInfoCompany > span:nth-child(2){
     color: var(--content-primary);

@@ -106,3 +106,4 @@ export {default as SearchOpacityIcon} from './SearchOpacityIcon'
 export {default as FavoriteFilledIcon} from './FavoriteFilledIcon'
 
 export {default as CopyIcon} from './CopyIcon'
+export {default as ProfileIcon} from './ProfileIcon'

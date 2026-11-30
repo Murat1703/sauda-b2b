@@ -5,7 +5,8 @@ import cls from './ProfileNavigation.module.css'
 import { useAuthStore } from '@/stores/useAuthStore'
 import { useCountersStore } from '@/stores/useCounterStore'
 import NotificationCounter from '@/components/shared/ui/NotificationCounter'
-import { countReset } from 'console'
+import { useState } from 'react'
+import ProfileBuyer from '@/components/shared/ui/Profile_buyer'
 
 export default function ProfileNavigation(){
 
@@ -14,7 +15,16 @@ export default function ProfileNavigation(){
     const counter = useCountersStore(state => state.counters);
 
     const initials = `${user?.member?.first_name?.[0] ?? ''}${user?.member?.last_name?.[0] ?? ''}`.toUpperCase()
-    console.log('initials', initials)
+
+    const [showProfileMenu, setShowProfileMenu] = useState(false)
+
+    const handleShowProfileMenu = () =>{
+        setShowProfileMenu(true)
+    }
+
+    const handleCloseProfileMenu = () =>{
+        setShowProfileMenu(false)
+    }
 
     return(
         <nav className={cls.profileNav}>
@@ -30,9 +40,11 @@ export default function ProfileNavigation(){
             <button>
                 <SettingsIcon />
             </button>
-            <button className={cls.avatarBtn}>
+            <button className={cls.avatarBtn} onClick={handleShowProfileMenu}>
                 <span>{initials}</span>
             </button>
+                {showProfileMenu && user && <ProfileBuyer user={user } onClose={handleCloseProfileMenu}/>}
+
         </nav>
     )
 }
