@@ -1,6 +1,6 @@
 // import 'server-only';
 import { api } from '@/components/shared/api/client';
-import type { SendOtpRequest, SendOtpResponse, VerifyOtpRequest, VerifyOtpResponse } from '../auth.types';
+import type { Contacts, SendOtpRequest, SendOtpResponse, VerifyOtpRequest, VerifyOtpResponse } from '../auth.types';
 import type { User } from '@/stores/useAuthStore';
 import type { UpdateProfilePayload } from '../auth.types';
 
@@ -34,7 +34,22 @@ export const authApi = {
             payload
         );
         return data;
+    },
+
+    async addContact(payload: Contacts){
+        const {data} = await api.post(
+            '/procurement/me/contacts',
+            payload
+        )
+        return data
+    },
+    async deleteContact(id: number){
+        const {data} = await api.delete(
+            `/procurement/me/contacts/${id}`
+        )
+        return data
     }
+
 
 
 

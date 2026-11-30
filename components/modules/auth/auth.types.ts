@@ -27,3 +27,7 @@ export type Contacts = {
     type: string,
     value: string
 }
+
+export type ContactsResponse =  Contacts &{
+    id: number,
+}

@@ -74,3 +74,18 @@
     font-size: 14px;
     line-height: 16px;
 }
+.contactTypes{
+    display: flex;
+    width: 160px!important;
+    flex-direction: column;
+    align-items: flex-start!important;
+}
+.contactTypes > div{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.contactTypes > select{
+    padding: 4px 2px;
+    align-self: stretch;
+}

@@ -110,3 +110,6 @@ export {default as ProfileIcon} from './ProfileIcon'
 
 export {default as PlusFilledIcon} from './PlusFilledIcon'
 export {default as CheckFilledIcon} from './CheckFilledIcon'
+
+
+export {default as DeleteIcon} from './DeleteIcon'
