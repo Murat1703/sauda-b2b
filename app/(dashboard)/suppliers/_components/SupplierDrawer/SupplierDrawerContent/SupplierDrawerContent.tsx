@@ -9,6 +9,7 @@ import { SupplierCategory, SupplierInfo } from '../../../suppliers.types';
 import CategoryBadge from '@/components/shared/ui/CategoryBadge';
 import { act } from 'react';
 import SupplierDrawerResponses from '../SupplierDrawerResponses';
+import SupplierDrawerDeals from '../SupplierDrawerDeals';
 
 type props = {
     id: number, 
@@ -25,7 +26,7 @@ export default function SupplierDrawerContent({id, data}:props){
 
 
     return(
-        <div className={`${cls.supplierDrawerContent} ${activeTab=='responses' ? cls.responsesDrawerContent: ''}`}>
+        <div className={`${cls.supplierDrawerContent} ${(activeTab=='responses'  || activeTab=='deals')? cls.responsesDrawerContent: ''}`}>
             <Tabs 
                 items={supplierDrawerTabs}
                 value={activeTab}
@@ -33,6 +34,7 @@ export default function SupplierDrawerContent({id, data}:props){
             />
             {activeTab == 'info' && <SupplierDrawerInfo id={id}/>}
             {activeTab == 'responses' && <SupplierDrawerResponses id={id}/>}
+            {activeTab == 'deals' && <SupplierDrawerDeals id={id}/>}
             <div className={cls.supplierDrawerInfoItem}>
                 <Title as='h4' size='md'>
                     Категории

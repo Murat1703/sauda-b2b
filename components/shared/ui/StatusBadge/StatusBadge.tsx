@@ -13,6 +13,7 @@ const statusColors: Record<string, string> = {
     approved: 'success',
     on_confirmation: 'success',
     selected: 'success',
+    closed: 'success',
 
     partially_accepted: 'warning',
     awaiting_payment: 'warning',
@@ -22,6 +23,7 @@ const statusColors: Record<string, string> = {
     in_transit: 'purple',
     sent_to_payment: 'purple',
     submitted: 'purple',
+    supplier_confirmation: 'purple',
 
     planned: 'info',
     invoiced: 'info',

@@ -23,6 +23,10 @@ export default function SupplierDrawerResponses({id}:props){
                     Активные
                 </Title>
                 <ul className={cls.list}>
+                    {data?.data.filter(item=>item.status.value !== 'rejected').length == 0 &&
+                    <p>
+                        Нет данных для отображения
+                    </p>}
                     {data?.data
                     .filter(item => item.status.value!=='rejected')
                     .map((item)=>(
@@ -51,6 +55,10 @@ export default function SupplierDrawerResponses({id}:props){
                     Архивные
                 </Title>
                 <ul className={cls.list}>
+                    {data?.data.filter(item=>item.status.value == 'rejected').length == 0 &&
+                    <p>
+                        Нет данных для отображения
+                    </p>}
                     {data?.data
                     .filter(item => item.status.value=='rejected')
                     .map((item)=>(

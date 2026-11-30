@@ -3,7 +3,7 @@ import type{ SupplierInfo } from '../../suppliers.types';
 import cls from './SupplierDrawer.module.css'
 import { useSupplier } from '@/components/modules/hooks/useSupplier';
 import Image from 'next/image';
-import { CloseIcon, FavoriteIcon, MessageIcon, MoreIcon, NoteBookIcon } from '@/components/shared/ui/icons';
+import { CloseIcon, FavoriteFilledIcon, FavoriteIcon, MessageIcon, MoreIcon, NoteBookIcon } from '@/components/shared/ui/icons';
 import SupplierDrawerContent from './SupplierDrawerContent';
 import Button from '@/components/shared/ui/Button';
 
@@ -19,10 +19,10 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
         data, isLoading, error
     } = useSupplier(id)
 
-    if (isLoading) return <span>Загрузка...</span>
+    if (isLoading) return 
     if (error) return <span>{error?.message}</span>
 
-    console.log(data)
+    console.log('SupplierDrawer data', data)
     return(
         <div className={cls.supplierDrawerWrapper} onClick={onClose}>
             <div className={cls.suppplierDrawerInner}>
@@ -47,12 +47,17 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                             <span>Написать</span>
                         </Button>
                         <Button className={cls.supplierDrawerFooterBtn}>
-                            <FavoriteIcon />
-                            <span>В избранное</span>
+                            {data?.supplier.is_favorite == true ?
+                            <FavoriteFilledIcon/> :<FavoriteIcon />}
+                            
+                            <span>
+                                {data?.supplier.is_favorite == true ?
+                                'В избранном': 'В избранное'}
+                            </span>
                         </Button>
                         <Button className={cls.supplierDrawerFooterBtn}>
                             <NoteBookIcon />
-                            <span>В избранное</span>
+                            <span>Мои заметки</span>
                         </Button>
                         <Button className={`${cls.moreIcon}`}>
                             <MoreIcon />

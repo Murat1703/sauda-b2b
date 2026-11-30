@@ -5,9 +5,7 @@ import { FavoriteFilledIcon, FavoriteIcon, NoteBookIcon, ShowMoreIcon, StarIcon 
 import Image from 'next/image'
 import CategoryBadge from '@/components/shared/ui/CategoryBadge'
 import { useFavoriteSuppliers } from '@/components/modules/hooks/useFavoritesSuppliers'
-import { useState } from 'react'
 import SupplierDrawer from '../SupplierDrawer/SupplierDrawer'
-import { useSupplier } from '@/components/modules/hooks/useSupplier'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
 
 type suppplierItemProps = {
