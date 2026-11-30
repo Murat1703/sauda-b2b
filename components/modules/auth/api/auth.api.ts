@@ -43,6 +43,13 @@ export const authApi = {
         )
         return data
     },
+    async updateContact(id: number, payload: Contacts){
+        const {data} = await api.patch(
+            `/procurement/me/contacts/${id}`, 
+            payload
+        )
+        return data
+    },
     async deleteContact(id: number){
         const {data} = await api.delete(
             `/procurement/me/contacts/${id}`

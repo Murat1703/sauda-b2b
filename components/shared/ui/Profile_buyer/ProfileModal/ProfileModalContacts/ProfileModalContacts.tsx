@@ -14,7 +14,7 @@ type props = {
 
 export default function ProfileModalContacts ({user}: props){
 
-    const {addContact, deleteContact, isLoading, error}= useProfileContacts();
+    const {addContact, deleteContact, updateContact, isLoading, error}= useProfileContacts();
 
     const [isAdd, setIsAdd] = useState(false)
 
@@ -36,6 +36,23 @@ export default function ProfileModalContacts ({user}: props){
             type:"",
             value: ""
         })
+    }
+
+    const [showSave, setShowSave] = useState(false)
+
+    const [updateData, setUpdateData] = useState<Contacts>({
+        type: "",
+        value: ""
+    })
+
+    const [updateId, setUpdateId] = useState(0);
+
+    const handleUpdateContact = (id:number) =>{
+        setUpdateId(id)
+    }
+
+    const handleDeleteContact = (id:number)=>{
+        deleteContact(id)
     }
 
     return(
@@ -66,15 +83,48 @@ export default function ProfileModalContacts ({user}: props){
                     </div>
                 </li>
                 {user.member.contacts.length >0 && 
-                    user.member.contacts.map((contact, index)=>(
+                    user.member.contacts.map((item, index)=>(
                     <li key={index}>
-                        <span>{contact.type == "phone" ? "Телефон" : "Email"}</span>
+                        {(updateId === item.id) && 
+                        <div className={cls.contactTypes}>
+                            <select name="updateContact" id="updateContact"
+                                value={updateData.type}
+                                onChange={e => setUpdateData(prev => ({
+                                    ...prev,
+                                    type: e.target.value
+                                }))}
+                            >
+                                <option value="phone" >Телефон</option>
+                                <option value="email">Email</option>
+                            </select>
+                        </div>
+                        }
+                        { updateId!==item.id && <span>{item.type == "phone" ? "Телефон" : "Email"}</span>}
                         <div>
-                            <span>{contact.value}</span>
-                            <button>
+                            {(item.id==updateId) && <input
+                                value={updateData.value}
+                                onChange={(e)=>setUpdateData(prev=>({...prev, value: e.target.value}))}
+                            />}
+                            {(showSave == true && item.id==updateId) && 
+                            <button onClick={()=>{setShowSave(false);
+                            setUpdateId(0)
+                            updateContact(item.id, updateData)}}>
+                                <CheckFiledIcon/>    
+                            </button>
+                            }
+                            {(updateId!==item.id) &&<span>{item.value}</span>}
+                            {(showSave !== true ) &&
+                            <button onClick={()=>{handleUpdateContact(item.id);
+                            setUpdateData({
+                                type: item.type,
+                                value: item.value
+                            })
+                            setShowSave(true)
+                            }}>
                                 <EditIcon />
                             </button>
-                            <button onClick={deleteContact(contact.id)}>
+                            }
+                            <button onClick={()=>handleDeleteContact(item.id)}>
                                 <DeleteIcon />
                             </button>
                         </div>

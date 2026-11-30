@@ -13,7 +13,6 @@ export function useProfileContacts() {
 
     const setUser = useAuthStore(state => state.setUser);
 
-
     const addContact = async (
         payload: Contacts
     ) => {
@@ -38,8 +37,29 @@ export function useProfileContacts() {
         }
     };
 
+    const updateContact = async(id:number, payload: Contacts ) =>{
+        setIsLoading(true);
+        setError('');
 
-    const deleteContact = (id: number) => async()=>{
+        try {
+            await authApi.updateContact(id, payload);
+
+            const updatedUser = await authApi.getMe();
+            setUser(updatedUser);
+
+            return updatedUser;
+
+        } catch (err) {
+            setError(getApiError(err));
+
+            throw err;
+
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const deleteContact = async(id: number) => {
         setIsLoading(true);
         setError("");
         try{
@@ -60,19 +80,10 @@ export function useProfileContacts() {
     };
 
 
-
-
-    // const updateContact = (id: number, value: string) => {
-    //     return execute(() =>
-    //         authApi.updateContact(id, { value })
-    //     );
-    // };
-
-
     return {
         addContact,
         deleteContact,
-        // updateContact,
+        updateContact,
         isLoading,
         error
     };
