@@ -107,3 +107,6 @@ export {default as FavoriteFilledIcon} from './FavoriteFilledIcon'
 
 export {default as CopyIcon} from './CopyIcon'
 export {default as ProfileIcon} from './ProfileIcon'
+
+export {default as PlusFilledIcon} from './PlusFilledIcon'
+export {default as CheckFilledIcon} from './CheckFilledIcon'

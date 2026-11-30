@@ -16,3 +16,9 @@ export type VerifyOtpResponse = {
     access_token: string;
     next_step: string;
 };
+
+export type UpdateProfilePayload = {
+    first_name?: string;
+    last_name?: string;
+    middle_name?: string | null;
+};

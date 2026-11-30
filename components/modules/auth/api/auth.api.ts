@@ -2,6 +2,7 @@
 import { api } from '@/components/shared/api/client';
 import type { SendOtpRequest, SendOtpResponse, VerifyOtpRequest, VerifyOtpResponse } from '../auth.types';
 import type { User } from '@/stores/useAuthStore';
+import type { UpdateProfilePayload } from '../auth.types';
 
 export const authApi = {
 
@@ -24,9 +25,17 @@ export const authApi = {
 
     async getMe() {
         const { data } = await api.get<User>('/procurement/me');
-
         return data;
     },
+
+    async updateProfile(payload: UpdateProfilePayload) {
+        const { data } = await api.patch(
+            '/procurement/me/profile',
+            payload
+        );
+
+        return data;
+    }
 
 
 

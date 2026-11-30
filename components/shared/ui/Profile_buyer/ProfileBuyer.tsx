@@ -28,7 +28,7 @@ export default function ProfileBuyer({user, onClose, openProfileModal}:props){
                 </div>
             </div>
             <div className={cls.profileBuyerActions}>
-                <button onClick={()=>openProfileModal()}>
+                <button onClick={()=>{openProfileModal(); onClose()}}>
                     <ProfileIcon />
                     <span>Мой профиль</span>
                 </button>
