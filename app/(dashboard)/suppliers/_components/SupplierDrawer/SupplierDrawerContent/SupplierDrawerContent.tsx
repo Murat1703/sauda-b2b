@@ -25,7 +25,7 @@ export default function SupplierDrawerContent({id, data}:props){
 
 
     return(
-        <div className={cls.supplierDrawerContent}>
+        <div className={`${cls.supplierDrawerContent} ${activeTab=='responses' ? cls.responsesDrawerContent: ''}`}>
             <Tabs 
                 items={supplierDrawerTabs}
                 value={activeTab}

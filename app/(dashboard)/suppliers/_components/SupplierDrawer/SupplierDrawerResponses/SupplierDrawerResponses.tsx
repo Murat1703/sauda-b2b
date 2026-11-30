@@ -3,6 +3,7 @@ import { useSupplierResponses } from '@/components/modules/hooks/useSupplierResp
 import cls from './SupplierDrawerResponses.module.css'
 import Title from '@/components/shared/ui/Title'
 import { ShowMoreIcon } from '@/components/shared/ui/icons'
+import StatusBadge from '@/components/shared/ui/StatusBadge'
 
 type props = {
     id: number
@@ -22,7 +23,9 @@ export default function SupplierDrawerResponses({id}:props){
                     Активные
                 </Title>
                 <ul className={cls.list}>
-                    {data?.data.map((item)=>(
+                    {data?.data
+                    .filter(item => item.status.value!=='rejected')
+                    .map((item)=>(
                         <li key={item.id} className={cls.listItem}>
                             <div className={cls.listItemTitle}>
                                 <div className={cls.listItemTitleContent}>
@@ -33,7 +36,9 @@ export default function SupplierDrawerResponses({id}:props){
                                     <span>{item.rfq.title}</span>
                                 </div>
                             </div>
-                            <div className={cls.listItemStatus}></div>
+                            <div className={cls.listItemStatus}>
+                                <StatusBadge status={item.status}/>
+                            </div>
                             <button>
                                 <ShowMoreIcon />
                             </button>
@@ -45,7 +50,29 @@ export default function SupplierDrawerResponses({id}:props){
                 <Title as='h4' size='md'>
                     Архивные
                 </Title>
-                <div></div>
+                <ul className={cls.list}>
+                    {data?.data
+                    .filter(item => item.status.value=='rejected')
+                    .map((item)=>(
+                        <li key={item.id} className={cls.listItem}>
+                            <div className={cls.listItemTitle}>
+                                <div className={cls.listItemTitleContent}>
+                                    <div>
+                                        <span>{item.rfq.number}</span>
+                                        <span>{item.supplier.name}</span>
+                                    </div>
+                                    <span>{item.rfq.title}</span>
+                                </div>
+                            </div>
+                            <div className={cls.listItemStatus}>
+                                <StatusBadge status={item.status}/>
+                            </div>
+                            <button>
+                                <ShowMoreIcon />
+                            </button>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </div>
     )

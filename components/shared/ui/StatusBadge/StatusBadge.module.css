@@ -8,8 +8,11 @@
     width: fit-content;
 }
 
-
-.success {
+.selected {
+    background: var(--bg-success);
+    color: var(--content-success);
+}
+.success{
     background: var(--bg-success);
     color: var(--content-success);
 }
@@ -24,7 +27,8 @@
     color: #7232C9;
 }
 
-.info {
+.info,
+.revision_requested {
     background: var(--bg-planned);
     color: var(--content-planned);
 }

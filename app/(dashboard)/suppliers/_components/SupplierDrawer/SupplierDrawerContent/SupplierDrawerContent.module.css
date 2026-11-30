@@ -1,6 +1,5 @@
 .supplierDrawerContent{
     display: flex;
-    padding: 0 24px;
     align-self: stretch;
     flex-direction: column;
     align-items: flex-start;
@@ -8,11 +7,18 @@
     height: 100%;
     overflow-y: auto;
 }
+.responsesDrawerContent{
+    background: var(--bg-secondary);
+}
+.supplierDrawerContent > div:nth-child(1){
+    padding: 0 24px;
+}
 .supplierDrawerInfoItem{
     display: flex;
     flex-direction: column;
     gap: 20px;
     align-self: stretch;
+    padding: 0 24px;
 }
 .supplierDrawerInfoItem > h4{
     font-size: 20px;

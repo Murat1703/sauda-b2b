@@ -4,6 +4,7 @@
     align-items: flex-start;
     gap: 32px;
     flex: 1 0 0;
+    padding: 0 24px;
     align-self: stretch;
 }
 .supplierResponsesList{
@@ -15,6 +16,9 @@
 }
 .list{
     align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 .list > li{
     display: flex;
@@ -54,4 +58,7 @@
 
 .listItemTitleContent > div > span:nth-child(1){
     color: var(--content-secondary);
+}
+.listItemTitleContent > span:nth-child(2){
+    font-weight: 500;
 }
