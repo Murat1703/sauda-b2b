@@ -1,0 +1,41 @@
+.icon{
+    display: flex;
+    width: 28px;
+    height: 28px;
+    justify-content: center;
+    align-items: center;
+    gap: 6.222px;
+    border-radius: 24.889px;
+}
+.neutral{
+    background: var(--content-planned);
+}
+.success {
+    color: #16a34a;
+    background: var(--content-planned);
+}
+
+.danger {
+    color: #dc2626;
+    background: var(--content-planned);
+}
+
+.warning {
+    color: #d97706;
+    background: var(--content-planned);
+}
+
+.info {
+    color: #2563eb;
+    background: var(--content-planned);
+}
+
+.purple {
+    color: #7c3aed;
+    background: var(--content-planned);
+}
+
+.neutral {
+    color: #64748b;
+    background: var(--content-planned);
+}

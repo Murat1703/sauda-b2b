@@ -1,0 +1,10 @@
+.page{
+    height: 100%;
+}
+.page > div{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    flex: 1 0 0;
+}

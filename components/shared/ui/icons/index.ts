@@ -113,3 +113,4 @@ export {default as CheckFilledIcon} from './CheckFilledIcon'
 
 
 export {default as DeleteIcon} from './DeleteIcon'
+export {default as NotificationWhiteIcon} from './NotificationWhiteIcon'

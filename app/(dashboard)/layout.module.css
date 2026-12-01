@@ -17,7 +17,7 @@
     flex-direction: column;
     gap: 16px;
     overflow-y: auto;
-    padding-bottom: 52px;
+    padding-bottom: 24px;
 }
 main::-webkit-scrollbar {
     width: 5px;

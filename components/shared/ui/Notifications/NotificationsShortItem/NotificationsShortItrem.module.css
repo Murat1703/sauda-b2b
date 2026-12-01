@@ -1,0 +1,64 @@
+.notificationsShortItem{
+    display: flex;
+    padding: 12px;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+    border-radius: 16px;
+    background: var(--bg-white);
+    flex: 1 0 0;
+    flex-direction: column;
+}
+.notificationsShortItemInner{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.notificationsItemTextWrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: space150;
+    flex: 1 0 0;
+}
+.notificationsItemText{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+.notificationsItemText > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.notificationsItemText > span:nth-child(1){
+    font-weight: 500;
+}
+.notificationsItemText > span:nth-child(2){
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    align-self: stretch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.notificationsTime{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+}
+.notificationsTime > span:nth-child(1){
+    width: 6px;
+    height: 6px;
+    background: var(--bg-accent);
+    border-radius: 50%;
+}
+.notificationsTime > span:nth-child(2){
+    font-size: 12px;
+    line-height: 14px;
+    color: var(--content-secondary);
+}

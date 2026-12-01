@@ -1,0 +1,61 @@
+.notificationsListWrapper{
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    align-self: stretch;
+    height: 100%;
+    overflow-y: auto;
+}
+.notificactionsList{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    flex: 1 0 0;
+}
+.notificactionsListContent{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.notificactionsListContent > span{
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px; /* 123.077% */
+    letter-spacing: 0.52px;
+    text-transform: uppercase;
+    color: var(--content-disabled);
+}
+.notificactionsListContent > ul {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.notificactionsListContent > ul > li{
+    align-self: stretch;
+}
+.notificationsFilters{
+    display: flex;
+    width: 272px;
+    padding: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 20px;
+    background: var(--bg-white);
+    position: sticky; 
+    top: 0;
+}
+.notificationsFilters > button{
+    display: flex;
+    padding: 12px;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 16px;
+}

@@ -8,6 +8,7 @@ import NotificationCounter from '@/components/shared/ui/NotificationCounter'
 import { useState } from 'react'
 import ProfileBuyer from '@/components/shared/ui/Profile_buyer'
 import ProfileModal from '@/components/shared/ui/Profile_buyer/ProfileModal'
+import NotificationsShortList from '@/components/shared/ui/Notifications'
 
 export default function ProfileNavigation(){
 
@@ -36,6 +37,15 @@ export default function ProfileNavigation(){
         setShowProfileModal(false)
     }
 
+    const [showNotificationsShort, setShowNotificationsShort] = useState(false);
+    const handleShowNotifications = () =>{
+        setShowNotificationsShort(true)
+    }
+    const handleCloseNotifications = () =>{
+        setShowNotificationsShort(false)
+    }
+
+
     return(
         <nav className={cls.profileNav}>
             <button></button>
@@ -43,7 +53,7 @@ export default function ProfileNavigation(){
                 <MessageIcon />
                 {(counter?.chats ?? 0) > 0 && <NotificationCounter count={counter?.chats ?? 0} className={cls.profileNavCounter}/>}
             </button>
-            <button>
+            <button onClick={handleShowNotifications}>
                 <NotificationIcon />
                 {(counter?.notifications ?? 0) > 0 && <NotificationCounter count={counter?.notifications?? 0} className={cls.profileNavCounter}/>}
             </button>
@@ -53,10 +63,12 @@ export default function ProfileNavigation(){
             <button className={cls.avatarBtn} onClick={handleShowProfileMenu}>
                 <span>{initials}</span>
             </button>
-                {showProfileMenu && user && <ProfileBuyer user={user } onClose={handleCloseProfileMenu} openProfileModal={handleShowProfileModal}/>}
-                {showProfileModal && user 
+            {showProfileMenu && user && 
+            <ProfileBuyer user={user } onClose={handleCloseProfileMenu} openProfileModal={handleShowProfileModal}/>}
+            {showProfileModal && user 
                 && <ProfileModal user={user} onClose={handleCloseProfileModal}/>
-                }
+            }
+            {showNotificationsShort && <NotificationsShortList onClose={handleCloseNotifications}/>}
 
         </nav>
     )

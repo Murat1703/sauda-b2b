@@ -18,18 +18,21 @@ export const suppliersApi = {
         const { data } = await api.get<SuppliersResponse>(
             '/procurement/suppliers',
             {
-                params: { tab, page,                     recommended:
+                params: { 
+                    tab, 
+                    page,
+                    recommended:
                         filters?.recommended ? 1 : undefined,
 
                     category_id:
                         filters?.category_id ?? undefined,
 
                     region_id:
-                        filters?.region_id ?? undefined },
+                        filters?.region_id ?? undefined 
+                },
                 signal,
             }
         );
-
         return data;
     },
     async addSupplierToFavorite(supplierId: number) {

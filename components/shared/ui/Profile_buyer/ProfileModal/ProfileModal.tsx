@@ -4,6 +4,8 @@ import Title from '../../Title'
 import { CloseIcon } from '../../icons'
 import ProfileModalName from './ProfileModalName'
 import ProfileModalContacts from './ProfileModalContacts'
+import { useRef } from 'react'
+import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 
 type props = {
     user: User,
@@ -14,9 +16,12 @@ export default function ProfileModal({user, onClose}:props){
 
     const initials = `${user?.member?.first_name?.[0] ?? ''}${user?.member?.last_name?.[0] ?? ''}`.toUpperCase()
 
+    const ref = useRef<HTMLDivElement>(null);
+    useClickOutside(ref, onClose);
+
     return(
-        <div className={cls.profileModalWrapper}>
-            <div className={cls.profileModalContent} onClick={(e)=>e.preventDefault()}>
+        <div ref={ref} className={cls.profileModalWrapper} onClick={onClose}>
+            <div className={cls.profileModalContent} onClick={(e)=>e.stopPropagation()}>
                 <div className={cls.profileModalHeader}>
                     <Title as='h3' size='lg'>
                         Мой профиль

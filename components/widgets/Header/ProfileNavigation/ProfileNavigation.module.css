@@ -13,6 +13,12 @@
     border-radius: 48px;
     position: relative;
 }
+.profileNav > button:nth-child(1):hover{
+    background: transparent;
+}
+.profileNav > button:hover{
+    background: var(--border-low);
+}
 .profileNavCounter{
     position: absolute;
     top: -3px;

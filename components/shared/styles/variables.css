@@ -15,6 +15,7 @@
     --bg-process: #E8DEFA;
     --content-planned: #076AEB;
     --bg-planned: #DCE9FA;
+    --content-disabled:  rgba(22, 23, 23, 0.30);
 
     --chart-violet: #B467F7;
     --chart-blue: #96B7F6;
@@ -33,4 +34,6 @@
 
     --bg-tertiary: #D2D3D1;
     --bg-secondary: #E3E5E2;
+
+    --overlay-medium: rgba(32, 33, 33, 0.52);
 }
