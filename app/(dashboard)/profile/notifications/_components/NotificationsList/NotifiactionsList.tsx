@@ -5,6 +5,8 @@ import { useNotifications } from '@/components/modules/hooks/useNotifications';
 import NotificationItem from './NotifiactionItem';
 import Pagination from '@/components/shared/ui/Pagination';
 import { useState } from 'react';
+import NotificationModal from './NotificationModal';
+import type { Notification } from '@/components/modules/types/notifcations.type';
 
 export default function NotificationsList () {
 
@@ -16,7 +18,8 @@ export default function NotificationsList () {
         isLoading,
         isFetching,
         error,
-        refetch
+        refetch,
+        readNotification
     } = useNotifications(0 , perPage, page);
 
     console.log(
@@ -28,7 +31,22 @@ export default function NotificationsList () {
         setPage(1);
     };
 
+    const handleReadNotification = (id:number) =>{
+        readNotification(id)
+    }
 
+    const [selectedNotification, seSelectedNotification] = useState<Notification | null>(null)
+
+    const handleShowModal = (notification:Notification) =>{
+        seSelectedNotification(notification);
+        if (!notification.is_read) {
+            readNotification(notification.id);
+        }
+    }
+
+    const handleCloseModal = () => {
+        seSelectedNotification(null)
+    }
 
 
     return(
@@ -41,7 +59,7 @@ export default function NotificationsList () {
                         {notifications?.data.filter((item=>item.is_read==false)).length ==0 && <span>Нет не прочитанных уведомлений</span>}
                         {notifications?.data.filter((item=>item.is_read==false)).map((item)=>
                         <li key={item.id}>
-                            <NotificationItem notification={item}/>
+                            <NotificationItem notification={item} onOpen={handleShowModal}/>
                         </li>)}
                     </ul>
                 </div>
@@ -51,7 +69,7 @@ export default function NotificationsList () {
                         {notifications?.data.filter((item=>item.is_read==true)).length ==0 && <span>Нет  прочитанных уведомлений</span>}
                         {notifications?.data.filter((item=>item.is_read==true)).map((item)=>
                         <li key={item.id}>
-                            <NotificationItem notification={item}/>
+                            <NotificationItem notification={item} onOpen={handleShowModal}/>
                         </li>)}
                     </ul>
                 </div>
@@ -78,6 +96,8 @@ export default function NotificationsList () {
             onPageChange={setPage}
             onPerPageChange={handlePerPageChange}
         />
+        {selectedNotification!==null && 
+        <NotificationModal notification={selectedNotification} onClose={handleCloseModal}/>}
         </>
     )
 }

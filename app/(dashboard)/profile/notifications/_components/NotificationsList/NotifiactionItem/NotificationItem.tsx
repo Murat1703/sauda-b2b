@@ -1,15 +1,17 @@
 import cls from './NotificationItem.module.css'
 import type { Notification } from '@/components/modules/types/notifcations.type'
 import { formatShortDate } from '@/components/shared/lib/date/formatShortDate'
-import { NotificationIcon } from '@/components/shared/ui/icons'
 import NotificationIconWrapper from '@/components/shared/ui/Notifications/NotificationIcon/NotificationIconWrapper'
 
 type props = {
-    notification: Notification
+    notification: Notification,
+    onOpen: (notification: Notification)=>void,
 }
-export default function NotificationItem({notification}: props){
+export default function NotificationItem({notification, onOpen}: props){
+
     return(
-        <div className={cls.item}>
+        <>
+        <div className={cls.item} onClick={()=>onOpen(notification)}>
             <NotificationIconWrapper type={notification.type}/>
             <div className={cls.itemText}>
                 <div>
@@ -26,5 +28,6 @@ export default function NotificationItem({notification}: props){
                 </div>
             </div>
         </div>
+        </>
     )
 }

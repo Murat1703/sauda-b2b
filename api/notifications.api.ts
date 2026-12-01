@@ -22,5 +22,12 @@ export const notificationsApi = {
              }
         );
         return data;
-    }
+    },
+    async getNotification(notificationId: number, signal?: AbortSignal){
+        const response = await api.get(
+            `/procurement/notifications/${notificationId}`,
+            {signal}
+        );
+        return response.data;
+    },
 };

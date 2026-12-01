@@ -5,7 +5,8 @@
     gap: 12px;
     align-self: stretch;
     border-radius: 16px;
-    background: var(--bg-white)
+    background: var(--bg-white);
+    cursor: pointer;;
 }
 .iconWrapper{
     display: flex;
