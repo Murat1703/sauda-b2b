@@ -26,6 +26,8 @@ import {
     useMutation,
     useQueryClient
 } from '@tanstack/react-query';
+import { useCountersStore } from '@/stores/useCounterStore';
+import { countersApi } from '@/api/counters.api';
 
 import { notificationsApi } from '@/api/notifications.api';
 
@@ -58,6 +60,15 @@ export function useNotifications(
             await queryClient.invalidateQueries({
                 queryKey: ['notifications']
             });
+            countersApi.getCounters()
+                .then(counters => {
+                    useCountersStore
+                        .getState()
+                        .setCounters(counters);
+                })
+                .catch(console.error)
+
+
         }
     });
 

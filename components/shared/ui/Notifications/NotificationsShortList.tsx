@@ -37,7 +37,7 @@ export default function NotificationsShortList({onClose}:props){
                 <div className={cls.shortList}>
                     <span>Новые</span>
                     <ul>
-                        {notifications?.data?.filter((item=>item.is_read ==false)).slice(0,3).map((item)=>(
+                        {notifications?.data?.filter((item=>item.is_read ==false)).slice(0,2).map((item)=>(
                             <li key={item.id}>
                                <NotificationsShortItem notification={item}/>
                             </li>
@@ -49,10 +49,9 @@ export default function NotificationsShortList({onClose}:props){
                     <span>Прочитанные</span>
                     <ul>
                         {notifications?.data?.filter((item=>item.is_read ==true)).length==0 &&  <span>Нет прочитанных уведомлений</span>}
-                        {notifications?.data?.filter((item=>item.is_read ==true)).slice(0,3).map((item)=>(
+                        {notifications?.data?.filter((item=>item.is_read ==true)).slice(0,1).map((item)=>(
                             <li key={item.id}>
                                <NotificationsShortItem notification={item}/>
-                                {item.title}
                             </li>
                         ))}
                         </ul>

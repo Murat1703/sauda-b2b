@@ -6,6 +6,9 @@ import ProfileModalName from './ProfileModalName'
 import ProfileModalContacts from './ProfileModalContacts'
 import { useRef } from 'react'
 import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
+import { useUpload } from '@/components/modules/hooks/useUpload'
+import { useUpdateAvatar } from '@/components/modules/hooks/useUpdateProfileAvatar'
+import Image from 'next/image'
 
 type props = {
     user: User,
@@ -13,6 +16,22 @@ type props = {
 }
 
 export default function ProfileModal({user, onClose}:props){
+
+    const {
+        mutate: updateAvatar,
+        isPending,
+        isError,
+        error
+    } = useUpdateAvatar();
+
+    const handleUpload = (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        updateAvatar(file);
+        e.target.value = '';
+    };
 
     const initials = `${user?.member?.first_name?.[0] ?? ''}${user?.member?.last_name?.[0] ?? ''}`.toUpperCase()
 
@@ -34,9 +53,18 @@ export default function ProfileModal({user, onClose}:props){
                     <div className={cls.profileModalImg}>
                         <div className={cls.profileModalImgWrapper}>
                             {user?.member.avatar_url==null && <span>{initials}</span>}
+                            {user?.member.avatar_url!==null && 
+                            <Image src={user?.member.avatar_url} width={100} height={100} alt={user?.member.first_name}/>}
                         </div>
                         <button className={cls.changeImgBtn}>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={handleUpload}
+                                disabled={isPending}
+                            />
                             <span>Изменить</span>
+                            {isError && <span>{error.message}</span>}
                         </button>
                     </div>
                     <div className={cls.profileModalInfo}>

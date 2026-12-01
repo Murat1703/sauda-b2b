@@ -11,6 +11,7 @@
     position: fixed;
     top: 62px;
     right: 112px;;
+    z-index: 100;
 }
 .shortListHeader{
     display: flex;

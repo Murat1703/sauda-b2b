@@ -9,11 +9,11 @@ import { useState } from 'react'
 import ProfileBuyer from '@/components/shared/ui/Profile_buyer'
 import ProfileModal from '@/components/shared/ui/Profile_buyer/ProfileModal'
 import NotificationsShortList from '@/components/shared/ui/Notifications'
+import Image from 'next/image'
 
 export default function ProfileNavigation(){
 
     const user = useAuthStore(state => state.user);
-    console.log('user',user)
     const counter = useCountersStore(state => state.counters);
 
     const initials = `${user?.member?.first_name?.[0] ?? ''}${user?.member?.last_name?.[0] ?? ''}`.toUpperCase()
@@ -61,7 +61,8 @@ export default function ProfileNavigation(){
                 <SettingsIcon />
             </button>
             <button className={cls.avatarBtn} onClick={handleShowProfileMenu}>
-                <span>{initials}</span>
+                {user?.member.avatar_url == null && <span>{initials}</span>}
+                {user?.member.avatar_url && <Image width={100} height={100} src={user.member.avatar_url} alt={user?.member.first_name} />}
             </button>
             {showProfileMenu && user && 
             <ProfileBuyer user={user } onClose={handleCloseProfileMenu} openProfileModal={handleShowProfileModal}/>}
