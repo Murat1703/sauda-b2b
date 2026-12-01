@@ -40,7 +40,6 @@ const statusColors: Record<string, string> = {
 
 export default function StatusBadge({status}: StatusBadgeProps){
     const color = statusColors[status.value] ?? 'neutral';
-
     return(
         <span className={`${cls.status} ${cls[color]}`}>
             {status.label}

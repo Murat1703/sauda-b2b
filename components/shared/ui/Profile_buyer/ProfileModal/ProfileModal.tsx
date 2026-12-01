@@ -6,7 +6,6 @@ import ProfileModalName from './ProfileModalName'
 import ProfileModalContacts from './ProfileModalContacts'
 import { useRef } from 'react'
 import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
-import { useUpload } from '@/components/modules/hooks/useUpload'
 import { useUpdateAvatar } from '@/components/modules/hooks/useUpdateProfileAvatar'
 import Image from 'next/image'
 

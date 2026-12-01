@@ -28,7 +28,6 @@ import {
 } from '@tanstack/react-query';
 import { useCountersStore } from '@/stores/useCounterStore';
 import { countersApi } from '@/api/counters.api';
-
 import { notificationsApi } from '@/api/notifications.api';
 
 export function useNotifications(

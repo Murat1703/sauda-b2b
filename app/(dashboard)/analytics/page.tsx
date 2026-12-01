@@ -1,5 +1,9 @@
 ///export const instant = false;
 import { Metadata } from "next";
+import AnalyticsWrapper from "./_components/AnalyticsWrappper";
+import Title from "@/components/shared/ui/Title";
+import cls from './page.module.css'
+import AnalyticsContent from "./_components/AnalyticsContent";
 
 export const metadata: Metadata = {
   title: "Sauda B2B - Аналитика",
@@ -8,7 +12,9 @@ export const metadata: Metadata = {
 export default function Analytics() {
   return (
     <div>
-        Аналитика
+        <AnalyticsWrapper>
+          <AnalyticsContent />
+        </AnalyticsWrapper>
     </div>
   );
 }
