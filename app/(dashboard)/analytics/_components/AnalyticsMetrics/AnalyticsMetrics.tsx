@@ -8,6 +8,7 @@ import { CHART_COLORS } from './analyticsMetrics.config';
 import AnalyticsDealsWidget from './AnalyticsDealsWidget/AnalyticsDealsWidget';
 import AnalyticsDealsBudget from './AnalyticsDealsBudget/AnalyticsDealsBudget';
 import AnalyticsDealsSuppliers from './AnalyticsDealsSuppliers/AnalyticsDealsSuppliers';
+import AnalyticsDealsCategories from './AnalyticsDealsCategories/AnalyticsDealsCategories';
 
 
 export default function AnalyticsMetrics(){
@@ -41,7 +42,7 @@ export default function AnalyticsMetrics(){
             </div>
             <div className={cls.analyticsMetricsRow}>
                 <AnalyticsDealsSuppliers suppliers={data.top_suppliers}/>
-                <AnalyticsDealsBudget budget={data.budget}/>
+                <AnalyticsDealsCategories top_categories={data.top_categories}/>
             </div>
         </div>
     )

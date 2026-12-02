@@ -3,6 +3,7 @@ import cls from './AnalyticsDealsBudget.module.css'
 import type { AnalyticsBudget } from "@/components/modules/types/analytics.types";
 import Title from "@/components/shared/ui/Title";
 import { formatNumber } from "@/components/shared/lib/counts/formatNumber";
+import DashBoardBuyerSparkline from "@/app/(dashboard)/dashboard/_components/DashboardBuyer/DashBoardBuyerBudget/DashBoardBuyerSparkline";
 
 
 
@@ -35,6 +36,10 @@ export default function AnalyticsDealsBudget({budget}:AnalyticsDealsBudgetProps)
                         {budget.savings_percent}%
                     </Title>
                     <span>Экономия за все время</span>
+                </div>
+                <div className={cls.bugetEconomySparkLine}>
+                    <DashBoardBuyerSparkline data={budget.trend.map(item => item.savings_percent)}/>
+                    <span>Тенденция экономии по сделкам,за все время</span>
                 </div>
             </div>
         </DashboardMetrics>

@@ -1,0 +1,10 @@
+.chart {
+    display: block;
+    flex-shrink: 0;
+}
+
+.chart circle {
+    transition:
+        stroke-dasharray 0.3s ease,
+        stroke-dashoffset 0.3s ease;
+}

@@ -7,6 +7,7 @@ import Title from "@/components/shared/ui/Title";
 import { useState } from "react";
 import { formatNumber } from "@/components/shared/lib/counts/formatNumber";
 import { CHART_COLORS } from "../analyticsMetrics.config";
+import AnalyticsDealsSupplierVerticalBar from "./AnalyticsDealsSupplierVerticalBar/AnalyticsDealsSupplierVerticalBar";
 
 type AnalyticsDealsSuppliersProps = {
     suppliers: AnalyticsTopSuppliers
@@ -14,10 +15,8 @@ type AnalyticsDealsSuppliersProps = {
 type SupplierBy = 'by_amount' | 'by_count';
 
 export default function AnalyticsDealsSuppliers({suppliers}:AnalyticsDealsSuppliersProps){
-    console.log('top suppliuers = ', suppliers)
 
     const [supplierBy, setSupplierBy] = useState<SupplierBy>('by_amount');
-    console.log(supplierBy)
 
     return(
         <DashboardMetrics>
@@ -68,6 +67,10 @@ export default function AnalyticsDealsSuppliers({suppliers}:AnalyticsDealsSuppli
                         ))
                     }
                 </ul>
+                <AnalyticsDealsSupplierVerticalBar 
+                    items={suppliers}
+                    mode={supplierBy === 'by_amount' ? 'amount' : 'count'}
+                />
             </div>
         </DashboardMetrics>
     )
