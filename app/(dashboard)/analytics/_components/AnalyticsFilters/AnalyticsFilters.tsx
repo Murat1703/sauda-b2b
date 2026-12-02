@@ -6,12 +6,13 @@ type Period = 'all' | 'year' | 'month' | 'custom';
 type Props = {
     activePeriod: Period;
     onChange: (period: Period) => void;
+    dateFrom: string,
+    dateTo: string,
+    changeDateFrom: (dateFrom: string) =>void,
+    changeDateTo: (dateTo: string) => void,
 }
 
-export default function AnalyticsFilters({activePeriod,onChange}:Props){
-
-
-
+export default function AnalyticsFilters({activePeriod,onChange,dateFrom, dateTo, changeDateFrom, changeDateTo}:Props){
     return(
         <div className={cls.analyticsFilters}>
             <div className={cls.filtersTabs}>
@@ -42,6 +43,32 @@ export default function AnalyticsFilters({activePeriod,onChange}:Props){
                     <ChevronDropDownIcon />
                 </div>
             </button>
+            {activePeriod == 'custom' && 
+            <div className={cls.datePickerWrapper}>
+                    <div>
+                        <span>От</span>
+                        <input 
+                            type='date'             
+                            value={dateFrom}
+                            max={dateTo || undefined}
+                            onChange={(e) => {
+                                changeDateFrom(e.target.value)
+                            }}
+                        />
+                    </div>
+                    <div>
+                        <span>До</span>
+                        <input 
+                            type='date'             
+                            value={dateTo}
+                            min={dateFrom || undefined}
+                            onChange={(e) => {
+                                changeDateTo(e.target.value);
+                            }}
+                        />
+                    </div>
+            </div>
+            }
         </div>
     )
 }

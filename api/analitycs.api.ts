@@ -5,6 +5,7 @@ export type AnalyticsParams = {
     period?: string;
     from?: string;
     to?: string;
+    object_id?: number[],
 };
 
 export const analyticsApi = {

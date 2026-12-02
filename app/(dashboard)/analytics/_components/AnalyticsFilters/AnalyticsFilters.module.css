@@ -61,3 +61,23 @@
     width: 16px;
     height: 16px;
 }
+
+.datePickerWrapper{
+    display: flex;
+    gap: 6px;
+}
+.datePickerWrapper > div{
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    gap: 3px;
+    background: var(--bg-white);
+    padding: 9px 16px;
+    border-radius: 15px;
+}
+.datePickerWrapper > div > span{
+    position: absolute;
+    top: -19px;
+    font-size: 14px;
+    line-height: 16px;
+}

@@ -1,7 +1,6 @@
 'use client'
 import { useAnalytics } from '@/components/modules/hooks/useAnalytics'
 import { useState } from 'react'
-import { analyticsApi, type AnalyticsParams } from '@/api/analitycs.api'
 import Title from '@/components/shared/ui/Title'
 import cls from './AnalyticsContent.module.css'
 import Button from '@/components/shared/ui/Button'
@@ -15,6 +14,9 @@ type Period = 'all' | 'year' | 'month' | 'custom';
 
 export default function AnalyticsContent(){
 
+    const [dateFrom, setDateFrom] = useState("");
+    const [dateTo, setDateto] = useState("");
+
     const [period, setPeriod] = useState<Period>('all');
 
     const {
@@ -24,7 +26,12 @@ export default function AnalyticsContent(){
             isError,
             error
         }
-    } = useAnalytics({ period });
+    } = useAnalytics({ 
+        period,         
+        from: period === 'custom' ? dateFrom || undefined : undefined,
+        to: period === 'custom' ? dateTo || undefined : undefined,
+     });
+
 
 
     // if (isLoading) {
@@ -50,7 +57,14 @@ export default function AnalyticsContent(){
                     <span>Экспорт в Excel</span>
                 </Button>
             </div>
-            <AnalyticsFilters onChange={setPeriod} activePeriod={period}/>
+            <AnalyticsFilters 
+                onChange={setPeriod} 
+                activePeriod={period}
+                dateFrom={dateFrom}
+                dateTo={dateTo}
+                changeDateFrom={setDateFrom}
+                changeDateTo={setDateto}
+            />
             <AnalyticsMetrics data={data} />
         </div>
     )
