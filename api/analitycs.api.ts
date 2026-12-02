@@ -22,4 +22,18 @@ export const analyticsApi = {
         );
         return data;
     },
+    async getAnalyticsExport(
+        params?:AnalyticsParams, 
+        signal?: AbortSignal
+    ) {
+        const { data } = await api.get<Blob>(
+            '/procurement/analytics/export',
+            { 
+                params,
+                signal, 
+                responseType: 'blob'
+            }
+        );
+        return data;
+    },
 };

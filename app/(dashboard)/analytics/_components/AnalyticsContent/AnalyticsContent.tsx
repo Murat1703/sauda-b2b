@@ -25,14 +25,13 @@ export default function AnalyticsContent(){
             isLoading,
             isError,
             error
-        }
+        }, 
+        analyticsExport
     } = useAnalytics({ 
         period,         
         from: period === 'custom' ? dateFrom || undefined : undefined,
         to: period === 'custom' ? dateTo || undefined : undefined,
      });
-
-
 
     // if (isLoading) {
     //     return <div>Загрузка аналитики...</div>;
@@ -44,7 +43,9 @@ export default function AnalyticsContent(){
     }
     if (!data) return;
 
-
+    const handleExport = () =>{
+        analyticsExport.mutate()
+    }
 
     return(
         <div className={cls.analyticsContent}>
@@ -52,7 +53,7 @@ export default function AnalyticsContent(){
                 <Title as='h1' size='xl'>
                     Аналитика
                 </Title>
-                <Button>
+                <Button onClick={handleExport}>
                     <ExcelIcon />
                     <span>Экспорт в Excel</span>
                 </Button>
