@@ -1,6 +1,13 @@
 export type SupplierFilter = 'all' | 'favorites' | 'blacklist';
 export type SupplierDrawerFilter  =  'about' | 'responses' | 'deals';
 
+export type GetSuppliersParams = {
+    tab?: SupplierFilter;
+    page?: number;
+    filters?: SupplierFilters;
+    signal?: AbortSignal;
+};
+
 export type SupplierCategory = {
     id: number;
     name: string;

@@ -4,16 +4,17 @@ import type { Supplier } from '../../suppliers.types'
 import { FavoriteFilledIcon, FavoriteIcon, NoteBookIcon, ShowMoreIcon, StarIcon } from '@/components/shared/ui/icons'
 import Image from 'next/image'
 import CategoryBadge from '@/components/shared/ui/CategoryBadge'
-import { useFavoriteSuppliers } from '@/components/modules/hooks/useFavoritesSuppliers'
 import SupplierDrawer from '../SupplierDrawer/SupplierDrawer'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
+import { useSuppliers } from '@/components/modules/hooks/useSuppliers'
+import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers'
 
 type suppplierItemProps = {
     item: Supplier
 }
 
 export default function SupplierItem({item}: suppplierItemProps){
-
+    const {toggleFavorite} = useSupplierFavorite()
 
     const handleToOpenDrawer = (id:number) =>{
         drawer.open(id)
@@ -23,10 +24,18 @@ export default function SupplierItem({item}: suppplierItemProps){
         drawer.close();
     };
 
-    const favorite = useFavoriteSuppliers(item.id, item.is_favorite)
-
     const drawer = useDrawer();
 
+    const isFavorite = toggleFavorite.isPending
+        ? !toggleFavorite.variables.isFavorite
+        : item.is_favorite;
+
+    const handleFavorite = () => {
+        toggleFavorite.mutate({
+            id: item.id,
+            isFavorite: item.is_favorite,
+        });
+    };
     return(
         <>
         <div className={cls.supplierItem}>
@@ -64,11 +73,13 @@ export default function SupplierItem({item}: suppplierItemProps){
                 </div>
             </div>
             <div className={cls.supplierItemActions}>
-                <button onClick={favorite.toggleFavorite} >
-                    {favorite.isFavorite ? 
-                        <FavoriteFilledIcon /> 
-                        : <FavoriteIcon />
-                    }
+                <button     
+                    onClick={handleFavorite}
+                    disabled={toggleFavorite.isPending}
+                >
+                    {isFavorite
+                    ?<FavoriteFilledIcon />
+                    :<FavoriteIcon />}
                 </button>
                 <button>
                     <NoteBookIcon />

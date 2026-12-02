@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { CloseIcon, FavoriteFilledIcon, FavoriteIcon, MessageIcon, MoreIcon, NoteBookIcon } from '@/components/shared/ui/icons';
 import SupplierDrawerContent from './SupplierDrawerContent';
 import Button from '@/components/shared/ui/Button';
-
+import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers';
 
 type drawerProps = {
     onClose: ()=> void, 
@@ -19,10 +19,19 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
         data, isLoading, error
     } = useSupplier(id)
 
+    const {toggleFavorite} = useSupplierFavorite()
+
     if (isLoading) return 
     if (error) return <span>{error?.message}</span>
 
     console.log('SupplierDrawer data', data)
+
+    const handleFavorite = () => {
+        toggleFavorite.mutate({
+            id: data.supplier.id,
+            isFavorite: data.supplier.is_favorite,
+        });
+    };
     return(
         <div className={cls.supplierDrawerWrapper} onClick={onClose}>
             <div className={cls.suppplierDrawerInner}>
@@ -46,7 +55,7 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                             <MessageIcon />
                             <span>Написать</span>
                         </Button>
-                        <Button className={cls.supplierDrawerFooterBtn}>
+                        <Button className={cls.supplierDrawerFooterBtn} onClick={handleFavorite}>
                             {data?.supplier.is_favorite == true ?
                             <FavoriteFilledIcon/> :<FavoriteIcon />}
                             

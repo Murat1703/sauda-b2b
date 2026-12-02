@@ -1,55 +1,106 @@
+// 'use client';
+
+// import { useEffect, useState } from 'react';
+// import { suppliersApi } from '@/api/suppliers.api';
+// import type { SupplierFilter, SuppliersResponse, SupplierFilters } from '@/app/(dashboard)/suppliers/suppliers.types';
+
+
+// export function useSuppliers(tab: SupplierFilter, filters: SupplierFilters) {
+//     const [data, setData] = useState<SuppliersResponse | null>(null);
+//     const [isLoading, setIsLoading] = useState(true);
+//     const [error, setError] = useState('');
+
+//     useEffect(() => {
+//         const controller = new AbortController();
+
+//         const fetchSuppliers = async () => {
+//             setIsLoading(true);
+//             setError('');
+
+//             try {
+//                 const response = await suppliersApi.getSuppliers({
+//                     tab,
+//                     page: 1,
+//                     filters,
+//                     signal: controller.signal,
+//                 });
+
+//                 if (!controller.signal.aborted) {
+//                     setData(response);
+//                 }
+//             } catch (err) {
+//                 if (!controller.signal.aborted) {
+//                     setError(
+//                         err instanceof Error
+//                             ? err.message
+//                             : 'Ошибка загрузки поставщиков'
+//                     );
+//                 }
+//             } finally {
+//                 if (!controller.signal.aborted) {
+//                     setIsLoading(false);
+//                 }
+//             }
+//         };
+
+//         fetchSuppliers();
+
+//         return () => controller.abort();
+//     }, [tab, filters.recommended, filters.category_id, filters.region_id]);
+
+//     return { data, isLoading, error };
+// }
+
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { suppliersApi } from '@/api/suppliers.api';
-import type { SupplierFilter, SuppliersResponse, SupplierFilters } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type {  GetSuppliersParams } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 
-export function useSuppliers(tab: SupplierFilter, filters: SupplierFilters) {
-    const [data, setData] = useState<SuppliersResponse | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState('');
+export function useSuppliers(
+    params: GetSuppliersParams = {}
+) {
+    const queryClient = useQueryClient();
 
-    useEffect(() => {
-        const controller = new AbortController();
+    const suppliers = useQuery({
+        queryKey: ['suppliers', params],
 
-        const fetchSuppliers = async () => {
-            setIsLoading(true);
-            setError('');
+        queryFn: ({ signal }) =>
+            suppliersApi.getSuppliers(params, signal),
 
-            try {
-                const response = await suppliersApi.getSuppliers({
-                    tab,
-                    page: 1,
-                    filters,
-                    signal: controller.signal,
-                });
+        staleTime: 30_000,
+    });
 
-                if (!controller.signal.aborted) {
-                    setData(response);
-                }
-            } catch (err) {
-                if (!controller.signal.aborted) {
-                    setError(
-                        err instanceof Error
-                            ? err.message
-                            : 'Ошибка загрузки поставщиков'
-                    );
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setIsLoading(false);
-                }
-            }
-        };
+    const addFavorite = useMutation({
+        mutationFn: (id: number) =>
+            suppliersApi.addSupplierToFavorite(id),
 
-        fetchSuppliers();
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers'],
+            });
+        },
+    });
 
-        return () => controller.abort();
-    }, [tab, filters.recommended, filters.category_id, filters.region_id]);
+    const removeFavorite = useMutation({
+        mutationFn: (id: number) =>
+            suppliersApi.deleteSuppliersFromFavorite(id),
 
-    return { data, isLoading, error };
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers'],
+            });
+        },
+    });
+
+    return {
+        suppliers,
+        addFavorite,
+        removeFavorite,
+    };
 }
+
 
 // 'use client';
 

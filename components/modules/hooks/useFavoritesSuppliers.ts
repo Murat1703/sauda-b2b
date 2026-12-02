@@ -1,39 +1,34 @@
-import { useState } from 'react';
+'use client';
+
+import {
+    useMutation,
+    useQueryClient
+} from '@tanstack/react-query';
+
 import { suppliersApi } from '@/api/suppliers.api';
 
-export function useFavoriteSuppliers(
-    id: number,
-    initialFavorite: boolean
-) {
-    const [isFavorite, setIsFavorite] = useState(initialFavorite);
-    const [isLoading, setIsLoading] = useState(false);
+type FavoriteParams = {
+    id: number;
+    isFavorite: boolean;
+};
 
-    const toggleFavorite = async () => {
-        if (isLoading) return;
+export function useSupplierFavorite() {
+    const queryClient = useQueryClient();
 
-        const previous = isFavorite;
-        const next = !previous;
+    const toggleFavorite = useMutation({
+        mutationFn: ({ id, isFavorite }: FavoriteParams) =>
+            isFavorite
+                ? suppliersApi.deleteSuppliersFromFavorite(id)
+                : suppliersApi.addSupplierToFavorite(id),
 
-        setIsFavorite(next);
-        setIsLoading(true);
-
-        try {
-            if (next) {
-                await suppliersApi.addSupplierToFavorite(id);
-            } else {
-                await suppliersApi.deleteSuppliersFromFavorite(id);
-            }
-        } catch (error) {
-            setIsFavorite(previous);
-            console.error(error);
-        } finally {
-            setIsLoading(false);
-        }
-    };
+        onSettled: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers'],
+            });
+        },
+    });
 
     return {
-        isFavorite,
-        isLoading,
-        toggleFavorite
+        toggleFavorite,
     };
 }

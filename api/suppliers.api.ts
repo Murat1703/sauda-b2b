@@ -1,35 +1,17 @@
 import { api } from '@/components/shared/api/client';
-import type { SupplierFilter, SuppliersResponse, SupplierFilters } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type { SuppliersResponse, GetSuppliersParams } from '@/app/(dashboard)/suppliers/suppliers.types';
 
-type GetSuppliersParams = {
-    tab?: SupplierFilter;
-    page?: number;
-    filters?: SupplierFilters;
-    signal?: AbortSignal;
-};
+
 
 export const suppliersApi = {
-    async getSuppliers({
-        tab = 'all',
-        page = 1,
-        filters,
-        signal,
-    }: GetSuppliersParams = {}) {
+    async getSuppliers(
+        params?:GetSuppliersParams,
+        signal?:AbortSignal,
+    ) {
         const { data } = await api.get<SuppliersResponse>(
             '/procurement/suppliers',
             {
-                params: { 
-                    tab, 
-                    page,
-                    recommended:
-                        filters?.recommended ? 1 : undefined,
-
-                    category_id:
-                        filters?.category_id ?? undefined,
-
-                    region_id:
-                        filters?.region_id ?? undefined 
-                },
+                params,
                 signal,
             }
         );

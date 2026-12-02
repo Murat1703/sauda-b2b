@@ -27,8 +27,25 @@ export default function SupplierPageContent(){
     
   const {filters, setFilter, resetFilters} = useSupplierFilters();
 
-  const { data, isLoading, error } = useSuppliers(activeTab, filters);
-  if (!data) return
+  const { 
+    suppliers: {
+      data,
+      isLoading, 
+      isFetching,
+      isError,
+      isPlaceholderData,
+      error
+    }, addFavorite, removeFavorite
+  } = useSuppliers({
+    tab:activeTab,
+    page: 1,
+    filters: filters
+  });
+
+  console.log(activeTab)
+
+
+  console.log('suppliers from query', data)
 
 
   const supplierTabs = tabs.map(tab => ({
@@ -99,7 +116,14 @@ export default function SupplierPageContent(){
               </div>
             </div>
           </FiltersList>
-          <SuppliersList suppliers={data.data} isLoading={isLoading}/>
+          {isError ? (
+              <span>{error.message}</span>
+          ) : (
+              <SuppliersList
+                  suppliers={data?.data ?? []}
+                  isLoading={isLoading || isPlaceholderData}
+              />
+          )}
         </PageContent>
         </>
     )
