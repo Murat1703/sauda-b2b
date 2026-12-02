@@ -1,0 +1,58 @@
+.budgetWrapper{
+    gap: 20px;
+}
+.budgetInfo{
+    display: flex;
+    padding-bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--border-thin);
+}
+.budgetInfoItem{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+.budgetInfoItem > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.budgetInfoItem > span:nth-child(1){
+    color: var(--content-secondary);
+}
+.budgetSpent{
+    font-size: 18px!important;
+    font-style: normal;
+    font-weight: 500!important;
+    line-height: 24px!important; /* 133.333% */
+    letter-spacing: -0.007px!important;
+    color: var(--content-success);
+}
+.budgetPlanned{
+    color: var(--content-primary);
+}
+.budgetEconomy{
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    align-self: stretch;
+}
+.budgetEconomy > div:nth-child(1){
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 0 0;
+}
+.budgetEconomy > div:nth-child(1)>h4{
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 120%
+}
+.budgetEconomy > div:nth-child(1)> span{
+    font-size: 14px;
+    line-height: 16px;
+}

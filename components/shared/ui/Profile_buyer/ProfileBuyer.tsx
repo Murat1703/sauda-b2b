@@ -4,7 +4,7 @@ import { ProfileIcon } from '../icons'
 import LogoutIcon from '../icons/LogoutIcon'
 import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 import { useRef } from 'react'
-import { useAuthStore } from '@/stores/useAuthStore'
+import { useLogout } from '@/components/modules/hooks/useLogout'
 
 type props = {
     user: User,
@@ -15,7 +15,8 @@ type props = {
 export default function ProfileBuyer({user, onClose, openProfileModal}:props){
 
     const ref = useRef<HTMLDivElement>(null);
-    const logout = useAuthStore(state => state.logout)
+    const logout = useLogout();
+
     useClickOutside(ref, onClose);
 
 

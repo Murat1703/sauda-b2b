@@ -1,7 +1,7 @@
 .toSign{
-    background: linear-gradient(132deg, rgba(220, 70, 0, 0.65) 5.85%, rgba(51, 51, 51, 0.00) 59.38%), var(--bg-contrast, #202121);
+    background: linear-gradient(132deg, rgba(220, 70, 0, 0.65) 5.85%, rgba(51, 51, 51, 0.00) 59.38%), var(--bg-contrast, #202121)!important;
     color: var(--bg-white);
-    flex: 0;
+    flex: none!important;
 }
 .titleBlock{
     display: flex;
