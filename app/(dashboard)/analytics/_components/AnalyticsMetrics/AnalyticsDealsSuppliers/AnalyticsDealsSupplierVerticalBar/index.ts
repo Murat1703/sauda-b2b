@@ -1,3 +1,3 @@
 import AnalyticsDealsSupplierVerticalBar from "./AnalyticsDealsSupplierVerticalBar";
 
-export AnalyticsDealsSupplierVerticalBar
+export default AnalyticsDealsSupplierVerticalBar

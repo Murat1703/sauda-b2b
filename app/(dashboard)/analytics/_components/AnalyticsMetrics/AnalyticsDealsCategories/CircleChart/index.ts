@@ -1,3 +1,3 @@
 import CircleChart from "./CircleChart";
 
-export CircleChart
+export default CircleChart

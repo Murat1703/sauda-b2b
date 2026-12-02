@@ -1,39 +1,21 @@
 'use client'
-import DashboardMetrics from '@/components/widgets/DashboardMetrics';
 import cls from './AnalyticsMetrics.module.css'
 import { useAnalytics } from '@/components/modules/hooks/useAnalytics'
-import Title from '@/components/shared/ui/Title';
-import { formatNumber } from '@/components/shared/lib/counts/formatNumber';
-import { CHART_COLORS } from './analyticsMetrics.config';
 import AnalyticsDealsWidget from './AnalyticsDealsWidget/AnalyticsDealsWidget';
 import AnalyticsDealsBudget from './AnalyticsDealsBudget/AnalyticsDealsBudget';
 import AnalyticsDealsSuppliers from './AnalyticsDealsSuppliers/AnalyticsDealsSuppliers';
 import AnalyticsDealsCategories from './AnalyticsDealsCategories/AnalyticsDealsCategories';
+import AnalyticsDealsPlan from './AnalyticsDealsPlan';
+import AnalyticsDealsDeliveries from './AnalyticsDealsDeliveries';
+import { useState } from 'react';
+import { AnalyticsParams } from '@/api/analitycs.api';
+import type { AnalyticsResponse } from '@/components/modules/types/analytics.types';
 
+type Props = {
+    data: AnalyticsResponse
+}
 
-export default function AnalyticsMetrics(){
-
-    const {
-        analytics: {
-            data,
-            isLoading,
-            isError,
-            error
-        }
-    } = useAnalytics();
-
-
-    if (isLoading) {
-        return <div>Загрузка аналитики...</div>;
-    }
-    if (isError) {
-        return(
-            <span>{error.message}</span>
-        )
-    }
-    if (!data) return;
-
-    console.log(data)
+export default function AnalyticsMetrics({data}:Props){
     return(
         <div className={cls.analyticsMetrics}>
             <div className={cls.analyticsMetricsRow}>
@@ -43,6 +25,10 @@ export default function AnalyticsMetrics(){
             <div className={cls.analyticsMetricsRow}>
                 <AnalyticsDealsSuppliers suppliers={data.top_suppliers}/>
                 <AnalyticsDealsCategories top_categories={data.top_categories}/>
+            </div>
+            <div className={cls.analyticsMetricsRow}>
+                <AnalyticsDealsPlan plan_fact={data.plan_fact}/>
+                <AnalyticsDealsDeliveries delivery_discipline={data.delivery_discipline}/>
             </div>
         </div>
     )

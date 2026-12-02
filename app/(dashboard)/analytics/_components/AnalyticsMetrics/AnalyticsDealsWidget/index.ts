@@ -1,3 +1,3 @@
 import AnalyticsDealsWidget from "./AnalyticsDealsWidget"
 
-export AnalyticsDealsWidget
+export default AnalyticsDealsWidget

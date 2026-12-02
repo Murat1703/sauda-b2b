@@ -1,0 +1,40 @@
+.barWrapper{
+    align-self: stretch;
+    height: 5px;
+    background: #EDEEEB;
+    border-radius: 4px;
+}
+.bar{
+    display: block;
+    height: 5px;
+    align-self: stretch;
+    border-radius: 4px;
+    background: red;
+}
+.analyticsTable{
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border-thin);
+}
+.analyticsTable > thead{
+    height: 28px;
+    background: var(--bg-secondary-light);
+}
+.analyticsTable > thead > tr th{
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 109.091% */
+    letter-spacing: 0.44px;
+    text-transform: uppercase;
+    color: var(--content-secondary);
+    padding: 0 12px;
+}
+.analyticsTable > tbody > tr {
+    height: 48px;
+}
+.analyticsTable > tbody > tr td{
+    padding: 0 12px;
+    text-align: center;
+    border-bottom: var(--border-divider, 1px) solid var(--border-thin, rgba(0, 0, 0, 0.07));
+}

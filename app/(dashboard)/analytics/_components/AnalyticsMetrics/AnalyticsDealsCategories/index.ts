@@ -1,3 +1,3 @@
 import AnalyticsDealsCategories from "./AnalyticsDealsCategories";
 
-export AnalyticsDealsCategories
+export default AnalyticsDealsCategories

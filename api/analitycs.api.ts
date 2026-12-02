@@ -1,12 +1,23 @@
 import { api } from "@/components/shared/api/client";
 import type { AnalyticsResponse } from "@/components/modules/types/analytics.types";
 
+export type AnalyticsParams = {
+    period?: string;
+    from?: string;
+    to?: string;
+};
 
 export const analyticsApi = {
-    async getAnalytics(signal?: AbortSignal) {
+    async getAnalytics(
+        params?:AnalyticsParams, 
+        signal?: AbortSignal
+    ) {
         const { data } = await api.get<AnalyticsResponse>(
             '/procurement/analytics',
-            { signal }
+            { 
+                params,
+                signal
+            }
         );
         return data;
     },

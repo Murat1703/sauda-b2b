@@ -1,3 +1,3 @@
 import AnalyticsDealsSuppliers from "./AnalyticsDealsSuppliers";
 
-export AnalyticsDealsSuppliers
+export default AnalyticsDealsSuppliers
