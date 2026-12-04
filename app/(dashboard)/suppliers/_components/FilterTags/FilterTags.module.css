@@ -1,0 +1,8 @@
+.filterTags{
+    display: flex;
+    align-items: center;
+    align-content: center;
+    gap: 10px 8px;
+    align-self: stretch;
+    flex-wrap: wrap;
+}

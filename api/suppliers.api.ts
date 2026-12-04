@@ -1,20 +1,26 @@
 import { api } from '@/components/shared/api/client';
-import type { SuppliersResponse, GetSuppliersParams } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type { SuppliersResponse, GetSuppliersParams,SupplierFilters } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 
 
 export const suppliersApi = {
     async getSuppliers(
-        params?:GetSuppliersParams,
-        signal?:AbortSignal,
+        params: GetSuppliersParams = {},
+        signal?: AbortSignal,
     ) {
+        const { filters, ...rest } = params;
+
         const { data } = await api.get<SuppliersResponse>(
             '/procurement/suppliers',
             {
-                params,
+                params: {
+                    ...rest,
+                    ...filters
+                },
                 signal,
             }
         );
+
         return data;
     },
     async addSupplierToFavorite(supplierId: number) {

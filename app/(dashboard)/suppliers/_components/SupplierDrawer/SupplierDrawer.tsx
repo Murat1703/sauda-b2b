@@ -1,12 +1,11 @@
 import Title from '@/components/shared/ui/Title';
-import type{ SupplierInfo } from '../../suppliers.types';
 import cls from './SupplierDrawer.module.css'
-import { useSupplier } from '@/components/modules/hooks/useSupplier';
 import Image from 'next/image';
 import { CloseIcon, FavoriteFilledIcon, FavoriteIcon, MessageIcon, MoreIcon, NoteBookIcon } from '@/components/shared/ui/icons';
 import SupplierDrawerContent from './SupplierDrawerContent';
 import Button from '@/components/shared/ui/Button';
 import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers';
+import { useSuppliers } from '@/components/modules/hooks/useSuppliers';
 
 type drawerProps = {
     onClose: ()=> void, 
@@ -15,16 +14,25 @@ type drawerProps = {
 
 
 export default function SupplierDrawer({ onClose, id }: drawerProps){
-    const{
-        data, isLoading, error
-    } = useSupplier(id)
+
+    const {
+        supplier: {
+            data,
+            isLoading,
+            error
+        }
+    } = useSuppliers({},id);
+    console.log('supplier from quer hook', data)
 
     const {toggleFavorite} = useSupplierFavorite()
 
     if (isLoading) return 
     if (error) return <span>{error?.message}</span>
 
-    console.log('SupplierDrawer data', data)
+
+    const isFavorite = toggleFavorite.isPending
+        ? !toggleFavorite.variables.isFavorite
+        : data.supplier.is_favorite;
 
     const handleFavorite = () => {
         toggleFavorite.mutate({
@@ -32,6 +40,8 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
             isFavorite: data.supplier.is_favorite,
         });
     };
+
+
     return(
         <div className={cls.supplierDrawerWrapper} onClick={onClose}>
             <div className={cls.suppplierDrawerInner}>
@@ -39,11 +49,21 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                     <div className={cls.supplierDrawerHeader}>
                         <div className={cls.titleBlock}>
                             <div className={cls.titleImgWrapper}>
-                                <Image src={data.supplier.logo_url ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkncHLDH1oKS7ZmN9J36R8qrH196BYt5kDbDrjqExeJAlW-1JzwJc-Ivo&s=10'} width={32} height={32} alt={data?.supplier.name}/>
+                                <Image 
+                                    src={data.supplier.logo_url ?? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkncHLDH1oKS7ZmN9J36R8qrH196BYt5kDbDrjqExeJAlW-1JzwJc-Ivo&s=10'} 
+                                    width={32} 
+                                    height={32} 
+                                    alt={data?.supplier.name}
+                                />
                             </div>
-                            <Title as='h3' size='lg'>
-                                {data?.supplier.name}
-                            </Title>
+                            <div className={cls.titleTextWrapper}>
+                                <Title as='h3' size='lg'>
+                                    {data?.supplier.name}
+                                </Title>
+                                {data?.supplier.is_favorite && <span className={cls.favorite}>В избранном</span>}
+                                {data?.supplier.is_blacklisted && <span className={cls.blackList}>В черном списке</span>}
+
+                            </div>
                         </div>
                         <button onClick={onClose}>
                             <CloseIcon />
@@ -56,11 +76,10 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                             <span>Написать</span>
                         </Button>
                         <Button className={cls.supplierDrawerFooterBtn} onClick={handleFavorite}>
-                            {data?.supplier.is_favorite == true ?
-                            <FavoriteFilledIcon/> :<FavoriteIcon />}
-                            
+                            {isFavorite ?
+                            <FavoriteFilledIcon/> :<FavoriteIcon />}                            
                             <span>
-                                {data?.supplier.is_favorite == true ?
+                                {isFavorite ?
                                 'В избранном': 'В избранное'}
                             </span>
                         </Button>

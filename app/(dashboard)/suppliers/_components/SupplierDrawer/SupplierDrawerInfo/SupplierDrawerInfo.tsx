@@ -5,6 +5,7 @@ import { useSupplierDrawerInfo } from '@/components/modules/hooks/useSupplierDra
 import Title from '@/components/shared/ui/Title'
 import { CopyIcon, StarIcon } from '@/components/shared/ui/icons'
 import { formatShortDate } from '@/components/shared/lib/date/formatShortDate'
+import DashboardMetrics from '@/components/widgets/DashboardMetrics/DashboardMetrics'
 
 type props = {
     id: number
@@ -20,12 +21,22 @@ export default function SupplierDrawerInfo({id}:props){
 
     return(
         <div className={cls.supplierDrawerInfo}>
+            {data?.is_blacklisted && 
+            <DashboardMetrics className={cls.supplierDrawerBlackList}>
+                <div className={cls.supplierInfoDrawerBlackListTitle}>
+                    <Title as='h4' size='md'>
+                        Поставщик в черном списке
+                    </Title>
+                    <span>Причина: {data?.blacklist_reason?.text}</span>
+                </div>
+                {data?.blacklist_reason?.name !==null && <span className={cls.blackListAdded}>Добавил: {data?.blacklist_reason?.name}</span>}
+            </DashboardMetrics>}
             <div className={cls.supplierDrawerInfoCounters}>
                 <DashboardMetricsCounter className={cls.supplierInfoCounter}>
                     <div>
                         <div>
                             <Title as='h3' size='lg'>
-                                {data?.stats.rating}
+                                {data?.stats.rating ? data?.stats.rating : '0'}
                             </Title>
                             <StarIcon />
                         </div>

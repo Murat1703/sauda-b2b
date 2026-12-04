@@ -4,6 +4,10 @@ export type SupplierDrawerFilter  =  'about' | 'responses' | 'deals';
 export type GetSuppliersParams = {
     tab?: SupplierFilter;
     page?: number;
+    per_page?: number;
+    last_page?: number;
+    total?: number;
+    current_page?: number;
     filters?: SupplierFilters;
     signal?: AbortSignal;
 };
@@ -80,9 +84,14 @@ export type SupplierInfo = {
     contacts: SupplierInfoContacts,
     about: string | null,
     attachments: string[],
-    blacklist_reason: string | null
+    blacklist_reason: SupplierBlackListReason
 }
 
+type SupplierBlackListReason = {
+    id: number | null;
+    name: string | null;
+    text: string | null;
+}
 export type SupplierTabs = Record<SupplierFilter, number>;
 
 export type SuppliersResponse = {
@@ -96,6 +105,8 @@ export type SuppliersResponse = {
 
 export type SupplierFilters = {
     recommended: boolean;
-    category_id: number | null;
-    region_id: number | null;
+    category_id: number[] | null;
+    region_id: number[] | null;
+    search_by: string | null;
+    q: string | null;
 };

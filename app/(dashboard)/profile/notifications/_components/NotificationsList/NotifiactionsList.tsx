@@ -22,9 +22,6 @@ export default function NotificationsList () {
         readNotification
     } = useNotifications(0 , perPage, page);
 
-    console.log(
-        'notifications PAge = ', notifications
-    )
 
     const handlePerPageChange = (value: number) => {
         setPerPage(value);

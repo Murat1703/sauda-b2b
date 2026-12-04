@@ -35,6 +35,31 @@
     gap: 8px;
     flex: 1 0 0;
 }
+.titleTextWrapper{
+    display: flex;
+    align-self: stretch;
+    gap: 4px;
+}
+.titleTextWrapper > span{
+    height: fit-content;
+    display: flex;
+    padding: 2px 6px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    border-radius: 6px;
+}
+.favorite{
+    background: var(--content-success);
+    color: var(--bg-white);
+    }
+.blackList{
+    background: var(--content-error);
+    color: var(--bg-white);
+}
 .titleImgWrapper{
     width: 32px;
     height: 32px;

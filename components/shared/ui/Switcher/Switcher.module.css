@@ -15,3 +15,7 @@
     border-radius: 50%;
     background: var(--bg-white);
 }
+.active > div{
+    justify-content: flex-end;
+    background: var(--bg-accent);
+}

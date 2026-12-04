@@ -21,14 +21,18 @@ export function useSupplierFavorite() {
                 ? suppliersApi.deleteSuppliersFromFavorite(id)
                 : suppliersApi.addSupplierToFavorite(id),
 
-        onSettled: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: ['suppliers'],
-            });
+        onSettled: async (_, __, { id }) => {
+            await Promise.all([
+                queryClient.invalidateQueries({
+                    queryKey: ['suppliers'],
+                }),
+
+                queryClient.invalidateQueries({
+                    queryKey: ['supplier', id],
+                }),
+            ]);
         },
     });
 
-    return {
-        toggleFavorite,
-    };
+    return { toggleFavorite };
 }

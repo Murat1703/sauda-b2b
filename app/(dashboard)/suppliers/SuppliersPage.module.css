@@ -3,6 +3,7 @@
     flex-direction: column;
     gap: 16px;
     align-self: stretch;
+    height: 100%;
 }
 .suppliersTitleBlock{
     display: flex;
@@ -28,6 +29,7 @@
     gap: 12px;
     border-radius: 14px;
     background: var(--bg-white);
+    position: relative;
 }
 .filterSearchBy{
     display: flex;
@@ -35,6 +37,7 @@
     align-items: center;
     gap: 8px;
     border-right: 1px solid var(--border-low);
+    position: relative;
 }
 .iconWrapper{
     width: 16px;
@@ -59,4 +62,54 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+.selectedFilters{
+    display: flex;
+    align-items: center;
+    align-content: center;
+    gap: 10px 8px;
+    align-self: stretch;
+    flex-wrap: wrap;
+}
+.selectedFilters > div{
+    display: flex;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 200px;
+    background: var(--bg-secondary-light, #EDEEEB);
+}
+.label{
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+}
+.label > span{
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--text-primary);
+}
+.label > span:nth-child(2){
+    font-weight: 500
+}
+.selectedFilters > div > button{
+    width: 16px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropDownSearchBy{
+    position: absolute;
+    bottom:  -25px;
+    left: 0;
+    width: fit-content;
+    background: var(--bg-white);
+    display: flex;
+    padding: 2px 8px;
+    cursor: pointer;
+    width: 100%;
 }
