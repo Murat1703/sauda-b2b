@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { SuppliersResponse, GetSuppliersParams,SupplierFilters, SuppliersInvite } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type { SuppliersResponse, GetSuppliersParams,SupplierFilters, SuppliersInvite, SupplierBlackListReasonParams } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 
 
@@ -26,6 +26,13 @@ export const suppliersApi = {
     async addSupplierToFavorite(supplierId: number) {
         const response = await api.post(
             `/procurement/suppliers/${supplierId}/favorite`
+        );
+        return response.data;
+    },
+    async addSupplierToBlackList(params:SupplierBlackListReasonParams,supplierId: number) {
+        const response = await api.post(
+            `/procurement/suppliers/${supplierId}/blacklist`,
+            params
         );
         return response.data;
     },

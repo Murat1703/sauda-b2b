@@ -115,3 +115,6 @@ export type SuppliersInvite = {
     company_name: string,
     email: string
 }
+export type SupplierBlackListReasonParams = {
+   reason_text:string
+}

@@ -6,6 +6,8 @@ import SupplierDrawerContent from './SupplierDrawerContent';
 import Button from '@/components/shared/ui/Button';
 import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers';
 import { useSuppliers } from '@/components/modules/hooks/useSuppliers';
+import { useState } from 'react';
+import SupplierBlackListModal from './SupplierBlackListModal';
 
 type drawerProps = {
     onClose: ()=> void, 
@@ -22,7 +24,9 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
             error
         }
     } = useSuppliers({},id);
-    console.log('supplier from quer hook', data)
+
+    const [showBlackListModal, setShowBlackListModal] = useState(false)
+
 
     const {toggleFavorite} = useSupplierFavorite()
 
@@ -40,6 +44,14 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
             isFavorite: data.supplier.is_favorite,
         });
     };
+
+
+    const handleOpenModalBlackList = () => {
+        setShowBlackListModal(true)
+    }
+    const handleCloseModalBlackList = () => {
+        setShowBlackListModal(false)
+    }
 
 
     return(
@@ -87,12 +99,13 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                             <NoteBookIcon />
                             <span>Мои заметки</span>
                         </Button>
-                        <Button className={`${cls.moreIcon}`}>
+                        <Button className={`${cls.moreIcon}`} onClick={handleOpenModalBlackList}>
                             <MoreIcon />
                         </Button>
                     </div>
                 </div>
             </div>
+            {showBlackListModal && <SupplierBlackListModal supplier={data?.supplier} onClose={handleCloseModalBlackList}/>}
         </div>
     )
 }

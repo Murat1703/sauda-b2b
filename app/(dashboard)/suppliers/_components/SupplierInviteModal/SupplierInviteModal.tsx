@@ -3,9 +3,10 @@ import cls from './SupplierInviteModal.module.css'
 import Title from '@/components/shared/ui/Title'
 import Button from '@/components/shared/ui/Button'
 import { useSuppliers } from '@/components/modules/hooks/useSuppliers'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { SuppliersInvite } from '../../suppliers.types'
 import CheckFiledIcon from '@/components/shared/ui/icons/CheckFilledIcon'
+import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 
 type props = {
     onClose: () => void
@@ -40,13 +41,15 @@ export default function SupplierInviteModal({onClose}:props){
             email: ''
         })
     }
+    
+    const ref = useRef<HTMLFormElement>(null);
+    useClickOutside(ref, onClose)
 
 
 
     return(
         <div className={cls.supplierInviteModal}>
-            <form className={cls.supplierInviteModalContent} onSubmit={ handleSubmit}>
-
+            <form ref={ref} className={cls.supplierInviteModalContent} onSubmit={ handleSubmit}>
                 <div className={cls.titleBlock}>
                     <div></div>
                     <button onClick={onClose} className={cls.closeBtn}>

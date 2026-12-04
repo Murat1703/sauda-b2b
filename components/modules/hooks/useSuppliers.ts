@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { suppliersApi } from '@/api/suppliers.api';
-import type {  GetSuppliersParams, SuppliersInvite } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type {  GetSuppliersParams, SupplierBlackListReasonParams, SuppliersInvite } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 export function useSuppliers(
     params: GetSuppliersParams = {},
@@ -49,6 +49,23 @@ export function useSuppliers(
         }
     });
 
+    const blackListSupplier = useMutation({
+
+        mutationKey: ['suppliers', 'blacklist'],
+
+        mutationFn: ({params, id}: {
+            params: SupplierBlackListReasonParams;
+            id: number;
+        }) => 
+            suppliersApi.addSupplierToBlackList(params, id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers']
+            });
+        }
+    });
+
     const addFavorite = useMutation({
         mutationFn: (id: number) =>
             suppliersApi.addSupplierToFavorite(id),
@@ -75,6 +92,7 @@ export function useSuppliers(
         suppliers,
         supplier,
         addFavorite,
+        blackListSupplier,
         removeFavorite,
         inviteSupplier
     };
