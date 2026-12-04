@@ -43,6 +43,10 @@
     gap: 6px;
     flex: 1 0 0;
 }
+.blackListInfo > span,
+.blackListInfo > div:last-child {
+    opacity: .5
+}
 .itemRating{
     display: flex;
     align-items: flex-start;

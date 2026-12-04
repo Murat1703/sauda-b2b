@@ -49,7 +49,7 @@ export default function SupplierItem({item}: suppplierItemProps){
                             alt={item.name}
                         />
                     </div>
-                    <div className={cls.supplierInfoCompany}>
+                    <div className={`${cls.supplierInfoCompany} ${item.is_blacklisted ? cls.blackListInfo : ''}`}>
                         <div>
                             <span>{item.number}</span>
                             {item.is_favorite && <span className={cls.favorite}>В избранном</span>}

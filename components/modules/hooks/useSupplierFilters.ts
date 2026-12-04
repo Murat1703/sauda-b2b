@@ -98,9 +98,10 @@ export function useSupplierFilters() {
             .map(Number)
             .filter(id => Number.isInteger(id) && id > 0),
 
-        region_id: Number(
-            searchParams.get('region_id')
-        ) || null,
+        region_id: searchParams
+            .getAll('region_id')
+            .map(Number)
+            .filter(id => Number.isInteger(id) && id > 0),
         search_by: searchParams.get('search_by') || null,
         q: searchParams.get('q') || null
     };

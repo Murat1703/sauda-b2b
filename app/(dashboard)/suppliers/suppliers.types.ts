@@ -110,3 +110,8 @@ export type SupplierFilters = {
     search_by: string | null;
     q: string | null;
 };
+
+export type SuppliersInvite = {
+    company_name: string,
+    email: string
+}

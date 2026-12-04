@@ -6,10 +6,10 @@ type ButtonProps = ComponentProps<'button'>;
 
 
 export default function Button({
-    children, onClick, className
+    children, onClick, className, type='button'
 }:ButtonProps){
     return(
-        <button onClick={onClick} className={`${cls.btn} ${className?? className}`}>
+        <button type={type} onClick={onClick} className={`${cls.btn} ${className?? className}`}>
             {children}
         </button>
     )

@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { SuppliersResponse, GetSuppliersParams,SupplierFilters } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type { SuppliersResponse, GetSuppliersParams,SupplierFilters, SuppliersInvite } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 
 
@@ -39,6 +39,12 @@ export const suppliersApi = {
         const response = await api.get(
             `/procurement/suppliers/${supplierId}`,
             {signal}
+        );
+        return response.data;
+    },
+    async inviteSupplier(params:SuppliersInvite) {
+        const response = await api.post(
+            `/procurement/suppliers/invite`,params
         );
         return response.data;
     },

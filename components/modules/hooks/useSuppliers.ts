@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { suppliersApi } from '@/api/suppliers.api';
-import type {  GetSuppliersParams } from '@/app/(dashboard)/suppliers/suppliers.types';
+import type {  GetSuppliersParams, SuppliersInvite } from '@/app/(dashboard)/suppliers/suppliers.types';
 
 export function useSuppliers(
     params: GetSuppliersParams = {},
@@ -35,6 +35,20 @@ export function useSuppliers(
         staleTime: 60_000,
     });
 
+    const inviteSupplier = useMutation({
+
+        mutationKey: ['suppliers', 'invite'],
+
+        mutationFn: (params: SuppliersInvite) =>
+            suppliersApi.inviteSupplier(params),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers']
+            });
+        }
+    });
+
     const addFavorite = useMutation({
         mutationFn: (id: number) =>
             suppliersApi.addSupplierToFavorite(id),
@@ -62,5 +76,6 @@ export function useSuppliers(
         supplier,
         addFavorite,
         removeFavorite,
+        inviteSupplier
     };
 }

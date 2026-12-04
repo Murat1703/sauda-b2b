@@ -20,14 +20,15 @@ import Pagination from '@/components/shared/ui/Pagination';
 import { useCategories } from '@/components/modules/hooks/useCategories';
 import FilterTagsCategories from '../FilterTags/FilterTagsCategories';
 import {CloseCircleIcon} from '@/components/shared/ui/icons'
+import SupplierInviteModal from '../SupplierInviteModal';
 
 export default function SupplierPageContent(){
 
   const [perPage, setPerPage] = useState(10);
   const [page, setPage] = useState(1);
   const [showFilterTags, setShowFilterTags] = useState(false);
-  const [searchBy, setSearchBy] = useState('bin');
   const [showSearchBy, setShowSearchBy] = useState(false);
+  const [showInviteModal, setShowInviteModal] = useState(false);
 
 
   const { activeTab, setActiveTab } = useQueryTab(
@@ -80,7 +81,7 @@ export default function SupplierPageContent(){
       } = useCategories();
 
 
-    if (categoriesData==undefined || isCategoriesLoading) return <div>Загрузка категорий...</div>;
+    if (categoriesData==undefined || isCategoriesLoading) return <div>Загрузка...</div>;
 
 
     const handleGetCategories = () =>{
@@ -123,10 +124,12 @@ export default function SupplierPageContent(){
     }
 
 
-    const handleShowSearchBy = () =>{
-      
+    const handleShowInviteModal = () =>{
+      setShowInviteModal(true);
     }
-
+    const handleCloseInviteModal = () =>{
+      setShowInviteModal(false);
+    }
 
     const handleChangeSearchBy = (value: string) => {
       setFilter(
@@ -148,7 +151,7 @@ export default function SupplierPageContent(){
           <Title as='h1' size='xl'>
             Поставщики
           </Title>
-          <Button>
+          <Button onClick={handleShowInviteModal}>
             <EmailIconWhite />
             <span>Пригласить поставщика</span>
           </Button>
@@ -268,6 +271,7 @@ export default function SupplierPageContent(){
             onPerPageChange={handlePerPageChange}
           />
         </PageContent>
+        {showInviteModal && <SupplierInviteModal onClose={handleCloseInviteModal} />}
         </>
     )
 }
