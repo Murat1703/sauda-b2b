@@ -53,7 +53,7 @@ export default function AnalyticsContent(){
                 <Title as='h1' size='xl'>
                     Аналитика
                 </Title>
-                <Button onClick={handleExport}>
+                <Button onClick={handleExport} className={cls.exportBtn}>
                     <ExcelIcon />
                     <span>Экспорт в Excel</span>
                 </Button>

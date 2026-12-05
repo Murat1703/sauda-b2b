@@ -85,11 +85,9 @@ export default function SupplierPageContent(){
 
 
     const handleGetCategories = () =>{
-      console.log('categories', categoriesData);
       setShowFilterTags(true)
     }
     const handleRemoveCategory = (categoryId: number) => {
-        // setCatArr(prev => prev.filter(id => id !== categoryId));
       setFilter(
           'category_id',
           (filters.category_id ?? []).filter(id => id !== categoryId)

@@ -11,6 +11,9 @@
     align-items: flex-end;
     align-self: stretch;
 }
+.suppliersTitleBlock > button{
+    align-self: flex-end;
+}
 .filtersButtons{
     display: flex;
     flex: 1 0 0;

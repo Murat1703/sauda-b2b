@@ -1,0 +1,120 @@
+    export type RfqsResponse = {
+        data: RfqsItem[],
+        current_page: number,
+        last_page: number, 
+        per_page: number,
+        total: number,
+        tabs: RfqsTabsCounts,
+    }
+
+    export type RfqsTabsCounts = {
+        all: number,
+        mine: number,
+        approval: number,
+        archived: number
+    }
+
+    export type RfqsItem = { 
+        id: number,
+        number: string,
+        title: string,
+        status: RfqsStatus,
+        is_private: boolean,
+        object: RfqsObject,
+        city: string,
+        categories: RfqsCategory[],
+        summary_mode: string,
+        budget: number,
+        published_at: string,
+        responses_until: string,
+        days_left: number | null,
+        created_at: string,
+        responsible: RfqsResponsible,
+        approval: null,
+        stats: RfqsStats,
+        deals: RfqsDeal[],
+        actions: string[]
+    }
+    
+    export type RfqsStatus = {
+        value: string,
+        label: string
+    }
+
+    export type RfqsObject = {
+        id: number,
+        number: string,
+        type: string,
+        type_label: string,
+        name: string,
+        display_name: string,
+        city: string,
+        address: string,
+        map_url: string | null,
+        acceptance_hours: string
+
+    }
+
+    export type RfqsCategory = {
+        id: number,
+        name: string,
+        parent_id: number | null
+    }
+
+    export type RfqsResponsible = {
+        id: number,
+        number: string,
+        full_name: string,
+        short_name: string,
+        role: string,
+        role_label: string,
+        phone: string,
+        email: string | null,
+        avatar_url: string | null,
+        is_me: boolean,
+    }
+
+    export type RfqsStats = {
+        responses_count: number,
+        new_responses_count: number,
+        views_count: number,
+        participants_count: number
+    }
+
+    export type RfqsDeal = {
+        id: number,
+        number: string,
+        status: RfqsStatus,
+        supplier: RfqsSupplier
+    }
+
+    export type RfqsSupplier = {
+        id: number,
+        number: string,
+        type: string,
+        name: string,
+        bin: string,
+        logo_url: string | null,
+        city: string,
+        rating: number | null
+    }
+    
+    export type RfqsTabFilter = 'all' | 'mine' | 'approval' | 'archived';
+
+    export type RfqsParams = {
+    per_page?: number,
+    page?: number,
+    tab?: RfqsTabFilter,
+    sort?: 'newest' | 'oldest' | 'deadline',
+    status?: string[],
+    object_id?: number[],
+    category_id?: number[],
+    responsible_id?: number[],
+    city?: number[],
+    participation?: 'none' | 'draft' | 'responded',
+    favorites?: boolean,
+    created_from?: string,
+    created_to?: string,
+    search_by?:string,
+    q?: string
+    }

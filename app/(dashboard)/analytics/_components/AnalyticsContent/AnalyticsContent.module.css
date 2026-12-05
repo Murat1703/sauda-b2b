@@ -10,3 +10,6 @@
     align-items: flex-end;
     align-self: stretch;
 }
+.exportBtn{
+    align-self: flex-end!important;
+}

@@ -1,0 +1,16 @@
+.rgfqsContent{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: stretch;
+    flex: 1 0 0;
+}
+.rfqsTitleBlock{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-self: stretch;
+}
+.rfqsTitleBlock > button{
+    align-self: flex-end;
+}
