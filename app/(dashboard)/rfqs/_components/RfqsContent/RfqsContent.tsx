@@ -5,13 +5,9 @@ import cls from './RfqsContent.module.css'
 import Button from '@/components/shared/ui/Button'
 import { PlusIcon } from '@/components/shared/ui/icons'
 import RfqsInfo from '../RfqsInfo'
-import { useRfqs } from '@/components/modules/hooks/useRfqs'
 
 export default function RfqsContent(){
 
-    const {rfqs} = useRfqs();
-
-    if (!rfqs.data) return
 
     return(
         <div className={cls.rgfqsContent}>
@@ -24,7 +20,7 @@ export default function RfqsContent(){
                     <span>Создать заявку</span>
                 </Button>
             </div>
-            <RfqsInfo rfqs={rfqs.data}/>
+            <RfqsInfo />
         </div>
     )
 }

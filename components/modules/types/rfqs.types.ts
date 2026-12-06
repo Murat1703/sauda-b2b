@@ -30,12 +30,40 @@
         days_left: number | null,
         created_at: string,
         responsible: RfqsResponsible,
-        approval: null,
+        approval: RfqsApproval,
         stats: RfqsStats,
         deals: RfqsDeal[],
         actions: string[]
     }
+
+    export type RfqsApproval = {
+        can_decide: boolean,
+        decided_at: string | null, 
+        id: number, 
+        reason: string | null, 
+        status: RfqsStatus,
+        steps: RfqsApprovalStep[] | null
+    }
     
+    export type RfqsApprovalStep = {
+        decided_at: null | string,
+        is_current: boolean,
+        member: RfqsApprovalStepMember,
+        position: number,
+        status: string
+    }
+    export type RfqsApprovalStepMember = {
+        avatar_url: string | null,
+        email: string | null,
+        full_name: string,
+        id: number,
+        is_me: boolean,
+        number: string,
+        phone: string,
+        role: string,
+        role_label: string,
+        short_name: string
+    }
     export type RfqsStatus = {
         value: string,
         label: string
@@ -102,6 +130,7 @@
     export type RfqsTabFilter = 'all' | 'mine' | 'approval' | 'archived';
 
     export type RfqsParams = {
+    signal?: AbortSignal,
     per_page?: number,
     page?: number,
     tab?: RfqsTabFilter,

@@ -1,0 +1,391 @@
+.listItem{
+    display: flex;
+    padding: 20px 16px;
+    justify-content: space-between;
+    align-items: flex-start;
+    align-self: stretch;
+    background: var(--bg-white);
+    border-radius: 20px;
+}
+.left{
+    display: flex;
+    align-items: flex-start;
+    flex: 1 0 0;
+}
+.rfqsInfo{
+    display: flex;
+    width: 444px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+.rfqsTitleBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+.rfqsTitleBlock > span{
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 133.333% */
+    letter-spacing: -0.007px;
+}
+.rfqsCategories{
+    display: flex;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 6px;
+    align-self: stretch;
+    flex-wrap: wrap;
+}
+.category{
+    display: flex;
+    padding: 2px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--bg-secondary-light, #EDEEEB);
+    color: var(--content-secondary);
+    font-size: 14px;
+    line-height: 16px;
+}
+.rfqsTitleBlock > div{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rfqsTitleBlock > div > span{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.rfqsTitleBlock > div > span:nth-child(1){
+    color: var(--content-secondary);
+}
+.rfqsDeadLineInfo{
+    display: flex;
+    padding: 0 32px 0 64px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+.rfqsDeadLineInfoItem{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+}
+.rfqsDeadLineInfoItem > span{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    display: -webkit-box;
+}
+.rfqsDeadLineInfoItem > span:nth-child(1){
+    color: var(--content-secondary);
+    width: 120px;
+}
+.right{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+.closedInfo{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    width: 276px;
+    flex: 1 0 0;
+}
+.closedTop{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.closedInfoItems{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+.closedInfoItems > div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+.closedInfoItems > div > span{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px; /* 157.143% */
+}
+.closedInfoItems > div > span:nth-child(1){
+    width: 120px;
+    color: var(--content-secondary);
+}
+.closedInfoLink{
+    display: flex;
+    padding: 9px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    align-self: stretch;
+    border-radius: 15px;
+    background: var(--Bg-Secondary, #E3E5E2);
+}
+.closedInfoLink:hover{
+    background: var(--hover-low)
+}
+.actionBtn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 48px;
+    width: 40px;
+    height: 40px;
+}
+.actionBtn:hover{
+    background: var(--hover-low)
+}
+.approval{
+    display: flex;
+    width: 276px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.approvalContent{
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+}
+.approvalContent > div:nth-child(1){
+    display: flex;
+    width: 236px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.approvalContent > div:nth-child(2){
+    width: 40px;
+}
+.approvalSteps{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.approvalSteps > li{
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+.approvalStepName{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    align-self: stretch;
+}
+.approvalStepName > span:nth-child(1){
+    font-size: 14px;
+    line-height: 16px;
+}
+.approvalStepName > span:nth-child(2){
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--content-secondary);
+}
+.approvalStepIcon{
+    margin-top: 3px;
+    width: 10px;
+    height: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--content-success);
+    border-radius: 50%;
+    position: relative;
+}
+.approvalStepIcon > svg{
+    width: 75%;
+    height: 75%;
+}
+.approvalSteps > li:last-child > .approvalStepIcon::after{
+    display: none;
+}
+.approvalStepIcon::after{
+    content: '';
+    position: absolute;
+    bottom: -27px;
+    left: 4px;
+    width: 1px;
+    height: 23px;
+    background: var(--border-low);
+    border-radius: 32px;
+}
+.rejected{
+    opacity: .4;
+}
+.approval > button{
+    align-self: stretch;
+}
+
+.dealApproval{
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    gap: 12px;
+    width: 276px;
+}
+.dealApprovalTop{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.selectedInfo{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+.selectedItem{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch
+}
+.selectedItem > span{
+    font-size: 14px;
+    line-height: 22px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+}
+.selectedItem > span:nth-child(1){
+    width: 120px;
+    color: var(--content-secondary);
+}
+.rfqSummarizing{
+    display: flex;
+    align-self: stretch;
+    align-items: flex-start;
+}
+.summarizingContent{
+    display: flex;
+    width: 236px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.counters{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.counters > li{
+    display: flex;
+}
+.counters > li > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.counters > li > span:nth-child(1){
+    width: 168px;
+    color: var(--content-secondary);
+}
+.newResponsesCount{
+    color: var(--content-planned);
+}
+.summarizingButtons{
+    display: flex;
+    flex-direction: column;
+}
+
+.canceled{
+    width: 276px;
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    gap: 12px;
+}
+.canceledTop{
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+    justify-content: space-between;
+}
+
+.collecting{
+    display: flex;
+    align-items: flex-end;
+    align-self: stretch;
+    width: 276px;
+}
+.collectingInfo{
+    display: flex;
+    width: 236px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.collectingInfoStats{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: stretch;
+}
+.collectingInfoStats > li{
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+}
+.collectingInfoStats > li > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.collectingInfoStats > li > span:nth-child(1){
+    color: var(--content-secondary);
+    width: 160px;
+}
+.collectingButtons{
+    display: flex;
+    flex-direction: column;
+}
