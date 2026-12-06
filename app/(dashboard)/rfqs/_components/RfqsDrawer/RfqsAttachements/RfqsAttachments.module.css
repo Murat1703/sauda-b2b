@@ -1,0 +1,27 @@
+.titleBlock{
+    display: flex;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.attachmentsList > li{
+    display: flex;
+    padding: 6px 0;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-bottom: 0.5px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.attachmentsList > li:last-child{
+    border: none
+}
+.downloadButtons{
+    display: flex;
+    align-items: center;
+}
+.downloadButtons > a{
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

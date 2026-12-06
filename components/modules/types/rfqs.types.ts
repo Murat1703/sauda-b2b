@@ -31,12 +31,62 @@
         created_at: string,
         responsible: RfqsResponsible,
         approval: RfqsApproval,
+        items: RfqTableItems[] | null,  
+        can_decide: boolean,
+        reason: string | null, 
+        supplier: RfqsSupplier,      
+        type: RfqsStatus,   
         stats: RfqsStats,
         deals: RfqsDeal[],
         actions: string[],
         creator: RfqsItemCreator,
         results_at: string,
+        delivery_until: string,
+        payment_mode: string,
+        payment_term: PaymentTerm,
+        attachments: RfqsAttachment[]
     }
+
+    export type RfqsAttachment = {
+        collection:string,
+        created_at: string,
+        id:string,
+        mime: string,
+        name: string,
+        size: number,
+        url: string
+    }
+
+    export type PaymentTerm = {
+        id:number,
+        name: string,
+        stages: PaymentStage[]
+    }
+    export type PaymentStage = {
+        percent: number, 
+        trigger: string
+    }
+
+    export type RfqTableItems = {
+        brand: string,
+        id:number,
+        id_deal:number,
+        model: string,
+        name: string,
+        position: number,
+        quantity: number,
+        remaining: number,
+        reserved: number,
+        status: string | null,
+        status_label: string,
+        unit: RfqUnit
+    }
+    export type RfqUnit = {
+        code: string, 
+        id: number,
+        name: string
+    }
+
     export type RfqsItemCreator = {
         avatar_url: string,
         email: string | null,
@@ -144,22 +194,57 @@
     export type RfqsTabFilter = 'all' | 'mine' | 'approval' | 'archived';
 
     export type RfqsParams = {
-    signal?: AbortSignal,
-    per_page?: number,
-    page?: number,
-    tab?: RfqsTabFilter,
-    sort?: 'newest' | 'oldest' | 'deadline',
-    status?: string[],
-    object_id?: number[],
-    category_id?: number[],
-    responsible_id?: number[],
-    city?: number[],
-    participation?: 'none' | 'draft' | 'responded',
-    favorites?: boolean,
-    created_from?: string,
-    created_to?: string,
-    search_by?:string,
-    q?: string
+        signal?: AbortSignal,
+        per_page?: number,
+        page?: number,
+        tab?: RfqsTabFilter,
+        sort?: 'newest' | 'oldest' | 'deadline',
+        status?: string[],
+        object_id?: number[],
+        category_id?: number[],
+        responsible_id?: number[],
+        city?: number[],
+        participation?: 'none' | 'draft' | 'responded',
+        favorites?: boolean,
+        created_from?: string,
+        created_to?: string,
+        search_by?:string,
+        q?: string
     }
 
     export type RfqsDrawerFilter  =  'info' | 'reviews' | 'responses';
+
+    export type RfqsViewsParams = {
+        current_page?: number,
+        last_page?: number,
+        per_page?: number,
+        total?: number,
+        total_compaines?: number
+    }
+
+    export type RfqsViewsResponse = {
+        current_page: number,
+        data: RfqsViews[],
+        last_page: number,
+        per_page: number,
+        total: number,
+        total_compaines: number
+    }
+
+    export type RfqsViews = {
+        is_favorite: boolean,
+        supplier: RfqsViewSupplier,
+        viewed_at: string,
+        viewed_on: string
+    }
+
+    export type RfqsViewSupplier = {
+        bin: string,
+        city: string,
+        id: number,
+        logo_url: string | null,
+        name: string,
+        number: string,
+        rating: number,
+        type: string
+    }

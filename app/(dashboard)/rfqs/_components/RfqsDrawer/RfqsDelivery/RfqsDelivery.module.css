@@ -1,0 +1,64 @@
+.deliveryContent{
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    align-self: stretch;
+}
+.titleBlock{
+    display: flex;
+    align-self: stretch;
+    justify-content: space-between;
+}
+.deliveryTime{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 0 0;
+}
+.deliveryTimeDetails{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.deliveryTimeDetails > span,
+.deliveryTimeDetails > div > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.deliveryTimeDetails > span:nth-child(1){
+    color: var(--content-secondary);
+}
+.deliveryTimeDetails > div{
+    display: flex;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.deliveryInformation{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+    flex: 1 0 0;
+}
+.deliveryInformationItem{
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+.deliveryInformationItemDetails{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.deliveryInformationItemDetails > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.deliveryInformationItemDetails > span:nth-child(1){
+    color: var(--content-secondary);
+}

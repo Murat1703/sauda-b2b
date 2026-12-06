@@ -21,11 +21,12 @@ export default function RfqsInfo(){
         rfqsFilters,
   );
 
-    const {rfqs } = useRfqs({
+    const {rfqs} = useRfqs({
         tab: activeTab,
         per_page: perPage,
         page: page
     })
+
 
     if (!rfqs.data) return
 

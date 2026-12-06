@@ -2,13 +2,13 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { rfqsApi } from '@/api/rfqs.api';
-import type { RfqsParams } from '../types/rfqs.types';
+import type {
+    RfqsParams,
+    RfqsViewsParams
+} from '../types/rfqs.types';
 
-export function useRfqs(
-    params: RfqsParams = {},
-    id?: number | null
-) {
-    const rfqs = useQuery({
+export function useRfqs(params: RfqsParams = {}) {
+    const rfqs =  useQuery({
         queryKey: ['rfqs', 'list', params],
 
         queryFn: ({ signal }) =>
@@ -16,8 +16,11 @@ export function useRfqs(
 
         staleTime: 30_000,
     });
+    return {rfqs}
+}
 
-    const rfqsItem = useQuery({
+export function useRfqsItem(id?: number | null) {
+    const rfqsItem =  useQuery({
         queryKey: ['rfqs', 'detail', id],
 
         queryFn: ({ signal }) => {
@@ -29,12 +32,52 @@ export function useRfqs(
         },
 
         enabled: id != null,
-
         staleTime: 60_000,
     });
+    return {rfqsItem}
+}
 
-    return {
-        rfqs,
-        rfqsItem,
-    };
+export function useRfqsItemViews(
+    id?: number | null,
+    params: RfqsViewsParams = {} 
+) {
+    const rfqsItemViews = useQuery({
+        queryKey: ['rfqs', 'detail', id, 'views', params],
+
+        queryFn: ({signal}) => {
+            if (id == null) {
+                throw new Error('Не указан ID заявки');
+            }
+
+            return rfqsApi.getRfqItemViews(id, signal, params);
+        },
+
+        enabled: id != null,
+        staleTime: 60_000,
+    });    
+
+    return {rfqsItemViews}
+
+}
+
+export function useRfqsItemResonses(
+    id?: number | null,
+) {
+    const rfqsItemResponses = useQuery({
+        queryKey: ['rfqs', 'responses', id, 'responses'],
+
+        queryFn: ({signal}) => {
+            if (id == null) {
+                throw new Error('Не указан ID заявки');
+            }
+
+            return rfqsApi.getRfqItemResponses(id, signal);
+        },
+
+        enabled: id != null,
+        staleTime: 60_000,
+    });    
+
+    return {rfqsItemResponses}
+
 }

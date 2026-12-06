@@ -7,15 +7,15 @@ import RfqsDrawerDetails from './RfqsDrawerDetails'
 import { formatDateTime } from '@/components/shared/lib/date/formatDateTime'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
 import { formatRelativeDate } from '@/components/shared/lib/date/formatRelativeDate'
+import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 
 type Props = { 
     rfq: RfqsItem
 }
 
 export default function RfqsDrawerInfo({rfq}:Props){
-
-    console.log(rfq?.approval?.steps)
     return(
+        <>
         <RfqsDrawerItem>
             <div className={cls.titleBlock}>
                 <Title as="h4" size='md'>
@@ -114,12 +114,63 @@ export default function RfqsDrawerInfo({rfq}:Props){
                                     <span>Датa подведения итогов</span>
                                     <span>{formatDateTime(rfq.results_at)}</span>
                                 </li>
+                                {rfq.budget !== null && 
+                                <li>
+                                    <span>Бюджет</span>
+                                    <span>{formatNumber(rfq.budget)}₸</span>
+                                </li>}
                             </ul>
                         </RfqsDrawerDetails>
                     </div>
                 </div>
-                <div className={cls.categories}></div>
+                <div className={cls.categories}>
+                    <RfqsDrawerDetails>
+                        <div>
+                            <span>Категории</span>
+                        </div>
+                        <div className={cls.categoriesList}>
+                        {rfq.categories.map((cat, index)=>(
+                            <span key={index}>{cat.name}</span>
+                        ))}
+                        </div>
+                    </RfqsDrawerDetails>
+                </div>
             </div>
         </RfqsDrawerItem>
+        <RfqsDrawerItem>
+            <div className={cls.titleBlock}>
+                <Title as="h4" size='md'>
+                    Предмет закупки
+                </Title>
+                <button>
+                    <ChevronDropDownIcon/>
+                </button>
+            </div>
+            <table className={cls.infoTable}>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Наименование</th>
+                        <th>Бренд</th>
+                        <th>Модель/Артикул</th>
+                        <th>Кол-во</th>
+                        <th>Ед.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {rfq.items?.map((item, index)=>(
+                        <tr key={item.id}>
+                            <td>{index + 1}</td>
+                            <td>{item.name}</td>
+                            <td>{item.brand}</td>
+                            <td>{item.model}</td>
+                            <td>{item.quantity}</td>
+                            <td>{item.unit.name}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </RfqsDrawerItem>
+        </>
     )
 }

@@ -84,3 +84,49 @@
 .status{
     flex: 0!important;
 }
+.categories > div{
+    align-items: flex-start;
+    gap: 16px;
+}
+.categoriesList{
+    display: flex;
+    padding: 0 8px;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-self: stretch;
+    align-items: flex-start;
+}
+.categoriesList > span{
+    display: flex;
+    padding: 4px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--Bg-Secondary-Light, #EEEDEB);
+    font-size: 14px;
+    line-height: 16px;
+}
+.infoTable{
+    align-self: stretch;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.infoTable > thead{
+    background: #EDEEEB;
+}
+.infoTable > thead tr th{
+    font-size: 11px;
+    text-align: left;
+    line-height: 14px;
+    text-transform: uppercase;
+    color: var(--content-secondary);
+    letter-spacing: 0.44px;
+    padding: 10px 6px;
+    border: 1px solid var(--border-low);
+}
+.infoTable > tbody > tr td{
+    padding:  6px;
+    font-size: 14px;
+    line-height: 14px;
+}
