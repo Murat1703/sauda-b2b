@@ -10,35 +10,35 @@
 
 .selected {
     background: var(--bg-success);
-    color: var(--content-success);
+    color: var(--content-success)!important;
 }
 .success{
     background: var(--bg-success);
-    color: var(--content-success);
+    color: var(--content-success)!important;
 }
 
 .warning {
     background: var(--bg-warning);
-    color: var(--content-warning)
+    color: var(--content-warning)!important
 }
 
 .purple {
     background: #E8DEFA;
-    color: #7232C9;
+    color: #7232C9!important;
 }
 
 .info,
 .revision_requested {
     background: var(--bg-planned);
-    color: var(--content-planned);
+    color: var(--content-planned)!important;
 }
 
 .error {
     background: var(--bg-error);
-    color: var(--content-error);
+    color: var(--content-error)!important;
 }
 
 .neutral {
     background: #F0F1F3;
-    color: #717680;
+    color: #717680!important;
 }

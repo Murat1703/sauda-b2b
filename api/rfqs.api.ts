@@ -20,4 +20,12 @@ export const rfqsApi = {
 
         return data;
     },
+    async getRfqItem(id: number, signal?: AbortSignal){
+        const response = await api.get(
+            `/procurement/rfqs/${id}`,
+            {signal}
+        );
+        return response.data;
+    },
+
 };

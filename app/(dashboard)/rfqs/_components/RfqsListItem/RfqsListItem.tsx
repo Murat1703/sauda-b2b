@@ -8,13 +8,23 @@ import RfqDealApprovalActions from './RfqDealApprovalActions'
 import RfqCancelledACtions from './RfqCancelledActions'
 import RfqCollectingActions from './RfqCollectingActions'
 import RfqRejectedActions from './RfqRejectedActions'
+import { useState } from 'react'
+import Drawer from '@/components/shared/ui/Drawer'
+import { useDrawer } from '@/components/modules/hooks/useDrawer'
+import RfqsDrawer from '../RfqsDrawer'
 
 type rfqListItemProps = {
-    rfq: RfqsItem
+    rfq: RfqsItem,
+    openDrawer: (id:number)=>void
 }
-export default function RfqsListItem ({rfq}:rfqListItemProps){
+
+
+export default function RfqsListItem ({rfq, openDrawer}:rfqListItemProps){
+
+
     return(
-        <li className={cls.listItem}>
+        <>
+        <li className={cls.listItem} onClick={()=>openDrawer(rfq.id)}>
             <div className={cls.left}>
                 <div className={cls.rfqsInfo}>
                     <div className={cls.rfqsTitleBlock}>
@@ -42,7 +52,7 @@ export default function RfqsListItem ({rfq}:rfqListItemProps){
                     </div>
                 </div>
             </div>
-            <div className={cls.right}>
+            <div className={cls.right} onClick={(e)=>e.stopPropagation()}>
                 {rfq.status.value == 'closed' && <RfqClosedActions rfq={rfq}/>
                 }
                 {rfq.status.value == 'on_approval' && <RfqApprovalActions rfq={rfq}/>                }
@@ -55,5 +65,6 @@ export default function RfqsListItem ({rfq}:rfqListItemProps){
                 {rfq.status.value == 'rejected' && <RfqRejectedActions rfq={rfq}/>}
             </div>
         </li>
+        </>
     )
 }

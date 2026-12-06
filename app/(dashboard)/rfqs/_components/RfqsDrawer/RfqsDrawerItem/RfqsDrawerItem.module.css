@@ -1,0 +1,11 @@
+.item{
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.item > h4{
+    font-size: 20px;
+    line-height: 120%; /* 24px */
+    letter-spacing: 0.2px;
+}

@@ -1,0 +1,86 @@
+.titleBlock{
+    display: flex;
+    justify-content: space-between;
+    align-self: stretch;
+    align-items: center;
+}
+.content{
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.details{
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch; 
+}
+.details > div{
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+}
+.left{
+    gap: 20px;
+}
+.list{
+    display: flex;
+    padding: 0 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+.list > li{
+    display: flex;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.list > li > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.list > li > span:nth-child(1){
+    width: 160px;
+    color: var(--content-secondary);
+}
+.list > li > span:nth-child(2){
+    flex: 1 0 0;
+    text-align: right;
+    color: var(--content-primary);
+}
+.stepItem{
+    gap: 8px;
+}
+.iconWrapper{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--content-success);
+    margin-top: 4px;
+}
+.stepName{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    align-self: stretch;
+    flex: 1 0 0;
+    font-size: 14px;
+    line-height: 16px;
+}
+.stepName > div{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.stepName > span{
+    font-size: 12px;
+    line-height: 14px;
+    color: var(--content-secondary);
+}
+.status{
+    flex: 0!important;
+}

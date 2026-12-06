@@ -33,7 +33,21 @@
         approval: RfqsApproval,
         stats: RfqsStats,
         deals: RfqsDeal[],
-        actions: string[]
+        actions: string[],
+        creator: RfqsItemCreator,
+        results_at: string,
+    }
+    export type RfqsItemCreator = {
+        avatar_url: string,
+        email: string | null,
+        full_name: string,
+        id: number,
+        is_me: boolean,
+        number: string,
+        phone: string,
+        role: string,
+        role_label: string,
+        short_name: string
     }
 
     export type RfqsApproval = {
@@ -147,3 +161,5 @@
     search_by?:string,
     q?: string
     }
+
+    export type RfqsDrawerFilter  =  'info' | 'reviews' | 'responses';

@@ -57,9 +57,6 @@ export default function SupplierPageContent(){
   });
   
 
-  console.log( 'suppliers from hook', data)
-
-
 
   const supplierTabs = tabs.map(tab => ({
       ...tab,

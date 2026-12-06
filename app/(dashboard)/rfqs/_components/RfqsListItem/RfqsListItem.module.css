@@ -6,6 +6,7 @@
     align-self: stretch;
     background: var(--bg-white);
     border-radius: 20px;
+    cursor: pointer;
 }
 .left{
     display: flex;

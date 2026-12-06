@@ -1,0 +1,36 @@
+.drawerContent{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    width: 100%;
+}
+.drawerHeader{
+    display: flex;
+    padding: 24px 24px 16px 24px;
+    align-items: center;
+    gap: 16px;
+}
+.drawerHeader > h3{
+    flex: 1 0 0;
+}
+.drawerInner{
+    align-self: stretch;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: calc(100% - 40px);
+    overflow-y: auto;
+}
+.drawerFooter{
+    display: flex;
+    padding: 12px 24px 16px 24px;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 10px;
+    background: var(--bg-white)
+}
+.drawerFooter > button{
+    background: #E3E5E2;
+    color: var(--content-primary);
+}

@@ -1,0 +1,18 @@
+.drawerWrapper{
+    position: fixed;
+    top:0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    /* background: var(--overlay-medium); */
+    background: rgba(32,33,33,.15);
+    justify-content: end;
+}
+.drawerContent{
+    display: flex;
+    background: var(--bg-white);
+    width: 840px;
+    height: 100%;
+    align-self: stretch;
+}

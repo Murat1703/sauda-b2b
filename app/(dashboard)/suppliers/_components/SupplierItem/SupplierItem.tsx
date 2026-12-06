@@ -6,7 +6,6 @@ import Image from 'next/image'
 import CategoryBadge from '@/components/shared/ui/CategoryBadge'
 import SupplierDrawer from '../SupplierDrawer/SupplierDrawer'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
-import { useSuppliers } from '@/components/modules/hooks/useSuppliers'
 import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers'
 
 type suppplierItemProps = {
