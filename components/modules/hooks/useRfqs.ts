@@ -81,3 +81,25 @@ export function useRfqsItemResonses(
     return {rfqsItemResponses}
 
 }
+
+export function useRfqsItemComparison(
+    id?: number | null,
+) {
+    const rfqsItemComparison = useQuery({
+        queryKey: ['rfqs', 'comparison', id, 'details'],
+
+        queryFn: ({signal}) => {
+            if (id == null) {
+                throw new Error('Не указан ID заявки');
+            }
+
+            return rfqsApi.getRfqItemComparison(id, signal);
+        },
+
+        enabled: id != null,
+        staleTime: 60_000,
+    });    
+
+    return {rfqsItemComparison}
+
+}

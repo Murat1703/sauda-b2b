@@ -10,6 +10,7 @@ import { useState } from "react"
 import Title from "@/components/shared/ui/Title"
 import { formatDateTime } from "@/components/shared/lib/date/formatDateTime"
 import RfqsDrawerResponseDetails from "./RfqsDrawerResponseDetails"
+import RfqsComparison from "../RfqsComparison"
 
 type Props = {
     id: number,
@@ -25,6 +26,8 @@ export default function RfqsDrawerResponses({id}:Props){
     }} = useRfqsItemResonses(id) 
 
     const [responseId, setResponseId] = useState<number | null>(null);
+    const [showComparison, setShowComparison] = useState(false);
+
     const {
         response: {
             data: responseData,
@@ -44,14 +47,23 @@ export default function RfqsDrawerResponses({id}:Props){
         setResponseId(id)
     }
 
+    const handleShowComparison = () => {
+        setShowComparison(true)
+    }
+
+    const handleCloseComparison = () => {
+        setShowComparison(false)
+    }
+
     return(
+        <>
         <div className={cls.content}>
             <div className={cls.responseTabHeader}>
                 <div>
                     <span>Общий бюджет на заявку</span>
                     <span>{formatNumber(data.budget)} ₸</span>
                 </div>
-                <Button>
+                <Button onClick={handleShowComparison}>
                     <CompareWhiteIcon />
                     <span>Сравнительный анализ откликов</span>
                 </Button>
@@ -107,5 +119,8 @@ export default function RfqsDrawerResponses({id}:Props){
                 </div>
             ))}
         </div>
+        {showComparison && 
+        <RfqsComparison id={id} onClose={handleCloseComparison}/>}
+        </>
     )
 }

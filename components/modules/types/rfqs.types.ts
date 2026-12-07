@@ -1,3 +1,5 @@
+import { DeliveryGroupItem, Unit } from "./responses.types"
+
     export type RfqsResponse = {
         data: RfqsItem[],
         current_page: number,
@@ -295,3 +297,85 @@
         rating: number,
         type: string
     }
+
+export type RfqItemComparisonResponse = {
+    rfq: RfqItemComparisonRfq,
+    items: RfqItemComparisonItem[],
+    columns: RfqItemComparisonColumn[]
+}
+type RfqItemComparisonColumn = {
+    response: RfqItemComparisonColumnReponse,
+}
+
+type RfqItemComparisonColumnReponse = {
+    id: number,
+    rfq_id: number,
+    rfq_number: string,
+    number: number,
+    status: RfqsStatus,
+    supplier: RfqItemComparisonSupplier,
+    author: RfqItemComparisonAuthor,
+    items_count: number,
+    rfq_items_count: number,
+    items_total: number,
+    delivery_cost: number,
+    total: number,
+    submitted_at: string,
+    updated_at: string,
+    payment_term: PaymentTerm,
+    delivery_groups: DeliveryGroupItem[], 
+    is_best_total: boolean,
+    cells: RfqComparisonItemCell[]
+}
+
+export type RfqItemComparisonSupplier = {
+    id:number,
+    number: string,
+    type: string,
+    name: string,
+    bin: string | null,
+    logo_url: string | null,
+    city: string,
+    rating: number | number
+}
+
+export type RfqItemComparisonAuthor = {
+    id:number,
+    number: string,
+    full_name: string,
+    short_name: string,
+    role: string,
+    role_label: string,
+    phone: string,
+    email: string | null,
+    avatar_url: string | null,
+    is_me: boolean
+}
+
+export type RfqComparisonItemCell = {
+    rfq_item_id: number,
+    availablity: string,
+    analog_name: string | null,
+    quantity: number,
+    is_short: boolean,
+    price: number,
+    sum: number,
+    is_best_price: boolean,
+    delivery_date: string
+}
+
+export type RfqItemComparisonRfq = {
+    id: number,
+    number: string,
+    title: string
+}
+
+type RfqItemComparisonItem = {
+    id: number, 
+    position: number,
+    name: string,
+    brand: string | null,
+    model: string,
+    quantity: number,
+    unit: Unit,
+}

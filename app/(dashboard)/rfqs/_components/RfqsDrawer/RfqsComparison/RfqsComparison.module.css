@@ -1,0 +1,43 @@
+.comparisonModalWrapper{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    background: var(--overlay-medium);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 42px 32px;
+    box-sizing: border-box;
+}
+.comparisonContent{
+    display: flex;
+    align-self: stretch;
+    padding: 0 24px 24px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    border-radius: 24px;
+    background: var(--bg-white);
+}
+.header{
+    display: flex;
+    padding: 24px 0 16px 0;
+    align-items: center;
+    gap: 16px;
+    align-self: stretch;
+}
+.header > h3{
+    flex: 1 0 0;
+}
+.header > button{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px;
+}
