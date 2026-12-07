@@ -9,7 +9,8 @@ import RfqsDrawerInfo from './RfqsDrawerInfo';
 import RfqsDelivery from './RfqsDelivery';
 import RfqsAttachments from './RfqsAttachements';
 import RfqsDrawerViews from './RfqsDrawerViews';
-import { useRfqsItem, useRfqsItemResonses, useRfqsItemViews } from '@/components/modules/hooks/useRfqs';
+import { useRfqsItem, useRfqsItemResonses } from '@/components/modules/hooks/useRfqs';
+import RfqsDrawerResponses from './RfqsDrawerResponses';
 
 type RfqsDrawerProps = {
     id: number ,
@@ -18,11 +19,7 @@ type RfqsDrawerProps = {
 export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
 
     const {rfqsItem} = useRfqsItem(id);
-    const { rfqsItemViews} = useRfqsItemViews(id,{
-    });
-    const { rfqsItemResponses} = useRfqsItemResonses(id);
 
-    console.log(rfqsItemResponses.data)
 
     const { activeTab, setActiveTab } = useQueryTab(
             'info',
@@ -37,13 +34,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
       count: tab.value== 'reviews' ? rfqsItem?.data.rfq.stats?.views_count: tab.value == 'responses' ? rfqsItem?.data.rfq.stats?.responses_count: "" 
   }));
 
-//     const handlePerPageChange = (value: number) => {
-//         setPerPage(value);
-//         setPage(1);
-//     };
     if (!rfqsItem.data) return
-    if (!rfqsItemResponses.data) return
-    console.log( id)
 
 
 
@@ -64,7 +55,8 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     onChange={setActiveTab}
                 />
                 {activeTab=='info' && <RfqsDrawerInfo rfq={rfqsItem.data.rfq}/>}
-                {activeTab=='reviews' && <RfqsDrawerViews views={rfqsItemViews?.data}/>}
+                {activeTab=='reviews' && <RfqsDrawerViews id={id}/>}
+                {activeTab=='responses' && <RfqsDrawerResponses id={id}/>}
                 <RfqsDelivery rfq={rfqsItem.data.rfq}/>
                 <RfqsAttachments rfq={rfqsItem.data.rfq}/>
             </div>

@@ -231,6 +231,53 @@
         total_compaines: number
     }
 
+    export type RfqsResponseTabResponse = {
+        budget: number,
+        responses: RfqsResponsesItem[]
+    }
+
+    export type RfqsResponsesItem = {
+        id: number,
+        rfq_id: number,
+        rfq_number: string,
+        number: number,
+        status: RfqsStatus,
+        supplier: RfqsResponsesSupplierResponse,
+        author: RfqsResponsesAuthor,
+        items_count: number,
+        rfq_items_count: number,
+        items_total: number,
+        delivery_cost: number,
+        total: number,
+        submitted_at: string,
+        updated_at: string
+
+    }
+
+    export type RfqsResponsesAuthor = {
+        id: number,
+        number: string,
+        full_name: string,
+        short_name: string,
+        role: string,
+        role_label: string,
+        phone: string, 
+        email: string | null,
+        avatar_url: string | null,
+        is_me: boolean
+    }
+
+    export type RfqsResponsesSupplierResponse = {
+        id: number,
+        number: string,
+        type: string,
+        name: string,
+        bin: string | null, 
+        logo_url: string | null,
+        city: string,
+        rating: number | null
+    }
+
     export type RfqsViews = {
         is_favorite: boolean,
         supplier: RfqsViewSupplier,

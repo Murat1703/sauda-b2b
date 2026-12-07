@@ -1,0 +1,125 @@
+
+.responseInfoTable{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.responseInfoTableBody{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.responsesInfoTableTitle{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.responsesInfoTableTitle > h4{
+    font-size: 20px;
+    line-height: 22px;
+}
+.responsesInfoTableTitle > span{
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px; /* 116.667% */
+    color: var(--content-secondary);
+}
+.customBlock{
+    display: flex;
+    padding: 6px 0;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 16px;
+    background: var(--bg-white);
+}
+.table{
+    align-self: stretch;
+    border: 1px solid var(--border-thin);
+    background: var(--bg-white);
+    border-radius: 10px;
+    font-weight: 400;
+    overflow: hidden;
+}
+.table thead {
+    height: 32px;
+    background: var(--bg-secondary-light, #EDEEEB);
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 12px;
+    letter-spacing: 0.44px;
+    color: var(--content-secondary);
+    text-transform: uppercase;
+}
+.table thead th{
+    padding: 0 12px;
+}
+.table thead th:last-child,
+.table thead th:nth-child(5),
+.table tbody tr td:last-child,
+.table tbody tr td:nth-child(5){
+    text-align: right;
+}
+.table tbody tr{
+    height: 48px;
+    border-bottom: 1px solid var(--border-thin);
+}
+.table tbody tr td:nth-child(1),
+.table tbody tr td:nth-child(3),
+.table tbody tr td:nth-child(4){
+    text-align: center;
+}
+.table tbody tr td{
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 16px;
+}
+.itemNameBlock{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 6px;
+}
+.itemNameBlock > span:nth-child(2){
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.table > tfoot tr{
+    height: 48px;
+}
+.table > tfoot tr td{
+    padding: 0 12px;
+}
+.table > tfoot tr td:nth-child(2){
+    text-align: right;
+}
+.table > tfoot tr td:last-child{
+    text-align: right;
+    font-weight: 500;
+}
+.responseInfoTableFooter{
+    display: flex;
+    padding: 4px 0 12px 0;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 10px;
+    align-self: stretch;
+    background-color: var(--bg-white);
+}
+.responseInfoTableFooter > button{
+    background: var(--bg-secondary);
+    color: var(--content-primary);
+    font-size: 16px;
+    line-height: 22px;
+}
+.responseInfoTableFooter > button:last-child{
+    background-color: var(--bg-accent);
+    color: var(--bg-white);
+}

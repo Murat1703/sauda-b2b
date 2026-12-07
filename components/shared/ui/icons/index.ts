@@ -117,3 +117,5 @@ export {default as NotificationWhiteIcon} from './NotificationWhiteIcon'
 
 export {default as CloseCircleIcon} from './CloseCircleIcon'
 export {default as ComparisonIcon} from './ComparisonIcon'
+
+export {default as CompareWhiteIcon} from './CompareWhiteIcon'
