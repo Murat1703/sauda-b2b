@@ -1,0 +1,12 @@
+.approvalsPageList{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 20px;
+}
+.listContent{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 20px;
+}

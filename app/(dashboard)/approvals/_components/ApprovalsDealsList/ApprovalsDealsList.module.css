@@ -1,0 +1,17 @@
+.approvalsDeals{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 20px;
+}
+.title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.approvalsDealsListContainer{
+    display: flex;
+    align-self: stretch;
+    gap: 8px;
+    align-items: flex-start;
+}

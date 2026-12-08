@@ -304,6 +304,10 @@ export type RfqItemComparisonResponse = {
     columns: RfqItemComparisonColumn[]
 }
 type RfqItemComparisonColumn = {
+    cells: RfqComparisonItemCell[],
+    delivery_groups: DeliveryGroupItem[],
+    is_best_total: boolean,
+    payment_term: PaymentTerm,
     response: RfqItemComparisonColumnReponse,
 }
 
@@ -354,7 +358,7 @@ export type RfqItemComparisonAuthor = {
 
 export type RfqComparisonItemCell = {
     rfq_item_id: number,
-    availablity: string,
+    availability: string,
     analog_name: string | null,
     quantity: number,
     is_short: boolean,

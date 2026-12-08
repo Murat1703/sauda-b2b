@@ -119,3 +119,7 @@ export {default as CloseCircleIcon} from './CloseCircleIcon'
 export {default as ComparisonIcon} from './ComparisonIcon'
 
 export {default as CompareWhiteIcon} from './CompareWhiteIcon'
+export {default as ConfirmIcon} from './ConfirmIcon'
+
+export {default as NotAvalableIcon} from './NotAvalableIcon'
+export {default as SumIcon} from './SumIcon'
