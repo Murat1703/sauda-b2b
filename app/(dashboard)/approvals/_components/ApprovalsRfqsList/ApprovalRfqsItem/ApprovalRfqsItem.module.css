@@ -8,4 +8,5 @@
     background: var(--bg-white);
     align-self: stretch;
     width: 100%;
+    cursor: pointer;
 }

@@ -10,8 +10,6 @@ type Props = {
 
 export default function ApprovalsDealsList ({deals}:Props){
     
-    console.log(deals)
-
     return(
         <div className={cls.approvalsDeals}>
             <div className={cls.title}>

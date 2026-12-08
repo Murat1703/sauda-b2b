@@ -16,6 +16,10 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
         archived: number
     }
 
+    export type RfqsItemResponse = {
+        rfq: RfqsItem
+    }
+
     export type RfqsItem = { 
         id: number,
         number: string,

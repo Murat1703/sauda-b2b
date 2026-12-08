@@ -154,35 +154,3 @@
     align-items: center;
     flex-direction: column;
 }
-
-.responseInfoTable{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    align-self: stretch;
-}
-.responseInfoTableBody{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    align-self: stretch;
-}
-.responsesInfoTableTitle{
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    align-self: stretch;
-}
-.responsesInfoTableTitle > h4{
-    font-size: 20px;
-    line-height: 22px;
-}
-.responsesInfoTableTitle > span{
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 14px; /* 116.667% */
-    color: var(--content-secondary);
-}

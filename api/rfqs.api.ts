@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse } from '@/components/modules/types/rfqs.types';
+import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItem, RfqsItemResponse } from '@/components/modules/types/rfqs.types';
 
 
 export const rfqsApi = {
@@ -19,7 +19,7 @@ export const rfqsApi = {
         return data;
     },
     async getRfqItem(id: number, signal?: AbortSignal){
-        const response = await api.get(
+        const response = await api.get<RfqsItemResponse>(
             `/procurement/rfqs/${id}`,
             {signal}
         );

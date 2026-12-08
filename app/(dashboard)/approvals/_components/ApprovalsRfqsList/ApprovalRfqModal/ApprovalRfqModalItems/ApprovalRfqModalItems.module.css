@@ -1,0 +1,36 @@
+.approvalModalItems{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 20px;   
+    padding: 0 24px;
+}
+.title{
+    display: flex;
+    align-self: stretch;
+    justify-content: space-between;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.table thead{
+    height: 48px;
+    background: var(--bg-secondary);
+} 
+.table thead tr th{
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 109.091% */
+    letter-spacing: 0.44px;
+    text-transform: uppercase;
+    color: var(--content-secondary);
+}
+.table tbody tr{
+    height: 32px;
+    border-bottom: 0.5px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.table tbody tr td{
+    padding: 6px;
+    font-size: 14px;
+    line-height: 16px;
+} 

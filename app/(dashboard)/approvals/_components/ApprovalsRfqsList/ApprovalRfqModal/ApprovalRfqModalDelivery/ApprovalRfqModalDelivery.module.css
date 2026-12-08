@@ -1,0 +1,55 @@
+.delivery{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch;
+    padding: 0 24px;
+}
+.title{
+    align-self: stretch;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.deliveryInfo{
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    align-self: stretch;
+}
+.deliveryInfo > div{
+    flex: 1 0 0;
+}
+.deliveryInfo > div:nth-child(2){
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+    flex: 1 0 0;
+}
+.deliveryInfoItem{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.deliveryInfoItem > div{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+.deliveryInfoItem > div >span{
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.deliveryInfoItem > div > div{
+    font-size: 14px;
+    line-height: 16px;
+    align-self: stretch;
+    justify-content: space-between;
+    display: flex;
+}
