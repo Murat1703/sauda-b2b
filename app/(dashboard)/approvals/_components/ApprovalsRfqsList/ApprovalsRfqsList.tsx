@@ -25,8 +25,6 @@ export default function ApprovalsRfqsList ({rfqs}:Props) {
     const handleCloseModal = () =>{
         setShowModal(null)
     }
-
-    console.log(showModal)
     return(
         <>
         <div className={cls.approvalsRfqsListContainer}>

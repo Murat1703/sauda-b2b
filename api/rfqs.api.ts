@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItem, RfqsItemResponse } from '@/components/modules/types/rfqs.types';
+import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItemResponse } from '@/components/modules/types/rfqs.types';
 
 
 export const rfqsApi = {

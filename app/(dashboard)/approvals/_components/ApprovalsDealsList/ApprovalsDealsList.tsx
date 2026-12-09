@@ -7,14 +7,27 @@ import Image from 'next/image'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import Button from '@/components/shared/ui/Button'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
+import { useState } from 'react'
+import ApprovalDealModal from './ApprovalDealModal'
+
 
 type Props = {
     deals: ApprovalDeal[]
 }
 
 export default function ApprovalsDealsList ({deals}:Props){
-    console.log('deals',deals)
+    const [showModal, setShowModal] = useState(null);
+
+    const handleShowModal = (id) =>{
+        setShowModal(id)
+    }
+
+    const handleCloseModal = () =>{
+        setShowModal(null)
+    }
+
     return(
+        <>
         <div className={cls.approvalsDeals}>
             <div className={cls.title}>
                 <Title as='h3' size='lg'>
@@ -82,7 +95,7 @@ export default function ApprovalsDealsList ({deals}:Props){
 
                                     </ul>
                                 </div>
-                                <button>
+                                <button onClick={()=>handleShowModal(deal.id)}>
                                     <ShowMoreIcon />
                                 </button>
                             </div>
@@ -95,5 +108,8 @@ export default function ApprovalsDealsList ({deals}:Props){
             </ul>
 
         </div>
+        {showModal!==null &&
+        <ApprovalDealModal id={showModal} onClose={handleCloseModal}/>}
+        </>
     )
 }

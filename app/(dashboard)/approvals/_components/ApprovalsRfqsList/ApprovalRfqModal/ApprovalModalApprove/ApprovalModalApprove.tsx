@@ -25,11 +25,11 @@ export default function ApprovalModalApprove({id,onClose, rfq_number}:Props){
             {
                 id
             },
-            {
-                onSuccess: () => {
-                    return <SnackBar text={approve}/>
-                }
-            }
+            // {
+            //     onSuccess: () => {
+            //         return <SnackBar text='Success' onClose={()=>(console.log(''))}/>
+            //     }
+            // }
         );
     }
 

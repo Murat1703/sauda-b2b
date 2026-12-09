@@ -1,0 +1,234 @@
+.approvalDealInfo{
+    display: flex;
+    align-self: stretch;
+    gap:20px;
+    flex-direction: column;
+}
+.titleBlock{
+    align-self: stretch;
+    display: flex;
+    justify-content: space-between;
+}
+.dealSupplier{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+}
+.supplierHeader,.dealDetais > span{
+    display: flex;
+    height: 32px;
+    padding: 0 8px;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+    border-radius: 8px 8px 0 0;
+    background: var(--Bg-Secondary-Light, #EEEDEB);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 14px; /* 127.273% */
+    letter-spacing: 0.44px;
+    text-transform: uppercase;
+    color: var(--content-secondary);
+}
+.supplierContent{
+    display: flex;
+    padding: 4px 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 16px;
+    background: var(--bg-white);
+}
+.supplierInfo{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 0 0;
+}
+.logo{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-thin)
+}
+.supplierTitleInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 0 0;
+}
+.supplierTitleInfo > span{
+    font-size: 16px;
+    line-height: 22px;
+}
+.rating{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.rating {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px; /* 116.667% */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+}
+.rating > span:nth-child(2){
+    color: var(--content-secondary);
+}
+
+.supplierActions{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    align-self: stretch;
+}
+.supplierActions > button{
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px;
+}
+.dealDetailsWrapper{
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch;
+}
+.dealDetailsWrapper > div{
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.dealDetailsWrapper > div:nth-child(1){
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.dealDetais{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 12px;
+}
+.detailsList{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding: 0 8px;
+    gap: 10px;
+}
+.detailsList > li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.icon{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--border-thin);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.detailsList > li > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.detailsList > li > span:nth-child(1){
+    color: var(--content-secondary);
+    width: 160px;
+}
+.detailsList > li > span:nth-child(2){
+    /* flex: 1 0 0; */
+    text-align: right;
+}
+.dealApprovalList{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 10px;
+}
+.dealApprovalList > li{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    align-self: stretch;
+}
+.dealApprovalList > li > div:nth-child(2){
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 16px;
+    align-self: stretch;
+}
+.dealApprovalList > li >div > span{
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--content-secondary);
+}
+.dealApprovalList > li >div > div{
+    display: flex;
+    align-self: stretch;
+    justify-content: space-between;
+}
+.nameInfo{
+    align-self: stretch;
+}
+.categories{
+    display: flex;
+    align-self: stretch;
+    gap: 16px;
+    flex-direction: column;
+}
+.categories > span{
+    display: flex;
+    height: 32px;
+    padding: 0 8px;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+    border-radius: 10px 10px 0 0;
+    background: var(--Bg-Secondary-Light, #EEEDEB);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 14px; /* 127.273% */
+    text-transform: uppercase;
+    color: var(--content-secondary);
+}
+.categories > div{
+    display: flex;
+    padding: 0 8px;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    flex-wrap: wrap;
+}
+.categories > div > span{
+    display: flex;
+    padding: 4px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--Bg-Secondary-Light, #EEEDEB);
+}

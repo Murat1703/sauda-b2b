@@ -1,0 +1,240 @@
+export type DealItemResponse = {
+    deal: DealItem;
+};
+
+export type DealItem = {
+    approval: DealItemApproval,
+    budget: number,
+    budget_deviation_percent: number,
+    id: number;
+    number: string;
+    status: DealStatus;
+    rfq: DealRfq;
+    coverage: DealCoverage;
+    object: DealObject;
+    city: string;
+    responsible: DealResponsible;
+    supplier: DealSupplier,
+
+    amount: number;
+    items_amount: number;
+    delivery_cost: number;
+    paid_amount: number;
+
+    deliveries: DealProgress;
+    payments: DealProgress;
+
+    is_payment_overdue: boolean;
+
+    approved_at: string | null;
+    confirmed_at: string | null;
+    closed_at: string | null;
+    created_at: string;
+
+    buyer: DealBuyer;
+    delivery_until: string | null;
+    alerts: DealAlert[];
+    rating: number | null;
+    actions: string[];
+    object_note: string | null;
+
+    categories: DealCategory[];
+    items: DealProductItem[];
+    delivery_groups: DealDeliveryGroup[];
+
+    delivery_mode: string;
+    warehouse: unknown | null;
+    payment_term: DealPaymentTerm | null;
+
+    supplier_comment: string | null;
+    decline_reason: string | null;
+
+    buyer_attachments: DealAttachment[];
+    supplier_attachments: DealAttachment[];
+
+    buyer_contacts: DealBuyerContacts;
+
+    notes_count: number;
+};
+
+
+
+export type DealItemApproval = {
+    can_decide: boolean,
+    decided_at: string | null,
+    id: number,
+    reason: DealItemReason,
+    status: DealStatus,
+    steps: DealItemStep[]
+}
+
+type DealItemStep ={
+    decided_at: string,
+    is_cuurrent: boolean,
+    member: DealItemMember, 
+    position: number,
+    status: string
+}
+type DealItemMember = {
+    avatar_url: string| null,
+    email: string | null,
+    full_name: string,
+    id: number,
+    is_me: boolean,
+    number: string,
+    phone: string,
+    role: string,
+    role_label: string,
+    short_name: string
+}
+type DealItemReason = {
+    id: number | null,
+    name: string | null,
+    text: string
+}
+
+export type DealSupplier = {
+    bin: string, 
+    city: string,
+    id: number,
+    logo_url: string | null,
+    name: string,
+    number: string,
+    rating: number | null,
+    type: string
+}
+
+export type DealStatus = {
+    value: string;
+    label: string;
+};
+
+export type DealRfq = {
+    id: number;
+    number: string;
+    title: string;
+};
+
+export type DealCoverage = {
+    value: string;
+    label: string;
+};
+
+export type DealObject = {
+    id: number;
+    number: string;
+    type: string;
+    type_label: string;
+    name: string;
+    display_name: string;
+    city: string;
+    address: string;
+    map_url: string | null;
+    acceptance_hours: string | null;
+};
+
+export type DealResponsible = {
+    id: number;
+    number: string;
+    full_name: string;
+    short_name: string;
+    role: string;
+    role_label: string;
+    phone: string;
+    email: string | null;
+    avatar_url: string | null;
+    is_me: boolean;
+};
+
+export type DealProgress = {
+    done: number;
+    total: number;
+};
+
+export type DealBuyer = {
+    id: number;
+    number: string;
+    type: string;
+    name: string;
+    bin: string | null;
+    logo_url: string | null;
+    city: string;
+    rating: number | null;
+};
+
+export type DealAlert = {
+    code: string;
+    label: string;
+};
+
+export type DealCategory = {
+    id: number;
+    name: string;
+    parent_id: number | null;
+};
+
+export type DealProductItem = {
+    id: number;
+    rfq_item_id: number;
+    position: number;
+    name: string;
+    brand: string | null;
+    model: string | null;
+    type: string;
+    analog_name: string | null;
+    requested_quantity: number;
+    quantity: number;
+    is_short: boolean;
+    unit: DealUnit;
+    price: number;
+    sum: number;
+    delivery_date: string | null;
+};
+
+export type DealUnit = {
+    id: number;
+    code: string;
+    name: string;
+};
+
+export type DealDeliveryGroup = {
+    positions: number[];
+    delivery_date: string;
+};
+
+export type DealPaymentTerm = {
+    id: number;
+    name: string;
+    stages: DealPaymentStage[];
+};
+
+export type DealPaymentStage = {
+    percent: number;
+    trigger: string;
+};
+
+export type DealAttachment = {
+    id: string;
+    name: string;
+    mime: string;
+    size: number;
+    url: string;
+    collection: string;
+    created_at: string;
+};
+
+export type DealBuyerContacts = {
+    company: DealCompanyContacts;
+    responsible: DealResponsibleContacts;
+};
+
+export type DealCompanyContacts = DealBuyer & {
+    phone: string | null;
+    email: string | null;
+    address: string | null;
+    map_url: string | null;
+};
+
+export type DealResponsibleContacts = DealResponsible & {
+    whatsapp: string | null;
+};
