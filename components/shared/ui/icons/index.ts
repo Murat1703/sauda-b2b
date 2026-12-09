@@ -123,3 +123,5 @@ export {default as ConfirmIcon} from './ConfirmIcon'
 
 export {default as NotAvalableIcon} from './NotAvalableIcon'
 export {default as SumIcon} from './SumIcon'
+
+export {default as CloseIconWhite} from './CloseIconWhite'

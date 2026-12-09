@@ -1,0 +1,22 @@
+.snackBar{
+    position: fixed;
+    top: 0;
+    right: 0;
+    display: flex;
+    width: 360px;
+    padding: 4px 4px 4px 12px;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--bg-contrast, #202121);
+    color: var(--bg-white);
+    justify-content: space-between;
+}
+.snackBar > button{
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}

@@ -1,4 +1,4 @@
-import { RfqsStatus } from "./rfqs.types";
+import { RfqsApprovalStep, RfqsStatus } from "./rfqs.types";
 
 export type ApprovalTabFilter = 'pending' | 'rejected';
 
@@ -6,6 +6,9 @@ export type ApprovalsResponse = {
     rfqs: ApprovalRfqs[],
     deals: ApprovalDeal[],
     tabs: ApprovalItemTabs
+}
+export type ApprovalRejectReason = {
+    reason_text: string
 }
 
 export type ApprovalDeal = {
@@ -33,7 +36,7 @@ export type ApprovalDeal = {
     responsible: ApprovalDealResponsible,
     rfq: AprovalDealRfq,
     status: RfqsStatus,
-    supplier: ApprovalDealSupplier
+    supplier: ApprovalDealSupplier,
 }
 
 type ApprovalDealSupplier = {
@@ -88,7 +91,15 @@ type ApprovalDealDeliveries = {
 type ApprovalDealItemApproval = {
     can_decide: boolean,
     decided_at: string,
-    id: number
+    id: number,
+    reason: ApprovalItemReason,
+    status: RfqsStatus,
+    steps: ApprovalItemStep[] 
+}
+type ApprovalItemReason = {
+    id: number | null,
+    name: string | null,
+    text: string
 }
 
 

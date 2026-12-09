@@ -17,3 +17,199 @@
 .list > li{
     align-self: stretch;
 }
+.approvalRfqsInfo{
+    display: flex;
+    align-items: flex-start;
+    flex: 1 0 0;
+}
+.approvalRfqsSteps{
+    display: flex;
+    width: 276px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.approvalRfqsInfoTitle{
+    display: flex;
+    width: 444px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+.titleInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+.titleInfo > div{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.titleInfo > div > span{
+    font-size: 14px;
+    line-height: 16px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.titleInfo > div > span:nth-child(1){
+    color: var(--content-secondary);
+}
+.titleInfo > span{
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 133.333% */
+    letter-spacing: -0.007px;
+}
+.approvalRfqsInfoTitle > div:nth-child(2){
+    display: flex;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 6px;
+    align-self: stretch;
+    flex-wrap: wrap;
+}
+.approvalRfqsInfoTitle > div:nth-child(2) > span{
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+    color: var(--content-secondary);
+    background: var(--bg-secondary-light);
+    display: flex;
+    padding: 2px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+}
+.approvalResponseInfo{
+    display: flex;
+    padding: 0 32px 0 64px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+.deadLineInfo{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+}
+.deadLineInfo > span{
+    font-size: 14px;
+    line-height: 16px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.deadLineInfo > span:nth-child(1){
+    width: 160px;
+    color: var(--content-secondary);
+}
+.steps{
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+.stepsInfo{
+    display: flex;
+    width: 236px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.steps > button{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+}
+.stepsList{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: stretch;
+}
+.stepsList > li{
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+}
+.stepsList > li:last-child > .nameBlock::before{
+    display: none;
+}
+.icon{
+    margin-top: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: var(--content-success);
+    margin-top: 3px;
+}
+
+.rejectedIcon{
+    background: var(--border-low);
+}
+.rejectedIcon > svg{
+    display: none;
+}
+.icon > svg{
+    width: 8px;
+}
+.nameBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    align-self: stretch;
+    position: relative;
+}
+.nameBlock::before{
+    content: '';
+    position: absolute;
+    width: 1;
+    left: -13px;
+    height: 23px;
+    bottom: -10px;
+    background: #A9ADB2;
+}
+.nameBlock > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.nameBlock > span:nth-child(2){
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--content-secondary);
+}
+.approvalRfqsSteps > button{
+    padding: 9px 16px;
+    font-size: 16px;
+    line-height: 22px;
+    align-self: stretch;
+}

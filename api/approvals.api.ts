@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import { ApprovalsParams, ApprovalsResponse } from '@/components/modules/types/approvals.types';
+import { ApprovalRejectReason, ApprovalsParams, ApprovalsResponse } from '@/components/modules/types/approvals.types';
 
 
 export const approvalsApi = {
@@ -18,4 +18,17 @@ export const approvalsApi = {
 
         return data;
     },
-};
+    async rejectApproval(params:ApprovalRejectReason, approvalId: number) {
+        const response = await api.post(
+            `/procurement/approvals/${approvalId}/reject`,
+            params
+        );
+        return response.data;
+    },
+    async approve(approvalId: number) {
+        const response = await api.post(
+            `/procurement/approvals/${approvalId}/approve`,
+        );
+        return response.data;
+    },
+}

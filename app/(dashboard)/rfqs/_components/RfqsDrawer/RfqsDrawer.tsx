@@ -31,7 +31,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
 
   const rfqsTabs = tabs.map(tab => ({
       ...tab,
-      count: tab.value== 'reviews' ? rfqsItem?.data.rfq.stats?.views_count: tab.value == 'responses' ? rfqsItem?.data.rfq.stats?.responses_count: "" 
+      count: tab.value== 'reviews' ? rfqsItem?.data?.rfq.stats?.views_count: tab.value == 'responses' ? rfqsItem?.data?.rfq.stats?.responses_count: 0 
   }));
 
     if (!rfqsItem.data) return

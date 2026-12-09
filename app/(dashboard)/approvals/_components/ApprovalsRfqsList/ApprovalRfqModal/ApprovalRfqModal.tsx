@@ -1,3 +1,5 @@
+
+'use client'
 import { ApprovalRfqs } from '@/components/modules/types/approvals.types'
 import cls from './ApprovalRfqModal.module.css'
 import Title from '@/components/shared/ui/Title'
@@ -9,6 +11,9 @@ import { useRfqsItem } from '@/components/modules/hooks/useRfqs'
 import ApprovalModalAttachments from './ApprovalModalAttachments'
 import CancelButton from '@/components/shared/ui/icons/CancelIcon'
 import Button from '@/components/shared/ui/Button'
+import { useState } from 'react'
+import ApprovalRfqModalReject from './ApprovalRfqModalReject'
+import ApprovalModalApprove from './ApprovalModalApprove'
 
 
 type ApprovalRfqModalProps = {
@@ -23,10 +28,28 @@ export default function ApprovalRfqModal({rfq,onClose}: ApprovalRfqModalProps){
         isError,
         error
     }} = useRfqsItem(rfq.id);
-    if (!rfqItem?.rfq) return
-    if (isLoading) return <span>Loading...</span>
+    const[isReject, setIsReject] = useState(false)
+    const[isApproval, setIsApproval] = useState(false)
 
+    if (!rfqItem?.rfq) return
+    if (isLoading) return <span>Загрузка...</span>
+    if (isError) return <span>{error.message}</span>
+
+    const handleRejectShowModal = () =>{
+        setIsReject(true)
+    }
+    const handleRejectCloseModal = () =>{
+        setIsReject(false)
+    }
+
+    const handleApprovalShowModal = () =>{
+        setIsApproval(true)
+    }
+    const handleApprovalCloseModal = () =>{
+        setIsApproval(false)
+    }
     return(
+        <>
         <div className={cls.modalWrapper} onClick={onClose}>
             <div className={cls.modalContent} onClick={(e)=>e.stopPropagation()}>
                 <div className={cls.approvalRfqModalTitle}>
@@ -45,16 +68,29 @@ export default function ApprovalRfqModal({rfq,onClose}: ApprovalRfqModalProps){
 
                 </div>
                 <div className={cls.modalFooter}>
-                    <Button>
+                    <Button onClick={handleRejectShowModal}>
                         <CancelIcon />
                         <span>Отклонить</span>
                     </Button>
-                    <Button>
+                    <Button onClick={handleApprovalShowModal}>
                         <CheckIcon />
                         <span>Потвердить</span>
                     </Button>
                 </div>
             </div>
         </div>
+        {isReject && 
+        <ApprovalRfqModalReject
+            id = {rfq.id}
+            onClose={handleRejectCloseModal}
+            number = {rfq.number}
+        />}
+        {isApproval && 
+        <ApprovalModalApprove
+            id={rfq.id}
+            onClose={handleApprovalCloseModal}
+            rfq_number = {rfq.number}
+        />}
+        </>
     )
 }

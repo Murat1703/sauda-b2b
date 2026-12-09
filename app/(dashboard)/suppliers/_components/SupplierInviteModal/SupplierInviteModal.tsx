@@ -20,7 +20,6 @@ export default function SupplierInviteModal({onClose}:props){
         email: ''
     })
 
-    console.log(form)
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();

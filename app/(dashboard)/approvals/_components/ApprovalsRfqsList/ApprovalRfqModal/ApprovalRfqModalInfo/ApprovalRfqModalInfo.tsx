@@ -61,7 +61,7 @@ export default function ApprovalRfqModalInfo({rfq}:Props){
                                 <span>Согласование</span>
                             </div>
                             <ul className={cls.approvalList}>
-                                {rfq.approval.steps.map((item, index)=>(
+                                {rfq.approval.steps?.map((item, index)=>(
                                 <li key={index}>
                                     <div className={`${cls.iconWrapper} ${item.status == 'pending'? cls.pendingStatus: ''}`}>
                                         {item.status == 'pending' && <CheckIcon />}

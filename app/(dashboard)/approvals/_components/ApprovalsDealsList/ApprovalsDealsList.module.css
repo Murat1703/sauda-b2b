@@ -14,4 +14,208 @@
     align-self: stretch;
     gap: 8px;
     align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
+}
+.approvalDealInfo{
+    display: flex;
+    align-items: flex-start;
+    flex: 1 0 0;
+}
+.approvalDealTitle{
+    display: flex;
+    width: 368px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    align-self: stretch;
+}
+
+.approvalDealTitle > span:nth-child(1){
+    align-self: stretch;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 133.333% */
+    letter-spacing: -0.007px;
+}
+.badges{
+    display: flex;
+    padding-bottom: 2px;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+    color: var(--content-secondary);
+}
+.rqsInfo{
+    display: flex;
+    width: 309px;
+    box-sizing: border-box;
+    padding: 5px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+
+.rqsInfo > span{
+    font-size: 14px;
+    line-height: 16px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+.rqsInfo > span:nth-child(1){
+    width: 200px;
+}
+.rqsInfo > span:nth-child(2){
+    width: 48px;
+    color: var(--content-secondary);
+}
+.supplier{
+    display: flex;
+    padding: 5px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    font-size: 14px;
+    line-height: 16px;
+}
+.logo{
+    width: 16px;
+    height: 16px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+}
+.logo > img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.approvalBudget{
+    display: flex;
+    padding: 0 32px 0 64px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+.budgetItem{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+    font-size: 14px;
+    line-height: 16px;
+}
+.budgetItem > span:nth-child(1){
+    color: var(--content-secondary);
+    width: 120px;
+}
+.budgetItemCount{
+    font-weight: 500;
+}
+.approvalDealStatus{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.approvalDealStatus > button{
+    padding: 9px 16px;
+    font-size: 16px;
+    line-height: 22px;
+    align-self: stretch;
+}
+.approvalDealStatusSteps{
+    display: flex;
+    width: 276px;
+    align-items: center;
+}
+.approvalDealStatusSteps > div{
+    display: flex;
+    width: 236px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.approvalDealStatusSteps > button{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px;
+}
+.steps{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: stretch;
+}
+.steps > li{
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.icon{
+    width: 10px;
+    height: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: var(--content-secondary);
+}
+.nameInfo{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-self: stretch;
+}
+.nameInfo > span:nth-child(1){
+    font-size: 14px;
+    line-height: 16px;
+}
+.nameInfo > span:nth-child(2){
+    font-size: 12px;
+    color: var(--content-secondary);
+}
+.icon > svg{
+    width: 7px;
+}
+.rejectedIcon{
+
+}
+.icon{
+    background: var(--content-success)
+}
+.rejectedIcon{
+    background: var(--border-low);
+}
+.rejectedIcon > svg{
+    display: none;
 }
