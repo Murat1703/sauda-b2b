@@ -2,6 +2,79 @@ export type DealItemResponse = {
     deal: DealItem;
 };
 
+export type DealsListResponse = {
+    data: DealListItem[];
+    current_page: number,
+    last_page: number,
+    per_page: number,
+    total: number,
+    tabs: DealListTabs,
+    sumary: DealListSummary
+};
+export type DealsListParams = {
+    tab?: DealTabFilter,
+    per_page?: number,
+    page?: number,
+    sort?:string,
+    status?: [],
+    supplier_id?: [],
+    buyer_id?: [],
+    object_id?: [],
+    city? : [],
+    created_from?: string,
+    created_to?:string,
+    q?: string
+}
+
+export type DealListItem = {
+    id:number,
+    number: string,
+    status: DealStatus,
+    rfq: DealRfq,
+    coverage: DealCoverage,
+    object: DealObject,
+    city: string,
+    responsible: DealResponsible,
+    amount: number, 
+    items_amount: number,
+    delivery_cost: number,
+    paid_amount: number,
+    deliveries: DealDeliveries,
+    payments: DealPayments,
+    is_payment_overdue: boolean,
+    approved_at: string, 
+    confirmed_at: string | null,
+    closed_at: string | null,
+    created_at: string,
+    buyer: DealBuyer,
+    delivery_until: string,
+    alerts: [],
+    rating: number | null,
+    actions: [],
+}
+type DealDeliveries = {
+    done: number,
+    total: number
+}
+type DealPayments = {
+    done: number,
+    total: number
+}
+
+export type DealListTabs = {
+    all: number,
+    mine: number,
+    approval: number,
+    archived: number
+}
+export type DealListSummary = {
+    active_count: number,
+    active_amount: number
+}
+
+
+export type DealTabFilter = 'all' | 'mine' | 'approval' | 'archived';
+
 export type DealItem = {
     approval: DealItemApproval,
     budget: number,

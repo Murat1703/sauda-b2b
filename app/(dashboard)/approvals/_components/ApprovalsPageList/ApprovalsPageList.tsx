@@ -11,8 +11,6 @@ import ApprovalsDealsList from '../ApprovalsDealsList/ApprovalsDealsList';
 
 export default function ApprovalsPageList(){
 
-
-
     const { activeTab, setActiveTab } = useQueryTab(
         'pending',
         approvalFilters,

@@ -19,7 +19,6 @@ export default function RfqsList({rfqsList}:RfqsListProps){
     const handleCloseDrawer = () =>{
         drawer.close();
     }
-    console.log('drawer  = =', drawer)
     return(
         <>
         <ul className={cls.rfqsList}>

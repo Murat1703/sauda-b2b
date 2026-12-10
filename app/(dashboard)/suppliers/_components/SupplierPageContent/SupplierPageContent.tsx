@@ -138,8 +138,6 @@ export default function SupplierPageContent(){
       category => filters?.category_id?.includes(category.id)
   ) ?? [];
 
-  console.log(filters, 'filters from SupplierPageContent')
-
     return(
         <>
         <div className={cls.suppliersTitleBlock}>

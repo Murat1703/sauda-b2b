@@ -7,7 +7,6 @@ import Link from 'next/link'
 type Props ={
     deal: DealItem
 }
-
 export default function ApprovalDealAttachments({deal}:Props){
     return(
         <div className={cls.attachmentsList}>

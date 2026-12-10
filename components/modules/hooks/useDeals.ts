@@ -1,7 +1,17 @@
 import { dealsApi } from "@/api/deals.api";
 import { useQuery } from "@tanstack/react-query";
+import type { DealsListParams } from "../types/deals.types";
 
-export function useDeals () {
+export function useDeals ( params?: DealsListParams ) {
+    const deals =  useQuery({
+        queryKey: ['deals', 'list', params],
+
+        queryFn: ({ signal }) =>
+            dealsApi.getDeals(signal, params),
+
+        staleTime: 30_000,
+    });
+    return {deals}
 }
 
 export function useDealItem(id: number | null = null){
