@@ -16,14 +16,14 @@ type Props = {
 }
 
 export default function ApprovalsDealsList ({deals}:Props){
-    const [showModal, setShowModal] = useState(null);
+    const [showModal, setShowModal] = useState(0);
 
-    const handleShowModal = (id) =>{
+    const handleShowModal = (id:number) =>{
         setShowModal(id)
     }
 
     const handleCloseModal = () =>{
-        setShowModal(null)
+        setShowModal(0)
     }
 
     return(
@@ -108,7 +108,7 @@ export default function ApprovalsDealsList ({deals}:Props){
             </ul>
 
         </div>
-        {showModal!==null &&
+        {showModal!==0 &&
         <ApprovalDealModal id={showModal} onClose={handleCloseModal}/>}
         </>
     )

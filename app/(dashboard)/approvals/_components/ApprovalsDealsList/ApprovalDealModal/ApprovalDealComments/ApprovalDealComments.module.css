@@ -1,0 +1,12 @@
+.approvalDealComments{
+    display: flex;
+    align-self: stretch;
+    gap: 20px;
+    flex-direction: column;
+}
+.titleBlock{
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    justify-content: space-between;
+}

@@ -1,0 +1,49 @@
+.deliveryWrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+}
+.titleBlock{
+    display: flex;
+    align-self: stretch;
+    justify-content: space-between;
+}
+.content{
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    align-self: stretch;
+}
+.deliveryItem{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 0 0;
+}
+.deliveryItemInfo{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: stretch;
+    font-size: 14px;
+    line-height: 16px;
+    width: 100%;
+}
+.deliveryItemInfo > span:nth-child(1){
+    color: var(--content-secondary);
+}
+.deliveryItemInfo > div{
+    display: flex;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.deliveryItemsRight{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+    flex: 1 0 0;
+}

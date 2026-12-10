@@ -3,6 +3,10 @@ import cls from './ApprovalDealModal.module.css'
 import { CancelIcon, CheckIcon, CloseIcon } from '@/components/shared/ui/icons'
 import { useDealItem } from '@/components/modules/hooks/useDeals'
 import ApprovalDealInfo from './ApprovalDealInfo'
+import ApprovalDealTable from './ApproveDealTable'
+import ApprovalDealDelivery from './ApprovalDealDelviery'
+import ApprovalDealComments from './ApprovalDealComments'
+import ApprovalDealAttachments from './ApprovalDealAttachments'
 
 type Props = {
     id: number | null,
@@ -33,6 +37,10 @@ export default function ApprovalDealModal({id, onClose}: Props){
                 </div>
                 <div className={cls.content}>
                     <ApprovalDealInfo deal={dealItem.data.deal}/>
+                    <ApprovalDealTable deal={dealItem.data.deal}/>
+                    <ApprovalDealDelivery deal={dealItem.data.deal}/>
+                    <ApprovalDealComments deal={dealItem.data.deal}/>
+                    <ApprovalDealAttachments deal={dealItem.data.deal}/>
                 </div>
                 <div className={cls.modalFooter}>
                     <button>

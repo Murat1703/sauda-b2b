@@ -22,6 +22,7 @@ export type DealItem = {
     paid_amount: number;
 
     deliveries: DealProgress;
+    delivery_groups: DealDeliveryGroup[]
     payments: DealProgress;
 
     is_payment_overdue: boolean;
@@ -40,7 +41,6 @@ export type DealItem = {
 
     categories: DealCategory[];
     items: DealProductItem[];
-    delivery_groups: DealDeliveryGroup[];
 
     delivery_mode: string;
     warehouse: unknown | null;
