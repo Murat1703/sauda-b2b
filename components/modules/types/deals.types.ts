@@ -51,6 +51,7 @@ export type DealListItem = {
     alerts: [],
     rating: number | null,
     actions: [],
+    supplier: DealSupplier
 }
 type DealDeliveries = {
     done: number,
