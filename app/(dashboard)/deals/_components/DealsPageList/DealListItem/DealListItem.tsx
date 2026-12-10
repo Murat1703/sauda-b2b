@@ -1,11 +1,11 @@
-import cls from './DealItem.module.css'
+import cls from './DealListItem.module.css'
 
 
 type DealItemProps = {
     children: React.ReactNode
 }
 
-export default function DealItem ({children}:DealItemProps){
+export default function DealListItem ({children}:DealItemProps){
     return(
         <li className={cls.dealItem}>
             {children}

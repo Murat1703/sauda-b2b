@@ -1,0 +1,65 @@
+import Title from '@/components/shared/ui/Title'
+import cls from './DealItemDrawer.module.css'
+import { useDealItem } from '@/components/modules/hooks/useDeals'
+import { CloseIcon } from '@/components/shared/ui/icons'
+import Tabs from '@/components/shared/ui/Tabs'
+import { dealDrawerAllowedTabs } from './DealDrawer.tabs.config'
+import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
+import { dealDrawerTabsList } from './DealDrawer.tabs.config'
+
+
+type Props = {
+    id: number,
+    onClose: ()=>void
+}
+export default function DealItemDrawer({onClose, id}:Props){
+
+    const {dealItem: {
+        data,
+        isLoading,
+        isError, error
+    }} = useDealItem(id);
+
+
+
+  const { activeTab, setActiveTab } = useQueryTab(
+        'info',
+        dealDrawerAllowedTabs,
+  );
+
+    const dealDrawerTabs = dealDrawerTabsList.map(tab => ({
+        ...tab,
+    }));
+    
+    if (isLoading) return 
+    if (isError) return <span>{error.message}</span>
+    if (!data) return
+
+    console.log(data.deal)
+
+
+    return(
+        <div className={cls.dealItemDrawer} onClick={onClose}>
+            <div className={cls.dealItemContent} onClick={(e)=>e.stopPropagation()}>
+                <div className={cls.title}>
+                    <Title as='h3' size='lg'>
+                        Сделка {data.deal.number}
+                    </Title>
+                    <button onClick={onClose}>
+                        <CloseIcon />
+                    </button>
+                </div>
+                <div className={cls.dealItemDrawerContent}>
+                    <div>
+                        <Tabs 
+                            items={dealDrawerTabs}
+                            value={activeTab}
+                            onChange={setActiveTab}
+                        />
+                    </div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+    )
+}

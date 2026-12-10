@@ -29,6 +29,8 @@ export type DealsListParams = {
 export type DealListItem = {
     id:number,
     number: string,
+    budget: number,
+    budget_deviation_percent: number , 
     status: DealStatus,
     rfq: DealRfq,
     coverage: DealCoverage,

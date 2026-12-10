@@ -8,9 +8,7 @@ import { useDeals } from '@/components/modules/hooks/useDeals';
 import FiltersList from '@/app/(dashboard)/suppliers/_components/SupplierItem/_components/FiltersList';
 import Pagination from '@/components/shared/ui/Pagination';
 import { useState } from 'react';
-import DealItem from './DealItem';
-import Image from 'next/image';
-import { CommentIcon } from '@/components/shared/ui/icons';
+import DealsList from './DealsList';
 
 export default function DealsPageList(){
     const [page, setPage] = useState(1)
@@ -45,12 +43,14 @@ export default function DealsPageList(){
     if (isError) return <span>{error.message}</span>
     if (!deals) return
 
-    console.log(deals)
+    console.log(deals.data)
 
     const handlePerPageChange = (value: number) => {
         setPerPage(value);
         setPage(1);
     };
+
+
 
 
     return(
@@ -64,37 +64,7 @@ export default function DealsPageList(){
                 Filters
             </FiltersList>
             <ul className={cls.items}>
-                {deals.data.map((deal, index)=>(
-                    <DealItem key={index}>
-                        <div className={cls.left}>
-                            <div className={cls.dealItemTitle}>
-                                <span>{deal.number}</span>
-                                <div className={cls.objectInfo}>
-                                    <span>{deal.object.display_name}</span>
-                                    <span>{deal.responsible.short_name}</span>
-                                </div>
-                                <div className={cls.dealRfqInfo}>
-                                    <span>
-                                        {deal.rfq.number}:{deal.rfq.title}
-                                    </span>
-                                    <span>
-                                         {deal.coverage.label}
-                                    </span>
-                                </div>
-                                <div className={cls.dealObjectInfo}>
-                                    <div className={cls.logo}>
-                                        {deal.supplier.logo_url ? 
-                                        <Image src={deal.supplier.logo_url} width={16} height={16} alt={deal.supplier.name}/>: ''
-                                        }
-                                    </div>
-                                    <span>{deal.supplier.name}</span>
-                                    <CommentIcon />
-                                </div>
-                            </div>
-                        </div>
-                        <div className={cls.right}></div>
-                    </DealItem>
-                ))}
+                <DealsList dealsData={deals}/>
             </ul>
             <Pagination 
                 currentPage={page}

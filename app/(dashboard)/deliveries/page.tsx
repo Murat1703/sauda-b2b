@@ -1,7 +1,7 @@
 ///export const instant = false;
 
 
-export default function Delvieries() {
+export default function Delveries() {
   return (
     <div>
         Поставки

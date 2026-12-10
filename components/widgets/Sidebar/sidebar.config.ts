@@ -61,7 +61,7 @@ export const sidebarNavigation = [
     },
     {
         title: 'Поставки',
-        href: '/deiveries',
+        href: '/deliveries',
         icon: DeliveriesIcon,
         filledIcon: DeliveriesFilledIcon
     },

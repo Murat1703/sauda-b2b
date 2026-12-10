@@ -1,0 +1,47 @@
+.dealItemDrawer{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    background: var(--overlay-medium);
+    display: flex;
+    z-index: 100;
+    justify-content: end;
+}
+.dealItemContent{
+    width: 840px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 8px 0 rgba(41, 45, 51, 0.04), 0 12px 28px 0 rgba(41, 45, 51, 0.12);
+    background: var(--bg-white);
+    z-index: 100;
+}
+.title{
+    display: flex;
+    padding: 24px 24px 16px 24px;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+}
+.title > h3{
+    flex: 1 0 0;
+}
+.title > button{
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+.dealItemDrawerContent{
+    display: flex;
+    align-self: stretch;
+    gap: 24px;
+    flex-direction: column;
+}
+.dealItemDrawerContent > div:nth-child(1){
+    padding: 0 24px;
+    align-self: stretch;
+}
