@@ -1,12 +1,12 @@
 import Title from '@/components/shared/ui/Title'
 import cls from './DealItemDrawer.module.css'
 import { useDealItem } from '@/components/modules/hooks/useDeals'
-import { CloseIcon } from '@/components/shared/ui/icons'
+import { CloseIcon, CommentIcon, DownloadIcon ,HistoryIcon, MoreIcon } from '@/components/shared/ui/icons'
 import Tabs from '@/components/shared/ui/Tabs'
 import { dealDrawerAllowedTabs } from './DealDrawer.tabs.config'
 import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
 import { dealDrawerTabsList } from './DealDrawer.tabs.config'
-
+import DealItemInfoTab from './DealItemInfoTab'
 
 type Props = {
     id: number,
@@ -57,7 +57,27 @@ export default function DealItemDrawer({onClose, id}:Props){
                             onChange={setActiveTab}
                         />
                     </div>
-                    <div></div>
+                    <div className={cls.dealItemInfoTabContent}>
+                        {activeTab == 'info' && <DealItemInfoTab deal={data.deal}/>}
+                    </div>
+
+                </div>
+                <div className={cls.drawerFooter}>
+                    <button>
+                        <CommentIcon />
+                        <span>Комментировать</span>
+                    </button>
+                    <button>
+                        <DownloadIcon />
+                        <span>Скачать пакет документов</span>
+                    </button>
+                    <button>
+                        <HistoryIcon />
+                        <span>Журнал событий</span>
+                    </button>
+                    <button>
+                        <MoreIcon/>
+                    </button>
                 </div>
             </div>
         </div>

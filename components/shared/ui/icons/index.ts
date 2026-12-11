@@ -125,3 +125,4 @@ export {default as NotAvalableIcon} from './NotAvalableIcon'
 export {default as SumIcon} from './SumIcon'
 
 export {default as CloseIconWhite} from './CloseIconWhite'
+export {default as HistoryIcon} from './HistoryIcon'

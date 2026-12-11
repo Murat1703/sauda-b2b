@@ -1,0 +1,400 @@
+.dealDrawerInfoTab{
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-self: stretch;
+    overflow-y: auto;
+    overflow-y: auto;
+}
+.dealDrawerInfoItem{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch;
+}
+.titleBlock{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+
+.titleBlock > button{
+    width: 20px;
+    height: 20px;
+    justify-content: center;
+    align-items: center;
+}
+.tableInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    align-self: stretch;
+}
+.tableHeader{
+    display: flex;
+    height: 32px;
+    padding: 0 8px;
+    align-items: center;
+    gap: 4px;
+    align-self: stretch;
+    border-radius: 10px 10px 0 0;
+    background: var(--bg-secondary-light, #EDEEEB);
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px; /* 127.273% */
+    letter-spacing: 0.44px;
+    text-transform: uppercase;
+    color: var(--content-secondary);
+    font-feature-settings: 'liga' off, 'clig' off;
+}
+.supplierInfo{
+    display: flex;
+    padding: 4px 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 16px;
+    background: var(--bg-white);
+}
+.supplierInfoTitle{
+    display: flex;
+    flex: 1 0 0;
+    gap: 16px;
+    align-items: center;
+}
+.logo{
+    width: 32px;
+    height: 32px;
+    aspect-ratio: 1/1;
+    border-radius: 32px;
+    border: 1px solid var(--border-thin);
+}
+.logo > img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.supplierTitle{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 0 0;
+}
+.supplierTitle > span:nth-child(1){
+    font-size: 16px;
+    line-height: 22px;
+}
+.supplierTitle > div{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.supplierTitle > div > span{
+    font-size: 12px;
+    line-height: 14px;
+}
+.supplierTitle > div > span:nth-child(2){
+    color: var(--content-secondary);
+}
+.supplierInfoActions > button{
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+}
+.dealsDetails{
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+.dealsDetails > div:nth-child(1){
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 0 0;
+}
+.dealsDetails > div:nth-child(2){
+    flex: 1 0 0;
+}
+.detailsList{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding: 0 8px;
+    gap: 10px;
+    align-self: stretch;
+}
+.detailsList > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+}
+.detailsList > li > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.detailsList > li > span:nth-child(1){
+    width: 160px;
+    color: var(--content-secondary);
+}
+.detailsList > li > span:nth-child(2){
+    text-align: right;
+}
+.plus{
+    color: var(--content-success);
+}
+.minus{
+    color: var(--content-error);
+}
+.approvalList{
+    display: flex;
+    align-self: stretch;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 0 8px;
+}
+.approvalList > li{
+    display: flex;
+    position: relative;
+    align-items: flex-start;
+    width: 100%;
+    gap: 8px;
+    align-self: stretch;
+}
+.approvalList > li::after{
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    width: 1px;
+    height: 23px;
+    background: var(--border-low);
+    left: 5px;
+}
+.approvalList > li:last-child::after{
+    display: none;
+}
+.successStatus{
+    background: var(--content-success)
+}
+.errorStatus{
+    background: var(--border-thin);
+}
+.icon{
+    margin-top: 3px;
+    display: flex;
+    width: 10px;
+    height: 10px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    align-self: stretch;
+    border-radius: 360px;
+}
+.icon > svg{
+    width: 8px;
+}
+.approvalInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    align-self: stretch;
+}
+.approvalInfo > span:nth-child(2){
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--content-secondary);
+}
+.approvalInfo > div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    width: 100%;
+    line-height: 16px;
+}
+.dealsCategories{
+    display: flex;
+    align-self: stretch;
+}
+.dealsCategories > div{
+    width: 100%;
+}
+.categoriesList{
+    display: flex;
+    padding: 0 8px;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    flex-wrap: wrap;
+}
+.categoriesList > li > span{
+    font-size: 14px;
+    line-height: 16px;
+    display: flex;
+    padding: 4px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--bg-secondary-light, #EDEEEB);
+}
+.table{
+    border-radius: 10px;
+    border: 1px solid var(--border-thin);
+    background: var(--bg-white);
+}
+.table > thead > tr > th:nth-child(1){
+    width: 40px;
+}
+.table > thead{
+    background: var(--bg-secondary-light);
+    color: var(--content-secondary);
+    font-size: 11px;
+    line-height: 14px;
+    text-transform: uppercase;
+    height: 32px;
+}
+.table > thead tr th{
+    padding: 0 12px;
+    gap: 4px;
+    align-self: stretch;
+}
+.deal_itemTitle{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 12px;
+}
+.deal_itemTitle > span:nth-child(2){
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--content-secondary);
+}
+.table tbody tr{
+    height: 48px;
+    border-bottom: 1px solid var(--border-thin);
+}
+.table tbody tr td{
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 16px;
+}
+.table tr th:nth-child(2){
+    text-align: left;
+}
+.table tbody tr td:nth-child(1){
+    text-align: center;
+}
+.table thead tr th:last-child,
+.table thead tr th:nth-child(5),
+.table tbody tr td:last-child,
+.table tbody tr td:nth-child(5){
+    text-align: right;
+}
+.table tbody tr td:nth-child(3),
+.table tbody tr td:nth-child(4){
+    text-align: center;
+}
+.table tfoot tr td{
+    text-align: right;
+    height: 48px;
+    padding: 0 12px;
+}
+.table tfoot tr td:last-child{
+    font-weight: 500;
+}
+.deliveries{
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    align-self: stretch;
+}
+.deliveries > div{
+    flex: 1 0 0;
+}
+.deliveryItems{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.deliveriesList{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.deliveriesList > li{
+    align-self: stretch;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.deliveriesList > li span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.deliveriesList > li:nth-child(1) > span{
+    color: var(--content-secondary);
+}
+.deliveries > div:nth-child(2){
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+}
+.deliveryItemInfo{
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.deliveryItemInfo > div{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 16px;
+}
+.deliveryItemInfo > div > span:nth-child(1){
+    color: var(--content-secondary);
+}
+.linksList{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.linksList > li{
+    align-self: stretch;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    padding: 6px 0;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-bottom: 0.5px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.linksList > li:last-child{
+    border: none;
+}
+.linkBtns{
+    display: flex;
+}
+.linkBtns > a{
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    gap: 4px;
+}

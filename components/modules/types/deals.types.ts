@@ -103,7 +103,7 @@ export type DealItem = {
 
     is_payment_overdue: boolean;
 
-    approved_at: string | null;
+    approved_at: string | '';
     confirmed_at: string | null;
     closed_at: string | null;
     created_at: string;
