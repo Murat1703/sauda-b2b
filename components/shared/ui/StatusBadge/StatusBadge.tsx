@@ -17,11 +17,13 @@ const statusColors: Record<string, string> = {
     closed: 'success',
     active: 'success',
     deal_approval: 'success',
+    confirmed: 'success',
 
     partially_accepted: 'warning',
     awaiting_payment: 'warning',
     partially_paid: 'warning',
     on_approval: 'warning',
+    accepted_partial: 'warning',
 
 
     in_transit: 'purple',

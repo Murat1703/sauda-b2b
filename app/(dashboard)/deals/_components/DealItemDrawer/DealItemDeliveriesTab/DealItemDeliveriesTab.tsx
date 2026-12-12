@@ -5,6 +5,7 @@ import { ChevronDropDownIcon, ClockIcon } from "@/components/shared/ui/icons"
 import { formatDateTime } from "@/components/shared/lib/date/formatDateTime"
 import StatusBadge from "@/components/shared/ui/StatusBadge"
 import Title from "@/components/shared/ui/Title"
+import { useState } from "react"
 
 
 type Props ={
@@ -14,10 +15,17 @@ export default function DealItemDeliveriesTab({deal}:Props){
 
     const {dealItemDeliveriesTab} = useDealDeliveries(deal.id);
 
+    const [showInformation, setShowInformation] = useState(0)
+
+    const handleShowInfo = (id:number) => {
+        setShowInformation(id)
+    } 
+
     console.log(dealItemDeliveriesTab.data)
 
     return(
         <div className={cls.dealDeliveryTab}>
+            {dealItemDeliveriesTab.data?.deliveries.length == 0 && <span>Нет данных о доставках</span>}
             {dealItemDeliveriesTab.data?.deliveries.map((deliveryItem, index)=>(
             <div className={cls.dealDeliveryTabItem} key={index}>
                 <div className={cls.dealDeliveryTabHeader}>
@@ -35,10 +43,11 @@ export default function DealItemDeliveriesTab({deal}:Props){
                             <StatusBadge status={deliveryItem.status}/>
                         </div>
                     </div>
-                    <button>
+                    <button onClick={()=>handleShowInfo(deliveryItem.id)}>
                         <ChevronDropDownIcon />
                     </button>
                 </div>
+                {showInformation == deliveryItem.id && 
                 <div className={cls.dealDeliveryTabContent}>
                     <div className={cls.dealDeliveryInfo}>
                         <Title as="h3" size="md">
@@ -106,9 +115,16 @@ export default function DealItemDeliveriesTab({deal}:Props){
                     </div>
                     <div className={cls.dealDeliveryPhotos}>
                         <Title as="h3" size="md">Фотоотчет</Title>
-                        <div className={cls.dealsDeliveriesPhotosList}></div>
+                        <div className={cls.dealsDeliveriesPhotosList}>
+                            {deliveryItem.photos.length == 0 && <span>Фото не загружены</span>}
+                            {deliveryItem.photos.length !== 0 && 
+                                deliveryItem.photos.map((photo, photoIndex)=>(
+                                    <div key={photoIndex}></div>
+                                ))
+                            }
+                        </div>
                     </div>
-                </div>
+                </div>}
             </div>
 
             ))}

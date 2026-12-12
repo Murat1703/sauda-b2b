@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { DealItemResponse, DealsListParams, DealsListResponse, DealDeliveriesTabResponse } from '@/components/modules/types/deals.types';
+import type { DealItemResponse, DealsListParams, DealsListResponse, DealDeliveriesTabResponse, DealTabPaymentsResponse, DealTabDocumentsResponse } from '@/components/modules/types/deals.types';
 
 export const dealsApi = {
 
@@ -25,5 +25,22 @@ export const dealsApi = {
             {signal}
         );
         return response.data;
+    },
+
+    async getDealPayments(id: number, signal?: AbortSignal){
+        const payment = await api.get<DealTabPaymentsResponse>(
+            `/procurement/deals/${id}/payments`,
+            {signal}
+        );
+        return payment.data;
+    },
+
+    async getDealDocuments(id: number, signal?: AbortSignal){
+        const documents = await api.get<DealTabDocumentsResponse>(
+            `/procurement/deals/${id}/documents`,
+            {signal}
+        );
+        return documents.data;
     }
+
 }

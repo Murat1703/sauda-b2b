@@ -147,4 +147,5 @@
     display: flex;
     align-self: stretch;
     gap: 12px;
+    flex-direction: column;
 }

@@ -7,6 +7,8 @@ import { dealDrawerTabsList } from './DealDrawer.tabs.config'
 import DealItemInfoTab from './DealItemInfoTab'
 import type { DealDrawerTabItem } from './DealDrawer.types'
 import DealItemDeliveriesTab from './DealItemDeliveriesTab'
+import DealItemPaymentsTab from './DealItemPaymentsTab'
+import DealItemDocumentsTab from './DealItemDocumentsTab'
 
 type Props = {
     activeTab: DealDrawerTabItem,
@@ -61,6 +63,8 @@ export default function DealItemDrawer({activeTab, onChangeTab, onClose, id}:Pro
                     <div className={cls.dealItemInfoTabContent}>
                         {activeTab == 'info' && <DealItemInfoTab deal={data.deal}/>}
                         {activeTab == 'deliveries' && <DealItemDeliveriesTab deal={data.deal}/>}
+                        {activeTab == 'payments' && <DealItemPaymentsTab deal={data.deal}/>}
+                        {activeTab == 'documents' && <DealItemDocumentsTab deal={data.deal}/>}
                     </div>
 
                 </div>

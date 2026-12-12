@@ -1,0 +1,55 @@
+.documents{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    padding: 0 24px;
+}
+.list{
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+}
+.list > li{
+    display: flex;
+    padding: 6px 0;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-bottom: 0.5px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    font-size: 14px;
+    line-height: 16px;
+    height: 44px;
+    box-sizing: border-box;
+}
+.list > li:last-child{
+    border: none
+}
+.list > li > span:nth-child(1){
+    width: 240px;
+}
+.list > li > span:nth-child(2),
+.list > li > span:nth-child(3){
+    flex: 1 0 0;
+    text-align: right;
+}
+.list > li > div:nth-child(4){
+    display: flex;
+    width: 200px;
+    padding-right: 32px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+.linkBtns{
+    display: flex;
+    align-items: center;
+}
+.linkBtns > a{
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

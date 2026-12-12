@@ -426,3 +426,92 @@ type DealDeliveryItemUnit ={
     code: string,
     name: string
 }
+
+export type DealTabPaymentsResponse = {
+    payments: DealTabPayment[],
+}
+
+export type DealTabPayment = {
+    id: number,
+    number: string,
+    stage: number,
+    trigger: RfqsStatus,
+    percent: number,
+    status: RfqsStatus,
+    is_overdue: boolean,
+    overdue_days: number,
+    counterparty: DealTabPaymentCounterParty,
+    deal: DealTabPaymentDeal,
+    rfq: DealTabPaymentDeal,
+    invoice_number: string  | null,
+    invoice_issued_at: string | '',
+    due_date: string | null,
+    amount: number,
+    paid_amount: number,
+    remaining: number,
+    paid_at: string | null,
+    created_at: string | null,
+    actions:[]
+
+}
+
+type DealTabPaymentCounterParty = {
+    id:number,
+    number: string,
+    type:string,
+    name: string, 
+    bin: string | null,
+    logo_url: string | null,
+    city: string,
+    rating: number | null,
+}
+type DealTabPaymentDeal = {
+    id: number,
+    number: string
+}
+
+export type DealTabDocumentsResponse = {
+    documents: DealTabDocument[]
+}
+
+type DealTabDocument = {
+    id: number,
+    number: string,
+    external_number: string | null,
+    type: RfqsStatus,
+    status: RfqsStatus,
+    counterparty: DealTabDocumentCounterParty,
+    deal: DealTabDocumentDeal,
+    rfq: DealTabDocumentDeal,
+    delivery: DealTabDocumentDeal,
+    payment: string | null,
+    files: DealTabFile[],
+    issued_at: string,
+    created_at: string
+}
+type DealTabFile = {
+    collection: string, 
+    created_at: string,
+    id: string, 
+    mime: string,
+    name: string, 
+    size: number,
+    url: string
+}
+
+
+type DealTabDocumentDeal = {
+    id:number,
+    number: string
+}
+
+type DealTabDocumentCounterParty = {
+    id: number,
+    number: string,
+    type: string,
+    name: string,
+    bin: string | null,
+    logo_url: string | null,
+    city: string,
+    rating: number | null
+}

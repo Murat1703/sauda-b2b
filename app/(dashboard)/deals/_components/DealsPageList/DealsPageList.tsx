@@ -9,10 +9,14 @@ import FiltersList from '@/app/(dashboard)/suppliers/_components/SupplierItem/_c
 import Pagination from '@/components/shared/ui/Pagination';
 import { useState } from 'react';
 import DealsList from './DealsList';
+import FilterButton from '@/components/shared/ui/FilterButton';
+import { ChevronDropDownIcon, FilterNewIcon, SearchIcon } from '@/components/shared/ui/icons';
 
 export default function DealsPageList(){
     const [page, setPage] = useState(1)
-    const [perPage, setPerPage] = useState(10)
+    const [perPage, setPerPage] = useState(10);
+
+    const [searchString, setSearchString] = useState('')
 
     const { activeTab, setActiveTab } = useQueryTab(
         'all',
@@ -29,7 +33,8 @@ export default function DealsPageList(){
     } = useDeals({
         tab: activeTab,
         per_page: perPage,
-        page: page
+        page: page,
+        q: searchString
     })
 
 
@@ -43,13 +48,16 @@ export default function DealsPageList(){
     if (isError) return <span>{error.message}</span>
     if (!deals) return
 
-    console.log(deals.data)
 
     const handlePerPageChange = (value: number) => {
         setPerPage(value);
         setPage(1);
     };
+    
 
+    const handleSearch = (value:string) => {
+        setSearchString(value)
+    } 
 
 
 
@@ -61,7 +69,34 @@ export default function DealsPageList(){
                 onChange={setActiveTab}
             />
             <FiltersList>
-                Filters
+                <div className={cls.filtersContent}>
+                    <FilterButton >
+                        <FilterNewIcon />
+                        <span>Сначала новые</span>
+                    </FilterButton>
+                    <FilterButton >
+                        <span>Статусы</span>
+                        <ChevronDropDownIcon />
+                    </FilterButton>
+                    <FilterButton >
+                        <span>Поставщик</span>
+                        <ChevronDropDownIcon />
+                    </FilterButton>
+                    <FilterButton >
+                        <span>Период</span>
+                        <ChevronDropDownIcon />
+                    </FilterButton>
+                </div>
+                <div className={cls.filterSearch}>
+                    <div className={cls.filterSearchBtn}>
+                        <div className={cls.searchBy}>
+                            <span>По № сделки</span>
+                            <ChevronDropDownIcon />
+                        </div>
+                        <input type="text" placeholder='Поиск' className={cls.searchInput} value={searchString} onChange={(e)=>handleSearch(e.target.value)}/>
+                        <SearchIcon />
+                    </div>
+                </div>
             </FiltersList>
             <ul className={cls.items}>
                 <DealsList dealsData={deals}/>

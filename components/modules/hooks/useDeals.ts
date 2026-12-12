@@ -51,3 +51,41 @@ export function useDealDeliveries(id:number){
     });
     return {dealItemDeliveriesTab}
 }
+
+export function useDealPayments(id:number){
+    const dealItemsPaymentsTab  = useQuery({
+        queryKey: ['deal', 'paymentstab', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID сделки');
+            }
+
+            return dealsApi.getDealPayments(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {dealItemsPaymentsTab}
+}
+
+export function useDealsDocuments(id:number){
+    const dealsDocumentsTab  = useQuery({
+        queryKey: ['deal', 'documentstab', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID сделки');
+            }
+
+            return dealsApi.getDealDocuments(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {dealsDocumentsTab}
+}
