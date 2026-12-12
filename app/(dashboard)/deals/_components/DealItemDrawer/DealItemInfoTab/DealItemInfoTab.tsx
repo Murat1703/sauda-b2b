@@ -6,7 +6,6 @@ import Image from 'next/image'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import { formatDateTime } from '@/components/shared/lib/date/formatDateTime'
-import { format } from 'path'
 import Link from 'next/link'
 
 type Props = {

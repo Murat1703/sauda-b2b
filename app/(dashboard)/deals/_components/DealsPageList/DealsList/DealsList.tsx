@@ -2,16 +2,15 @@ import type {DealsListResponse } from '@/components/modules/types/deals.types'
 import DealListItem from '../DealListItem'
 import Image from 'next/image'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
-import { DeliveriesIcon, ShowMoreIcon, PaymentIcon, DocumentsIcon, CommentIcon } from '@/components/shared/ui/icons'
+import { DeliveriesIcon, ShowMoreIcon,CommentIcon } from '@/components/shared/ui/icons'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import cls from './DealsList.module.css'
-import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
-import { dealDrawerAllowedTabs } from '../../DealItemDrawer/DealDrawer.tabs.config'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
 import DealItemDrawer from '../../DealItemDrawer'
 import { Fragment } from 'react/jsx-runtime'
 import DealsEmpty from '../DealsEmpty'
-
+import type { DealDrawerTabItem } from '../../DealItemDrawer/DealDrawer.types'
+import { useState } from 'react'
 
 type Props ={
     dealsData: DealsListResponse
@@ -19,26 +18,27 @@ type Props ={
 
 export default function DealsList({dealsData}:Props){
 
-    const { activeTab, setActiveTab } = useQueryTab(
-        'info',
-        dealDrawerAllowedTabs,
-    );
-
     const drawer = useDrawer();
 
     const handleOpenDrawer = (id:number)=>{
         drawer.open(id)
     }
+    const [activeTab, setActiveTab] = useState<DealDrawerTabItem>('info');
 
-
+    const handleOpenDrawerTab = (
+        id: number,
+        tab: DealDrawerTabItem = 'info'
+    ) => {
+        setActiveTab(tab);
+        drawer.open(id);
+    };
 
 
     return(
         <>
             {dealsData.data.map((deal, index)=>(
                 <Fragment key={index}>
-
-                    <DealListItem >
+                    <DealListItem openDrawer={()=>handleOpenDrawer(deal.id)}>
                         <div className={cls.left}>
                                 <div className={cls.dealItemTitle}>
                                     <span>{deal.number}</span>
@@ -81,7 +81,7 @@ export default function DealsList({dealsData}:Props){
                                 </div>
                         </div>
                         <div className={cls.right}>
-                                <div className={cls.statusContent}>
+                            <div className={cls.statusContent}>
                                     <StatusBadge status={deal.status}/>
                                     <ul>
                                         <li>
@@ -99,23 +99,29 @@ export default function DealsList({dealsData}:Props){
                                             </div>
                                         </li>
                                     </ul>
-                                </div>
-                                <div className={cls.actions}>
-                                    <button onClick={()=>handleOpenDrawer(deal.id)}>
+                            </div>
+                            <div className={cls.actions} onClick={(e)=>e.stopPropagation()}>
+                                    <button onClick={()=>{
+                                        handleOpenDrawerTab(deal.id, 'info')}
+                                    }>
                                         <ShowMoreIcon />
                                     </button>
-                                    <button>
+                                    <button onClick={()=>{ handleOpenDrawerTab(deal.id, 'deliveries')
+                                        }}
+                                    >
                                         <DeliveriesIcon />
                                     </button>
-                                </div>
+                            </div>
                         </div>
                     </DealListItem>
 
-                    {drawer.id == deal.id && <DealItemDrawer onClose={()=>drawer.close()} id={deal.id}/>}
 
                 </Fragment>
             ))}
             {dealsData.data.length==0 && <DealsEmpty />}
+            {drawer.id !== null && 
+            <DealItemDrawer activeTab={activeTab} onChangeTab={setActiveTab}  onClose={()=>drawer.close()} id={drawer.id}/>}
+
         </>
     )
 }

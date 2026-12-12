@@ -3,16 +3,18 @@ import cls from './DealItemDrawer.module.css'
 import { useDealItem } from '@/components/modules/hooks/useDeals'
 import { CloseIcon, CommentIcon, DownloadIcon ,HistoryIcon, MoreIcon } from '@/components/shared/ui/icons'
 import Tabs from '@/components/shared/ui/Tabs'
-import { dealDrawerAllowedTabs } from './DealDrawer.tabs.config'
-import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
 import { dealDrawerTabsList } from './DealDrawer.tabs.config'
 import DealItemInfoTab from './DealItemInfoTab'
+import type { DealDrawerTabItem } from './DealDrawer.types'
+import DealItemDeliveriesTab from './DealItemDeliveriesTab'
 
 type Props = {
+    activeTab: DealDrawerTabItem,
+    onChangeTab: (tab: DealDrawerTabItem)=>void,
     id: number,
     onClose: ()=>void
 }
-export default function DealItemDrawer({onClose, id}:Props){
+export default function DealItemDrawer({activeTab, onChangeTab, onClose, id}:Props){
 
     const {dealItem: {
         data,
@@ -22,10 +24,10 @@ export default function DealItemDrawer({onClose, id}:Props){
 
 
 
-  const { activeTab, setActiveTab } = useQueryTab(
-        'info',
-        dealDrawerAllowedTabs,
-  );
+//   const { activeTab, setActiveTab } = useQueryTab(
+//         'info',
+//         dealDrawerAllowedTabs,
+//   );
 
     const dealDrawerTabs = dealDrawerTabsList.map(tab => ({
         ...tab,
@@ -35,7 +37,6 @@ export default function DealItemDrawer({onClose, id}:Props){
     if (isError) return <span>{error.message}</span>
     if (!data) return
 
-    console.log(data.deal)
 
 
     return(
@@ -54,11 +55,12 @@ export default function DealItemDrawer({onClose, id}:Props){
                         <Tabs 
                             items={dealDrawerTabs}
                             value={activeTab}
-                            onChange={setActiveTab}
+                            onChange={onChangeTab}
                         />
                     </div>
                     <div className={cls.dealItemInfoTabContent}>
                         {activeTab == 'info' && <DealItemInfoTab deal={data.deal}/>}
+                        {activeTab == 'deliveries' && <DealItemDeliveriesTab deal={data.deal}/>}
                     </div>
 
                 </div>

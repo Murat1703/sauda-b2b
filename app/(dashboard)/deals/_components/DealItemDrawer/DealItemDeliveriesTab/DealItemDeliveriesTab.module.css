@@ -1,0 +1,150 @@
+.dealDeliveryTab{
+    display: flex;
+    padding: 0 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+.dealDeliveryTabItem{
+    display: flex;
+    padding: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+    background: var(--bg-white);
+}
+.dealDeliveryTabHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+.dealDeliveryTabHeader > button{
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+.dealDeliveryTabHeader > div{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 0 0;
+}
+.dealDeliveryTitleBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 0 0;
+    font-size: 14px;
+    line-height: 16px;
+}
+.dealDeliveryTitleBlock > span:nth-child(2){
+    font-size: 12px;
+    line-height: 12px;
+    color: var(--content-secondary)
+}
+.dealDeliveryDates{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 0 0;
+    font-size: 14px;
+    line-height: 16px;
+}
+.dealDeliveryDates > span:nth-child(1){
+    font-size: 12px;
+    line-height: 14px;
+    color: var(--content-secondary);
+}
+
+.dealDeliveryTabContent{
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-self: stretch
+}
+.dealDeliveryInfo{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch;
+}
+.detailsList{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+.detailsList > li{
+    align-self: stretch;
+    display: flex;
+    font-size: 14px;
+    line-height: 16px;
+}
+.detailsList > li > span:nth-child(1){
+    color: var(--content-secondary);
+    width: 220px;
+}
+.detailsList > li > span:nth-child(2){
+    flex: 1 0 0;
+    text-align: right;
+}
+.table{
+    border-radius: 10px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+}
+.table thead{
+    background: var(--bg-secondary-light);
+    color: var(--content-secondary);
+    font-size: 11px;
+    line-height: 14px;
+    text-transform: uppercase;
+}
+.table thead  tr{
+    height: 32px;
+    border-bottom: var(--border-divider, 1px) solid var(--border-thin, rgba(0, 0, 0, 0.07));
+
+}
+.table thead  tr th,.table tbody tr td{
+    padding: 0 12px;
+}
+.table thead  tr th:nth-child(2),
+.table tbody  tr td:nth-child(2){
+    text-align: left;
+}
+.table thead  tr th:nth-child(3),
+.table tbody  tr td:nth-child(3),
+.table thead  tr th:nth-child(4),
+.table tbody  tr td:nth-child(4),
+.table thead  tr th:nth-child(5),
+.table tbody  tr td:nth-child(5){
+    text-align: right;
+}
+.table tbody tr{
+    height: 48px;
+}
+.itemTitleBlock{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 16px
+}
+.itemTitleBlock > span:nth-child(2){
+    color: var(--content-secondary);
+}
+.dealDeliveryPhotos{
+    display: flex;
+    align-self: stretch;
+    gap: 12px;
+}

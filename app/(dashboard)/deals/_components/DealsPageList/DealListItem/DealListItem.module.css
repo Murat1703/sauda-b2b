@@ -6,4 +6,5 @@
     align-self: stretch;
     border-radius: 20px;
     background: var(--bg-white);
+    cursor: pointer;
 }

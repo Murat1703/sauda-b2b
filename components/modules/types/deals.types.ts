@@ -1,3 +1,5 @@
+import { RfqsStatus } from "./rfqs.types";
+
 export type DealItemResponse = {
     deal: DealItem;
 };
@@ -314,3 +316,113 @@ export type DealCompanyContacts = DealBuyer & {
 export type DealResponsibleContacts = DealResponsible & {
     whatsapp: string | null;
 };
+
+
+
+export type DealDeliveriesTabResponse = {
+    deliveries: DealDelivery[]
+}
+
+export type DealDelivery = {
+    id: number,
+    number: string, 
+    type: RfqsStatus,
+    status: RfqsStatus, 
+    planned_date: string,
+    time_from: string | null,
+    time_to: string | null,
+    actual_at: string | null,
+    is_overdue: boolean,
+    items_count: number,
+    object: DealDeliveryObject,
+    counterparty: DealDeliveryCounterParty,
+    deal: DealDeliveryDeal,
+    rfq: DealDeliveryDeal,
+    rating: number | null,
+    actions: [],
+    object_note: string | null,
+    responsible: DealDeliveryResponsible,
+    warehouse: string | null,
+    confirmed_at: string | null,
+    dispatched_at: string | null,
+    accepted_by: string | null,
+    receiver: DealDeliveryReceiver,
+    items: DealDeliveryItem[],
+    photos: [],
+    documents: [],
+    comment: string | null,
+    reject_reason: string | null,
+    rating_comment: string | null,
+    follow_up_delivery: string | null,
+    parent_delivery_id: number | null
+}
+
+type DealDeliveryObject = {
+    number: string,
+    type: string,
+    type_label: string,
+    name: string,
+    display_name: string,
+    city: string,
+    address: string,
+    map_url: string | null,
+    acceptance_hours: string | null
+}
+
+type DealDeliveryCounterParty  ={
+    id: number,
+    number: string,
+    type: string,
+    name: string,
+    bin: string | null,
+    logo_url: string | null,
+    city: string,
+    rating: number | null
+}
+type DealDeliveryDeal = {
+    id: number,
+    number: string
+}
+type DealDeliveryResponsible = {
+    id: number,
+    number: string,
+    full_name: string,
+    short_name: string,
+    role: string,
+    role_label: string,
+    phone: string,
+    email: string | null,
+    avatar_url: string | null,
+    is_me: boolean
+}
+type DealDeliveryReceiver = {
+    id: string,
+    number: string,
+    full_name: string,
+    short_name: string,
+    role: string,
+    role_label: string,
+    phone: string,
+    email: string | null,
+    avatar_url: string | null,
+    is_me: boolean,
+    whatsapp: string
+}
+type DealDeliveryItem ={
+    id: number,
+    deal_item_id: number,
+    position: number,
+    name: string,
+    model: string,
+    brand: string | null,
+    analog_name: string,
+    unit: DealDeliveryItemUnit,
+    quantity_planned: number,
+    quantity_actual: number | null,
+    is_short: boolean
+}
+type DealDeliveryItemUnit ={
+    id: number,
+    code: string,
+    name: string
+}

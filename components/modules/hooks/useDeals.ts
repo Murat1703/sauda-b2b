@@ -32,3 +32,22 @@ export function useDealItem(id: number | null = null){
     });
     return {dealItem}
 }
+
+export function useDealDeliveries(id:number){
+    const dealItemDeliveriesTab = useQuery({
+        queryKey: ['deal', 'deliveriestab', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID сделки');
+            }
+
+            return dealsApi.getDealDeliveries(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {dealItemDeliveriesTab}
+}
