@@ -1,6 +1,6 @@
 import { deliveriesApi } from "@/api/deliveries.api";
 import { useQuery } from "@tanstack/react-query";
-import type { DeliveriesParams  } from "../types/deliveries";
+import type { DeliveriesParams  } from "../types/deliveries.types";
 
 export function useDeliveries ( params?: DeliveriesParams ) {
     const deliveries =  useQuery({

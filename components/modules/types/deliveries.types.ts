@@ -20,6 +20,8 @@ export type DeliveriesParams = {
     date_to?:string,
     q?: string
 }
+export type DeliveriesTabFilter = 'active' | 'archived';
+
 
 type DeliveriesTabItem = {
     active: number,

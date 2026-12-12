@@ -4,12 +4,35 @@ import cls from './DeliveriesContent.module.css'
 import { formatShortDate } from '@/components/shared/lib/date/formatShortDate'
 import { ChevronRightIcon, ChevronRightWhiteIcon } from '@/components/shared/ui/icons'
 import { useDeliveries } from '@/components/modules/hooks/useDeliveries'
+import DeliveriesList from '../DeliveriesList'
+import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
+import { deliveriesTabFilter } from '../DeliveriesList/DeliveriesTabs.config'
+import { tabs } from '../DeliveriesList/DeliveriesTabs.config'
 
 export default function DeliveriesContent(){
 
-    const {deliveries } = useDeliveries();
+    const {activeTab, setActiveTab } = useQueryTab(
+        'active',
+        deliveriesTabFilter
+    )
+
+    const {deliveries } = useDeliveries({
+        tab: activeTab
+    });
+
+    if (deliveries.isLoading) return <span>Загрузка</span>
+    if (deliveries.isError) return <span>Ошибка</span>
+    if (!deliveries.data) return 
 
     console.log(deliveries.data)
+
+
+    const tabsList = tabs.map(tab => ({
+        ...tab,
+        count: deliveries.data?.tabs[tab.value] ?? 0
+    }));
+
+
     return(
         <div className={cls.deliveriesContent}>
             <Title as='h1' size='xl'>
@@ -35,7 +58,9 @@ export default function DeliveriesContent(){
                         </div>
                     </div>
                 </div>
-                <div className={cls.deliveriesInfoItems}></div>
+                <div className={cls.deliveriesInfoItems}>
+                    <DeliveriesList tabsList={tabsList} activeTab={activeTab} setActiveTab={setActiveTab}/>
+                </div>
             </div>
         </div>
     )

@@ -1,6 +1,6 @@
 import { api } from '@/components/shared/api/client';
 import type { DealItemResponse, DealsListParams, DealsListResponse, DealDeliveriesTabResponse, DealTabPaymentsResponse, DealTabDocumentsResponse } from '@/components/modules/types/deals.types';
-import { DeliveriesParams, DeliveriesResponse } from '@/components/modules/types/deliveries';
+import { DeliveriesParams, DeliveriesResponse } from '@/components/modules/types/deliveries.types';
 
 export const deliveriesApi = {
 
