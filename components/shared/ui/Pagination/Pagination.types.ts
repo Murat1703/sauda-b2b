@@ -6,6 +6,7 @@ export type PaginationProps = {
     onPageChange: (page: number) => void;
     onPerPageChange: (perPage: number) => void;
     disabled?: boolean;
+    isDeliveries?: boolean,
 };
 
 export type PaginationItem = number | '...';

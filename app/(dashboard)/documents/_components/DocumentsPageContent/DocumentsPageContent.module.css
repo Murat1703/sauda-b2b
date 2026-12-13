@@ -1,0 +1,41 @@
+.pageContent{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 16px;
+    flex: 1 0 0;
+}
+.documentsListWrapper{
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 0 0;
+}
+.filtersLeft{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+}
+.filtersRight{
+    box-sizing: border-box;
+    display: flex;
+    border-radius: 14px;
+    background: var(--bg-white);
+    width: 400px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+.searchMethod{
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.filtersRight > input{
+    flex: 1 0 0;
+}
