@@ -4,3 +4,9 @@
     gap: 20px;
     align-self: stretch;
 }
+.listContent{
+    display: flex;
+    align-self: stretch;
+    gap: 20px;
+    flex-direction: column;
+}

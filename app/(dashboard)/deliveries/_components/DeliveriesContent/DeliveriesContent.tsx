@@ -59,7 +59,7 @@ export default function DeliveriesContent(){
                     </div>
                 </div>
                 <div className={cls.deliveriesInfoItems}>
-                    <DeliveriesList tabsList={tabsList} activeTab={activeTab} setActiveTab={setActiveTab}/>
+                    <DeliveriesList tabsList={tabsList} activeTab={activeTab} setActiveTab={setActiveTab} deliveries={deliveries.data.data}/>
                 </div>
             </div>
         </div>
