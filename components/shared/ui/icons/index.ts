@@ -126,3 +126,13 @@ export {default as SumIcon} from './SumIcon'
 
 export {default as CloseIconWhite} from './CloseIconWhite'
 export {default as HistoryIcon} from './HistoryIcon'
+
+export {default as InvitesIcon} from './InvitesIcon'
+export {default as InvitesFilledIcon} from './InvitesFilledIcon'
+
+export {default as ResponsesFilledIcon} from './ResponsesFilledIcon'
+
+export {default as PaymentFilledIcon} from './PaymentFilledIcon'
+
+export {default as SupplierResponsesIcon} from './SupplierResponsesIcon'
+export {default as SupplierResponsesFilledIcon} from './SupplierResponsesFilledIcon'

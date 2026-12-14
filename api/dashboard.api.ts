@@ -46,5 +46,13 @@ export const dashboardApi = {
         });
 
         return data;
+    },
+    async getSupplierDashBoard(signal?:AbortSignal){
+        const { data } = await api.get<BuyerDashboardResponse>(
+            '/procurement/dashboard',
+            { signal }
+        );
+
+        return data;
     }
 };
