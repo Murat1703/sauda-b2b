@@ -43,7 +43,7 @@ export default function PaymentsPageContent(){
                         Задолженность
                     </Title>
                     <div className={cls.countsList}>
-                        <Link href={`/payments/`} onClick={()=>setStatusArr([])}>
+                        <button onClick={()=>setStatusArr([])}>
                             <div>
                                 <div>
                                     <span>Текущая</span>
@@ -51,11 +51,10 @@ export default function PaymentsPageContent(){
                                 </div>
                                 <span>{formatNumber(payments.data.summary.current)} ₸</span>
                             </div>
-                            <button>
-                                <ChevronRightIcon />
-                            </button>
-                        </Link>
-                        <Link href={`/payments/`} onClick={()=>setStatusArr(prev=>[...prev, 'planned', 'partially_paid'])}>
+                        </button>
+                        <button 
+                            onClick={()=>setStatusArr(prev=>[...prev, 'planned', 'partially_paid'])}
+                        >
                             <div>
                                 <div>
                                     <span>Выставленная</span>
@@ -63,11 +62,11 @@ export default function PaymentsPageContent(){
                                 </div>
                                 <span>{formatNumber(payments.data.summary.issued)} ₸</span>
                             </div>
-                            <button>
+                            <div>
                                 <ChevronRightIcon />
-                            </button>
-                        </Link>
-                        <Link href={`/payments/`}>
+                            </div>
+                        </button>
+                        <button>
                             <div>
                                 <div>
                                     <span>Просроченная</span>
@@ -76,10 +75,10 @@ export default function PaymentsPageContent(){
                                 <span className={cls.overduePayment}>{formatNumber(payments.data.summary.overdue)} ₸</span>
 
                             </div>
-                            <button>
+                            <div>
                                 <ChevronRightIcon />
-                            </button>
-                        </Link>
+                            </div>
+                        </button>
                     </div>
                 </div>
                 <div>

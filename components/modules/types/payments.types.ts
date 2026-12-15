@@ -18,6 +18,9 @@ import { RfqsStatus } from "./rfqs.types"
     paid_at?: string,
     q?: string
  }
+ export type GetPaymentItemResponse = {
+   payment: PaymentResponse
+ }
  export type PaymentItem = {
     id: number,
     number: string,
@@ -62,3 +65,84 @@ import { RfqsStatus } from "./rfqs.types"
     overdue:number
  }
  
+export type PaymentItemResponse = {
+   payment: PaymentResponse
+}
+
+type PaymentResponse = {
+   id:number,
+   number: string, 
+   stage: number,
+   trigger: RfqsStatus,
+   percent: number, 
+   status: RfqsStatus,
+   is_overdue: boolean,
+   overdue_days: number, 
+   counterparty: PaymentCounterparty,
+   deal: PaymentDeal,
+   rfq: PaymentDeal,
+   invoice_number: string, 
+   invoice_issued_at: string,
+   due_date: string,
+   amount: number,
+   paid_amount: number,
+   paid_at: string | null,
+   remaining: number,
+   created_at: string,
+   actions: string[],
+   object: PaymentObject,
+   responsible: PaymentResponsible,
+   invoice: PaymentInvoice,
+   invoice_reject_reason: PaymentInvoiceReason | null,
+   sent_to_payment_at: string | null,
+   transactions: string[]
+}
+
+type PaymentObject = {
+   id: number,
+   number:string,
+   type: string,
+   type_label: string,
+   name: string,
+   display_name: string,
+   city: string,
+   address: string,
+   map_url: string | null,
+   acceptance_hours: string
+
+}
+
+type PaymentInvoiceReason = {
+   id: number | null,
+   number: string | null,
+   text: string
+}
+
+type PaymentResponsible = {
+   id: number,
+   number: string,
+   full_name: string,
+   short_name: string,
+   role: string,
+   role_label: string,
+   phone: string,
+   email: string| null,
+   avatar_url: string | null,
+   is_me: boolean
+}
+type PaymentInvoice = {
+   document_id: number,
+   number: string,
+   status_label: string,
+   files: PaymentInvoiceFile[]
+}
+
+type PaymentInvoiceFile = {
+   id: string,
+   name: string,
+   mime: string,
+   size: number,
+   url: string,
+   collection: string,
+   created_at: string      
+}

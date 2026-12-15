@@ -34,7 +34,7 @@
     gap: 12px;
     align-self: stretch;
 }
-.countsList > a{
+.countsList > button{
     display: flex;
     padding: 8px 12px 8px 16px;
     align-items: center;
@@ -43,7 +43,7 @@
     border-radius: 16px;
     border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
 }
-.countsList > a > div{
+.countsList > button > div{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -54,7 +54,7 @@
     line-height: 120%;
     font-weight: 700;
 }
-.countsList > a > div > div{
+.countsList > button > div > div{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -62,14 +62,14 @@
     gap: 4px;
     align-self: stretch;
 }
-.countsList > a > div > div > span:nth-child(1){
+.countsList > button > div > div > span:nth-child(1){
     font-size: 18px;
     font-style: normal;
     font-weight: 500;
     line-height: 24px; /* 133.333% */
     letter-spacing: -0.007px;
 }
-.countsList > a > div > div > span:nth-child(2){
+.countsList > button > div > div > span:nth-child(2){
     font-size: 14px;
     line-height: 14px ;
     font-weight: 400;

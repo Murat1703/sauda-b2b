@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type{ PaymentsParams, PaymentsResponse } from '@/components/modules/types/payments.types';
+import type{ PaymentItem, GetPaymentItemResponse, PaymentsParams, PaymentsResponse, PaymentItemResponse } from '@/components/modules/types/payments.types';
 
 export const paymentsApi = {
 
@@ -7,6 +7,14 @@ export const paymentsApi = {
         const response = await api.get<PaymentsResponse>(
             `/procurement/payments`,
             {signal, params}
+        );
+        return response.data;
+    },
+
+    async getPaymentItem(id:number, signal?: AbortSignal){
+        const response = await api.get<PaymentItemResponse>(
+            `/procurement/payments/${id}`,
+            {signal }
         );
         return response.data;
     },

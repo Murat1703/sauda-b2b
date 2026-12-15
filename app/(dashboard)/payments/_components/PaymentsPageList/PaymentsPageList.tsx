@@ -5,13 +5,19 @@ import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
 import { ShowMoreIcon } from '@/components/shared/ui/icons'
+import PaymentsInfoDetails from '../PaymentInfoDetails'
+import { useDrawer } from '@/components/modules/hooks/useDrawer'
 
 
 type Props = {
     payments: PaymentItem[]
 }
 export default function PaymentsPageList({payments}: Props){
+
+    const drawer = useDrawer();
+
     return(
+        <>
         <table className={cls.table}>
             <thead>
                 <tr>
@@ -27,7 +33,7 @@ export default function PaymentsPageList({payments}: Props){
             </thead>
             <tbody>
                 {payments.map((item)=>(
-                    <tr key={item.number}>
+                    <tr key={item.id}>
                         <td>
                             <div className={cls.info}>
                                 <span>{item.number}</span>
@@ -47,7 +53,7 @@ export default function PaymentsPageList({payments}: Props){
                             <StatusBadge status={item.status}/>
                         </td>
                         <td>
-                            <button>
+                            <button onClick={()=>drawer.open(item.id)}>
                                 <ShowMoreIcon />
                             </button>
                         </td>
@@ -55,5 +61,11 @@ export default function PaymentsPageList({payments}: Props){
                 ))}
             </tbody>
         </table>
+        {drawer.id!==null && 
+        <PaymentsInfoDetails 
+            id={drawer.id} 
+            onClose={()=>drawer.close()}
+        />}
+        </>
     )
 }

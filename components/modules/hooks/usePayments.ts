@@ -16,6 +16,22 @@ export function usePayments( params: PaymentsParams = {}) {
     return {payments}
 }
 
+export function usePaymentItem(id:number | null) {
+    const paymentItem =  useQuery({
+        queryKey: ['payment', 'details', id],
+
+        queryFn: ({ signal }) =>{
+            if (id == null){throw new Error('Проверьте ID')}
+            return paymentsApi.getPaymentItem(id, signal)
+
+        },
+        enabled: id!=null,
+
+        staleTime: 30_000,
+    });
+    return {paymentItem}
+}
+
 // export function useRfqsItem(id?: number | null) {
 //     const rfqsItem =  useQuery({
 //         queryKey: ['rfqs', 'detail', id],
