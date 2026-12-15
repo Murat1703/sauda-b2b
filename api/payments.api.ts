@@ -18,6 +18,14 @@ export const paymentsApi = {
         );
         return response.data;
     },
+
+    async confirmPayment(id:number, signal?: AbortSignal){
+        const response = await api.post(
+            `/procurement/payments/${id}/confirm-invoice`,
+            {signal }
+        );
+        return response.data;
+    },
     // async addObject(params:AddObjectParams) {
     //     const response = await api.patch(
     //         `/procurement/company/objects`,

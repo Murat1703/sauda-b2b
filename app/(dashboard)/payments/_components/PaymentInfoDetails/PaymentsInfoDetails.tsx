@@ -9,6 +9,8 @@ import StatusBadge from '@/components/shared/ui/StatusBadge'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
 import Link from 'next/link'
+import { useState } from 'react'
+import PaymentModalAccept from '../PaymentModalAccept'
 
 type Props = {
     id: number | null,
@@ -18,17 +20,28 @@ type Props = {
 export default function PaymentsInfoDetails({id, onClose}:Props){   
     const {paymentItem} = usePaymentItem(id)
 
+    const [isAccept, setIsAccept] = useState(false)
+
     if (!id) return null
     if (paymentItem.isLoading) return <span>Загрузка...</span>
     if (paymentItem.isError) return <span>{paymentItem.error.message}</span>
     if (!paymentItem.data) return
 
-    const payment = paymentItem.data.payment
-
+    const payment = paymentItem.data.payment;
+    
+    const handleShowAcceptModal = () =>{
+        setIsAccept(true)
+    }
+    const handleCloseAcceptModal = () =>{
+        setIsAccept(false)
+    }
     console.log(paymentItem.data)
+
+
 
     
     return(
+        <>
         <div className={cls.paymentInfoWrapper} onClick={onClose}>
             <div className={cls.paymentContent} onClick={(e)=>e.stopPropagation()}>
                 <div className={cls.title}>
@@ -326,7 +339,7 @@ export default function PaymentsInfoDetails({id, onClose}:Props){
                             <CancelIcon/>
                             <span>Отклонить счет</span>
                         </button>
-                        <button>
+                        <button onClick={handleShowAcceptModal}>
                             <CheckIcon />
                             <span>Подтвердить счет и отправить на оплату</span>
                         </button>
@@ -338,5 +351,7 @@ export default function PaymentsInfoDetails({id, onClose}:Props){
                 </div>
             </div>
         </div>
+        {isAccept && <PaymentModalAccept onClose={handleCloseAcceptModal} payment={payment}/>}
+        </>
     )
 }

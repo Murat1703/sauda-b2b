@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { paymentsApi } from '@/api/payments.api';
 import { PaymentsParams } from '../types/payments.types';
 
@@ -18,7 +18,7 @@ export function usePayments( params: PaymentsParams = {}) {
 
 export function usePaymentItem(id:number | null) {
     const paymentItem =  useQuery({
-        queryKey: ['payment', 'details', id],
+        queryKey: ['payments', 'details', id],
 
         queryFn: ({ signal }) =>{
             if (id == null){throw new Error('Проверьте ID')}
@@ -30,6 +30,25 @@ export function usePaymentItem(id:number | null) {
         staleTime: 30_000,
     });
     return {paymentItem}
+}
+
+export function useConfirmPayment() {
+    const queryClient = useQueryClient();
+
+    const confirmPayment = useMutation({
+        mutationKey: ['payments', 'confirm'],
+
+        mutationFn: (id: number) =>
+            paymentsApi.confirmPayment(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['payments']
+            });
+        }
+    });
+
+    return { confirmPayment };
 }
 
 // export function useRfqsItem(id?: number | null) {

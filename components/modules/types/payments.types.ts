@@ -69,7 +69,7 @@ export type PaymentItemResponse = {
    payment: PaymentResponse
 }
 
-type PaymentResponse = {
+export type PaymentResponse = {
    id:number,
    number: string, 
    stage: number,
