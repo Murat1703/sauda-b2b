@@ -3,6 +3,7 @@ import cls from './DashBoardBuyerToSign.module.css'
 import Title from "@/components/shared/ui/Title"
 import DashboardMetricsCounter from "@/components/widgets/DashboardMetrics/DashboardMetricsCounter"
 import { ChevronRightWhiteIcon } from "@/components/shared/ui/icons"
+import Link from "next/link"
 
 type toSign = {
     deals: number,
@@ -16,13 +17,13 @@ type toSignProps = {
 export default function DashBoardBuyerToSign({toSign}: toSignProps){
     return(
         <DashboardMetrics className={cls.toSign}>
-            <div className={cls.titleBlock}>
+            <Link href={`/approvals/?tab=pending`} className={cls.titleBlock}>
                 <Title as='h3' size='lg'>
                     На подпись
                 </Title>
                 <span>Руководитель отдела закупок</span>
-            </div>
-            <div className={cls.toSignCounters}>
+            </Link>
+            <Link href={`/approvals/?tab=pending`} className={cls.toSignCounters}>
                 <DashboardMetricsCounter>
                     <div className={cls.dashBoardBuyerToSignCounter}>
                         <Title as="h2" size="l">
@@ -45,7 +46,7 @@ export default function DashBoardBuyerToSign({toSign}: toSignProps){
                         <ChevronRightWhiteIcon />
                     </button>
                 </DashboardMetricsCounter>
-            </div>
+            </Link>
         </DashboardMetrics>
     )
 }

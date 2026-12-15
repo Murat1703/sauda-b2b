@@ -2,12 +2,12 @@ import { dashboardApi } from "@/api/dashboard.api";
 import { useQuery } from "@tanstack/react-query";
 import { DashBoardSupplierResponse } from "../types/dashboard.supplier.types";
 
-export function useDashBoard () {
+export function useDashBoard (signal?:AbortSignal) {
     const dashboard =  useQuery({
-        queryKey: ['dashboard'],
+        queryKey: ['dashboard', signal],
 
         queryFn: ({ signal }) =>
-            dashboardApi.getSupplierDashBoard<DashBoardSupplierResponse>(signal),
+            dashboardApi.getSupplierDashBoard(signal),
 
         staleTime: 30_000,
     });

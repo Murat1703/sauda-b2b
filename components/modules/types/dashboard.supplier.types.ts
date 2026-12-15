@@ -7,7 +7,6 @@ export type  DashBoardSupplierResponse = {
     receivables: DashBoardSupplierReceivables,
     responses: DashBoardSupplierResponseResonses,
     rfqs: DashBoardSupplierResponseRfqs
-
 }
 
 type DashBoardSupplierDeals = {

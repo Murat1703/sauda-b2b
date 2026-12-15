@@ -6,7 +6,7 @@ import SegmentedList from '@/components/shared/ui/Dashboard/SegmentedList';
 import ChevronRightIcon from '@/components/shared/ui/icons/ChevronRightIcon';
 import { ChevronRightRedIcon } from '@/components/shared/ui/icons';
 import { BuyerDeals } from '@/components/modules/types/dashboard.buyer.types';
-
+import Link from 'next/link';
 
 type dealsProps = {
     deals: BuyerDeals

@@ -6,7 +6,7 @@ import SegmentedList from "@/components/shared/ui/Dashboard/SegmentedList"
 import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon"
 import { ChevronRightBlueIcon } from "@/components/shared/ui/icons"
 import type{ BuyerRfqs } from "@/components/modules/types/dashboard.buyer.types"
-
+import Link from "next/link"
 
 
 type rfqsProps = {
@@ -49,14 +49,14 @@ export default function DashBoardBuyuerRfqs({data}: rfqsProps){
                     <span>Активные</span>
                 </div>
                 <div className={cls.metricsBox}>
-                    <div className={cls.metricsBoxTitle}>
+                    <Link href ={`/rfqs/?tab=approval`} className={cls.metricsBoxTitle}>
                         <Title as="h2" size="l">
                             {data?.on_approval}
                         </Title>
                         <button>
                             <ChevronRightIcon />
                         </button>
-                    </div>
+                    </Link>
                     <span>На согласовании</span>
                 </div>
                 <div className={cls.metricsBox}>

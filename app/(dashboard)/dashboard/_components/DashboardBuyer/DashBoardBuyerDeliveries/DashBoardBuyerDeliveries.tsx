@@ -6,6 +6,7 @@ import DashboardMetricsCounter from "@/components/widgets/DashboardMetrics/Dashb
 import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon"
 import DashboardBuyerDeliveriesTable from "./DashboardBuyerDeliveriesTable"
 import { BuyerDeliveriesToday } from "@/components/modules/types/dashboard.buyer.types"
+import Link from "next/link"
 
 // type buyerDeliveries = {
 //     summary: {
@@ -29,12 +30,12 @@ export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesPro
             </Title>
             <div className={cls.deliveriesMetricsWrapper}>
                 <DashboardMetricsCounter>
-                    <div className={cls.counterBox}>
+                    <Link href={`/deliveries/?tab=active`} className={cls.counterBox}>
                         <Title as="h3" size="lg">
                             {deliveries.summary.on_acceptance}
                         </Title>
                         <span>В пути</span>
-                    </div>
+                    </Link>
                     <button>
                         <ChevronRightIcon />
                     </button>

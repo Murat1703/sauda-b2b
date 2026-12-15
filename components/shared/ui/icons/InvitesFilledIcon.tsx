@@ -2,7 +2,7 @@ export default function InvitesFilledIcon(){
     return(
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
         <g clip-path="url(#clip0_6279_8128)">
-            <mask id="mask0_6279_8128" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+            <mask id="mask0_6279_8128" style={{ maskType: 'luminance' }}maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
             <path d="M24 0H0V24H24V0Z" fill="white"/>
             </mask>
             <g mask="url(#mask0_6279_8128)">

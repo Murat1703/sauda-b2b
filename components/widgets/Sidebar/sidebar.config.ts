@@ -74,6 +74,12 @@ export const sidebarNavigation = [
         filledIcon: DeliveriesFilledIcon
     },
     {
+        title: 'Оплаты',
+        href: '/payments',
+        icon: PaymentIcon,
+        filledIcon: PaymentFilledIcon,
+    },
+    {
         title: 'Документы',
         href: '/documents',
         icon: DocumentsIcon,

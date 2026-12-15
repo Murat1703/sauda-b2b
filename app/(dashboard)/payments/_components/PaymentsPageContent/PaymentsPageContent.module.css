@@ -1,0 +1,89 @@
+.paymentsPage{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1 0 0;
+}
+.left{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    flex: 1 0 0;
+}
+.pageInner{
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch;
+}
+.paymentsCounts{
+    display: flex;
+    padding: 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+    border-radius: 24px;
+    background: var(--bg-white);
+}
+.countsList{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.countsList > a{
+    display: flex;
+    padding: 8px 12px 8px 16px;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+    border-radius: 16px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+}
+.countsList > a > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    flex: 1 0 0;
+    font-size: 24px;
+    line-height: 120%;
+    font-weight: 700;
+}
+.countsList > a > div > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4px;
+    align-self: stretch;
+}
+.countsList > a > div > div > span:nth-child(1){
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 133.333% */
+    letter-spacing: -0.007px;
+}
+.countsList > a > div > div > span:nth-child(2){
+    font-size: 14px;
+    line-height: 14px ;
+    font-weight: 400;
+    color: var(--content-secondary);
+}
+.overduePayment{
+    color: var(--content-error);
+}
+.list{
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+}
+.list > table{
+    width: 100%;
+}

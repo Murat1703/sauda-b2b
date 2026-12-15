@@ -1,5 +1,6 @@
 import { api } from "@/components/shared/api/client";
 import type { BuyerDashboardResponse } from "@/components/modules/types/dashboard.buyer.types";
+import { DashBoardSupplierResponse } from "@/components/modules/types/dashboard.supplier.types";
 
 
 type UploadImageResponse = {
@@ -48,7 +49,7 @@ export const dashboardApi = {
         return data;
     },
     async getSupplierDashBoard(signal?:AbortSignal){
-        const { data } = await api.get<BuyerDashboardResponse>(
+        const { data } = await api.get<DashBoardSupplierResponse>(
             '/procurement/dashboard',
             { signal }
         );
