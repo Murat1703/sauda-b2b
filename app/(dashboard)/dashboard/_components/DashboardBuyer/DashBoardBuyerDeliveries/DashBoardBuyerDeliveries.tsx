@@ -30,7 +30,7 @@ export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesPro
             </Title>
             <div className={cls.deliveriesMetricsWrapper}>
                 <DashboardMetricsCounter>
-                    <Link href={`/deliveries/?tab=active`} className={cls.counterBox}>
+                    <Link href={`/deliveries/?tab=active`} className={`${cls.counterBox} ${deliveries.summary.on_acceptance ==0 ? cls.zero: ''}`}>
                         <Title as="h3" size="lg">
                             {deliveries.summary.on_acceptance}
                         </Title>
@@ -41,7 +41,7 @@ export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesPro
                     </button>
                 </DashboardMetricsCounter>
                 <DashboardMetricsCounter>
-                    <div className={cls.counterBox}>
+                    <div className={`${cls.counterBox}  ${deliveries.summary.planned ==0 ? cls.zero: ''}`}>
                         <Title as="h3" size="lg">
                             {deliveries.summary.planned}
                         </Title>
@@ -52,7 +52,7 @@ export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesPro
                     </button>
                 </DashboardMetricsCounter>
                 <DashboardMetricsCounter>
-                    <div className={cls.counterBox}>
+                    <div className={`${cls.counterBox}  ${deliveries.summary.accepted ==0 ? cls.zero: ''}`}>
                         <Title as="h3" size="lg">
                             {deliveries.summary.accepted}
                         </Title>
@@ -63,7 +63,7 @@ export default function DashBoardBuyerDeliveries({deliveries}:buyerDeliveriesPro
                     </button>
                 </DashboardMetricsCounter>
                 <DashboardMetricsCounter >
-                    <div className={`${cls.counterBox} ${cls.error}`}>
+                    <div className={`${cls.counterBox} ${cls.error} ${deliveries.summary.discrepancies ==0 ? cls.zero: ''}`}>
                         <Title as="h3" size="lg">
                             {deliveries.summary.discrepancies}
                         </Title>

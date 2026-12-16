@@ -3,6 +3,7 @@ import { ShowMoreIcon } from '@/components/shared/ui/icons'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
 import type { BuyerDebtItem } from '@/components/modules/types/dashboard.buyer.types'
+import Link from 'next/link'
 
 type props = {
     items: BuyerDebtItem[]
@@ -12,14 +13,6 @@ export default function DashboardBuyerDebtsTable({items}:props){
     return(
         <div className={cls.tableWrapper}>
             <table className={cls.table}>
-                <colgroup>
-                    <col style={{ width: '35%' }} />
-                    <col style={{ width: '20%' }} />
-                    <col style={{ width: '20%' }} />
-                    <col style={{ width: '50%' }} />
-                    <col style={{ width: '30px' }} />
-                </colgroup>
-
                 <thead>
                     <tr>
                         <th>Поставщик</th>
@@ -40,13 +33,14 @@ export default function DashboardBuyerDebtsTable({items}:props){
                                 <StatusBadge status={item.status}/>
                             </td>
                             <td>
-                                <button
+                                <Link 
+                                    href={`/payments/?id=${item.id}`}
                                     type="button"
                                     aria-label="Открыть поставку"
                                     className={cls.actionButton}
                                 >
                                     <ShowMoreIcon />
-                                </button>
+                                </Link>
                             </td>
                         </tr>
                     ))}

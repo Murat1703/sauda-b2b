@@ -12,6 +12,9 @@
     border-spacing: 0;
     border-radius: 10px;
 }
+.table > thead > tr> th:nth-child(1){
+    min-width: 200px;
+}
 .table > thead > tr> th {
     padding: 0 12px;
     text-align: left;

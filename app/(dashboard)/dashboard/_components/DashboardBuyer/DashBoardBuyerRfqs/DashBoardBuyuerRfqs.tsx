@@ -42,14 +42,14 @@ export default function DashBoardBuyuerRfqs({data}: rfqsProps){
                 Заявки
             </Title>
             <div className={cls.metricsGroup}>
-                <div className={cls.metricsBox}>
+                <div className={`${cls.metricsBox} ${data?.active == 0 ? cls.zero: ''}`}>
                     <Title as="h2" size="l">
                         {data?.active}
                     </Title>
                     <span>Активные</span>
                 </div>
                 <div className={cls.metricsBox}>
-                    <Link href ={`/rfqs/?tab=approval`} className={cls.metricsBoxTitle}>
+                    <Link href ={`/rfqs/?tab=approval`} className={`${cls.metricsBoxTitle} ${data?.on_approval == 0 ? cls.zero: ''}`}>
                         <Title as="h2" size="l">
                             {data?.on_approval}
                         </Title>
@@ -60,7 +60,7 @@ export default function DashBoardBuyuerRfqs({data}: rfqsProps){
                     <span>На согласовании</span>
                 </div>
                 <div className={cls.metricsBox}>
-                    <div className={cls.metricsBoxTitle}>
+                    <div className={`${cls.metricsBoxTitle} ${data?.new_responses == 0 ? cls.zero: ''}`}>
                         <Title as="h2" size="l" className={cls.newResponses}>
                             {data?.new_responses}
                         </Title>

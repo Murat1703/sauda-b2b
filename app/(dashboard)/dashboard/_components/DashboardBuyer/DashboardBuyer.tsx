@@ -12,11 +12,19 @@ import DashBoardBuyerEvents from "./DashBoardBuyerEvents";
 
 export default function DashboardBuyer(){
 
-    const { data, isLoading, error } = useBuyerDashboard();  
+    const { 
+        dashBoardBuyer:{
+        data : data,
+        isLoading,
+        isError, 
+        error
+    } } = useBuyerDashboard();  
     if (!data) return null;  
 
     if (isLoading) return <span>Загрузка</span>
-    if (error) return <span>{error}</span>
+    if (isError) return <span>{error.message}</span>
+
+    console.log(data)
 
     return(
         <div className={cls.dashBoardBuyerWrapper}>

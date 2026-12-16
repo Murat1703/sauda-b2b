@@ -43,14 +43,14 @@ export default function DashBoardBuyerDeals({deals}: dealsProps){
                 Сделки
             </Title>
             <div className={cls.metricsGroup}>
-                <div className={cls.metricsBox}>
+                <div className={`${cls.metricsBox} ${deals?.active == 0? cls.zero: ''}`}>
                     <Title as="h2" size="l">
                         {deals?.active}
                     </Title>
                     <span>Активные</span>
                 </div>
                 <div className={cls.metricsBox}>
-                    <div className={cls.metricsBoxTitle}>
+                    <div className={`${cls.metricsBoxTitle} ${deals?.on_approval == 0? cls.zero: ''}`}>
                         <Title as="h2" size="l">
                             {deals?.on_approval}
                         </Title>
@@ -61,7 +61,7 @@ export default function DashBoardBuyerDeals({deals}: dealsProps){
                     <span>На согласовании</span>
                 </div>
                 <div className={cls.metricsBox}>
-                    <div className={cls.metricsBoxTitle}>
+                    <div className={`${cls.metricsBoxTitle}  ${deals?.problem == 0? cls.zero: ''}`}>
                         <Title as="h2" size="l" className={cls.problem}>
                             {deals?.problem}
                         </Title>
