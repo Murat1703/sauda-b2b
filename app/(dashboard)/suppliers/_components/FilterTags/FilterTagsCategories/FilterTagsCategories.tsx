@@ -17,12 +17,15 @@ export default function FilterTagsCategories ({categoriesList, addCategory, onCl
     useClickOutside(ref, onClose);
 
     return(
-        <ul className={cls.filterTagsCategories} ref={ref}>
-            {categoriesList.map((category) => (
-                <li key={category.id} className={cls.category} onClick={()=>addCategory(category.id)}>
-                    {category.name}
-                </li>
-            ))}
-        </ul>
+        <div className={cls.filterTagsCategoriesWrapper}>
+            <ul className={cls.filterTagsCategories} ref={ref}>
+                {categoriesList.map((category) => (
+                    <li key={category.id} className={cls.category} onClick={()=>addCategory(category.id)}>
+                        {category.name}
+                    </li>
+                ))}
+            </ul>
+
+        </div>
     )
 }

@@ -5,6 +5,7 @@ import cls from './RfqsContent.module.css'
 import Button from '@/components/shared/ui/Button'
 import { PlusIcon } from '@/components/shared/ui/icons'
 import RfqsInfo from '../RfqsInfo'
+import Link from 'next/link'
 
 export default function RfqsContent(){
 
@@ -15,10 +16,10 @@ export default function RfqsContent(){
                 <Title as='h1' size='xl'>
                     Заявки
                 </Title>
-                <Button>
+                <Link href={'/rfqs/make-rfqs'}>
                     <PlusIcon />
                     <span>Создать заявку</span>
-                </Button>
+                </Link>
             </div>
             <RfqsInfo />
         </div>

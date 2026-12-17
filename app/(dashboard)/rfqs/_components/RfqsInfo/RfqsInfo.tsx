@@ -9,11 +9,22 @@ import { useRfqs } from '@/components/modules/hooks/useRfqs'
 import RfqsList from '../RfqsList'
 import Pagination from '@/components/shared/ui/Pagination'
 import { useState } from 'react'
+import { useRfqsFilters } from '@/components/modules/hooks/useRfqsFilters'
 
 export default function RfqsInfo(){
 
-  const [perPage, setPerPage] = useState(10);
-  const [page, setPage] = useState(1);
+
+    const {
+        filters,
+        setFilter,
+        setFilters,
+        resetFilters
+    } = useRfqsFilters();
+
+    console.log('filters', filters)
+
+    const [perPage, setPerPage] = useState(10);
+    const [page, setPage] = useState(1);
 
 
   const { activeTab, setActiveTab } = useQueryTab(
@@ -23,8 +34,8 @@ export default function RfqsInfo(){
 
     const {rfqs} = useRfqs({
         tab: activeTab,
-        per_page: perPage,
-        page: page
+        per_page: filters.per_page,
+        page: filters.page
     })
 
 
@@ -37,27 +48,30 @@ export default function RfqsInfo(){
 
     console.log('rfqs, rfqsIUnfo',rfqs.data)
 
-    const handlePerPageChange = (value: number) => {
-        setPerPage(value);
-        setPage(1);
-    };
+    // const handlePerPageChange = (value: number) => {
+    //     setPerPage(value);
+    //     setFilter('per_page', value)
+    //     setPage(1);
+    // };
 
 
 
     return(
         <div className={cls.rfqsInfo}>
-            <Tabs 
-                items={rfqsTabs}
-                value={activeTab}
-                onChange={setActiveTab}
-            />
-            <RfqsList rfqsList={rfqs.data.data}/>
+            <div className={cls.rfqsInfoInner}>
+                <Tabs 
+                    items={rfqsTabs}
+                    value={activeTab}
+                    onChange={setActiveTab}
+                />
+                <RfqsList rfqsList={rfqs.data.data}/>
+            </div>
             <Pagination 
-                currentPage={page}
+                currentPage={filters.page}
                 lastPage={rfqs?.data.last_page ?? 1}
-                perPage={perPage}
-                onPageChange={setPage}
-                onPerPageChange={handlePerPageChange}
+                perPage={filters.per_page}
+                onPageChange={value => setFilter('page', value)}
+                onPerPageChange={value => setFilter('per_page', value)}
             />
         </div>
     )

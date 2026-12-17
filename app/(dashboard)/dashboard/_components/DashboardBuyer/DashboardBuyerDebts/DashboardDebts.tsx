@@ -6,6 +6,7 @@ import { formatNumber } from "@/components/shared/lib/counts/formatNumber";
 import ChevronRightIcon from "@/components/shared/ui/icons/ChevronRightIcon";
 import DashboardBuyerDebtsTable from "./DashboardBuyerDebtsTable/DashboardBuyerDebtsTable";
 import type { BuyerDebt } from "@/components/modules/types/dashboard.buyer.types";
+import Link from "next/link";
 
 type debtsSummary = {
     current: number;
@@ -23,6 +24,8 @@ type debtsProps = {
 }
 
 export default function DashboardDebts({debts}: debtsProps){
+    
+
     return(
         <DashboardMetrics>
             <Title as='h3' size='lg'>
@@ -39,23 +42,23 @@ export default function DashboardDebts({debts}: debtsProps){
                     <button></button>
                 </DashboardMetricsCounter>
                 <DashboardMetricsCounter>
-                    <div className={cls.dashboardDebtsMetricsCounter}>
+                    <Link href={`/payments/?status=planned`} className={cls.dashboardDebtsMetricsCounter}>
                         <Title as="h3" size="lg">
                             {formatNumber(debts.summary.issued)} ₸
                         </Title>
                         <span>Выставленная</span>
-                    </div>
+                    </Link>
                     <button>
                         <ChevronRightIcon />
                     </button>
                 </DashboardMetricsCounter>
                 <DashboardMetricsCounter>
-                    <div className={cls.dashboardDebtsMetricsCounter}>
+                    <Link href={`/payments/?status=invoice_rejected`} className={cls.dashboardDebtsMetricsCounter}>
                         <Title as="h3" size="lg" className={cls.error}>
                             {formatNumber(debts.summary.overdue)} ₸
                         </Title>
                         <span>Просроченная</span>
-                    </div>
+                    </Link>
                     <button>
                         <ChevronRightIcon />
                     </button>

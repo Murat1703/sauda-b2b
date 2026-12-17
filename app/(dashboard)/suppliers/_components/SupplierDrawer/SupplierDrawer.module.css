@@ -99,8 +99,30 @@
     color: var(--content-primary);
     font-size: 16px;
     line-height: 22px;
+    position: relative;
 }
 .moreIcon{
     padding: 10px;
     background: transparent;
+}
+.notesCounter{
+    position: absolute;
+    top: -5px;
+    left: 26px;
+    box-sizing: border-box;
+    background-color: var(--bg-accent);
+    display: flex;
+    height: 20px;
+    min-width: 20px;
+    padding: 4px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 100% */
+    letter-spacing: -0.12px;
+    color: var(--bg-white);
+    border-radius: 50%;
 }

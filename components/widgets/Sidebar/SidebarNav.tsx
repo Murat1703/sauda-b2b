@@ -5,12 +5,17 @@ import { usePathname } from 'next/navigation';
 import { sidebarNavigation, sideBarSupplierNavigation } from './sidebar.config';
 import { useAuthStore } from '@/stores/useAuthStore';
 import cls from './Sidebar.module.css';
+import { useCountersStore } from '@/stores/useCounterStore';
+import NotificationCounter from '@/components/shared/ui/NotificationCounter';
 
 export default function SidebarNav() {
     const pathname = usePathname();
 
     const side = useAuthStore(state => state.user?.side);
-    console.log(side)
+
+    const counter = useCountersStore(state => state.counters);
+
+    console.log(counter)
 
     const navigation = side === 'supplier'
         ? sideBarSupplierNavigation
@@ -35,8 +40,12 @@ export default function SidebarNav() {
                             isActive ? cls.active : ''
                         }`}
                     >
-                        {isActive ? <FilledIcon /> : <Icon />}
-                        <span>{item.title}</span>
+                        <div>
+                            {isActive ? <FilledIcon /> : <Icon />}
+                            <span>{item.title}</span>
+                        </div>
+                        {item.href=='/rfqs' && (counter?.rfqs ?? 0)>0 && <NotificationCounter count={counter?.rfqs ?? 0}/>}
+                        {item.href=='/approvals' && (counter?.approvals ?? 0)>0 && <NotificationCounter count={counter?.approvals ?? 0}/>}
                     </Link>
                 );
             })}

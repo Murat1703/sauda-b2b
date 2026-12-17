@@ -1,7 +1,7 @@
 import { RfqsStatus } from "./rfqs.types"
 
 export type ObjectsResponse = {
-    data: [],
+    data: ObjectItem[],
     per_page: number,
     last_page: number,
     current_page: number,

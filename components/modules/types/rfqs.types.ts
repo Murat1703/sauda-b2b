@@ -218,6 +218,12 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
         q?: string
     }
 
+    export type RfqsFilters ={
+        per_page: number, 
+        page: number,
+        q: string
+    }
+
     export type RfqsDrawerFilter  =  'info' | 'reviews' | 'responses';
 
     export type RfqsViewsParams = {

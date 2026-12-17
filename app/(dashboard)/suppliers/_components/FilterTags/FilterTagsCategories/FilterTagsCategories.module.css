@@ -1,17 +1,22 @@
-.filterTagsCategories{
+.filterTagsCategoriesWrapper{
     position: absolute;
     display: flex;
     align-items: center;
     gap: 8px;
-    bottom: -155px;
+    bottom: -160px;
+    left: 0;
+    z-index: 10000000;
+    background: var(--bg-white);
+    width: auto!important;
+    height: auto!important;
+}
+
+.filterTagsCategories{
+    height: 150px;
     left: 0;
     border-radius: 12px;
-    background: var(--bg-white);
-    position: absolute;
     flex-direction: column;
-    height: 150px;
     overflow-y: auto;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.12);
 }
 .filterTagsCategories > li{
     padding: 4px 6px;

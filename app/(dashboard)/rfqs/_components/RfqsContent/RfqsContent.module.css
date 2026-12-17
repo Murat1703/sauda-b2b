@@ -3,7 +3,8 @@
     flex-direction: column;
     gap: 16px;
     align-self: stretch;
-    flex: 1 0 0;
+    /* flex: 1 0 0; */
+    height: calc(100% )
 }
 .rfqsTitleBlock{
     display: flex;
@@ -11,6 +12,22 @@
     align-items: flex-end;
     align-self: stretch;
 }
-.rfqsTitleBlock > button{
+.rfqsTitleBlock > a{
+    background: var(--bg-contrast);
+    color: var(--bg-white);
+    letter-spacing: -.007px;
+    cursor: pointer;
+    border-radius: 17px;
+    justify-content: center;
+    align-self: flex-end;
+    align-items: center;
+    gap: 8px;
+    height: fit-content;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    display: flex;
     align-self: flex-end;
 }

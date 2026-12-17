@@ -105,6 +105,7 @@
 .modalFooter > button{
     background: var(--bg-accent);
     color: var(--bg-white);
+    width: 100%;
 }
 .success{
     display: flex;

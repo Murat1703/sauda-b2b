@@ -22,6 +22,12 @@
     gap: 12px;
     cursor: pointer;
     border-radius: 14px;
+    justify-content: space-between;
+}
+.link > div{
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 .link:nth-child(3),
 .link:nth-child(8){

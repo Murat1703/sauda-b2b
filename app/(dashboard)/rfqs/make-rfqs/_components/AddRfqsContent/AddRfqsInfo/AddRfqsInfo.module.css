@@ -1,0 +1,112 @@
+
+.inputItemsList{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: stretch;
+}
+.inputWrapper{
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    flex: 1 0 0;
+    gap: 8px;
+}
+.inputWrapper > .top{
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    justify-content: space-between;
+    color: var(--content-secondary);
+    font-size: 14px;
+    line-height: 16px;
+}
+.inputWrapper > input{
+    display: flex;
+    padding: 9px 12px;
+    align-items: center;
+    gap: 6px;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-white);
+}
+
+.inputWrapper > input:focus{
+    border: 1px solid var(--border-full)
+}
+.inputWrapperInner{
+    display: flex;
+    padding: 7px 12px;
+    align-items: center;
+    gap: 6px;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-white);
+}
+
+.inputWrapperInner > button{
+    display: flex;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 4px;
+    border-radius: 11px;
+    background: var(--Bg-Secondary, #E3E5E2);
+    font-size: 14px;
+    line-height: 16px
+}
+.categories{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    flex: 1 0 0;
+    font-size: 14px;
+    line-height: 16px;
+}
+.catActionPlaceholder{
+    color: var(--content-secondary);
+    font-size: 16px;
+    line-height: 22px
+}
+.showMenuBtn{
+    position: relative;
+}
+.selectedItem{
+    display: flex;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    background: var(--bg-secondary-light);
+}
+.contentInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.objectInfo  {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.objectInfo > div:nth-child(1){
+    flex: 0;
+}
+.object{
+    display: flex;
+    width: 320px!important;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-white);
+    position: relative;
+}

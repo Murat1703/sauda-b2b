@@ -1,0 +1,18 @@
+.children{
+    margin-left: 10px;
+}
+.categoriesWrapper{
+    position: absolute;
+    right: 20px;
+    background: var(--bg-white);
+    height: 200px;
+    overflow-y: auto;
+}
+.categoriesWrapper > div > div{
+    padding: 5px 6px;
+}
+.children > div{
+    position: relative;
+    height: auto;
+    margin-left: 20px;
+}

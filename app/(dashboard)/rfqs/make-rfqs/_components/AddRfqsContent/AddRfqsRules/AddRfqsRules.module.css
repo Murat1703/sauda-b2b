@@ -1,0 +1,165 @@
+.rulesContent{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.rulesContent > div{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-thin);
+}
+.rulesContent > div:last-child{
+    padding: 0;
+    border: none;
+}
+.rfqsRuleWrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: stretch;
+}
+.rfqsType > div:nth-child(1){
+    width: 320px;
+}
+.top{
+    display: flex;
+    align-self: stretch;
+    justify-content: space-between;
+}
+.top > div:nth-child(1){
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.rfqsRuleWrapper > .rfqsRuleType{
+    display: flex;
+    padding: 9px 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-white);
+}
+.rfqsDaysRules{
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.rfqsDaysRules > div:nth-child(1){
+    width: 320px;
+}
+.rfqsDaysType{
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+}
+.rfqsDaysType > button{
+    display: flex;
+    padding: 9px 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex: 1 0 0;
+}
+.rfqsDaysType > button:nth-child(1){
+    border-radius: 15px 0 0 15px;
+    border-top: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-left: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-bottom: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.rfqsDaysType > button:nth-child(2){
+    border-radius: 15px 0 0 15px;
+    border-radius: 0 15px 15px 0;
+    border-top: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-bottom: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.rfqsDaysType > button.active{
+    background: var(--bg-contrast);
+    color: var(--bg-white);
+}
+.daysCount{
+    width: 184px;
+}
+.inputDaysCount{
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+.inputDaysCount > input{
+    display: flex;
+    padding: 9px 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-white);
+}
+.inputDaysCount > input:focus{
+    border: 1px solid var(--border-full)
+}
+.inputDaysCount > span{
+    position: absolute;
+    right: 12px;
+    top: 10px;
+}
+.autoProlongate{
+    display: flex;
+    height: 64px;
+    padding-top: 24px;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+    border-radius: 16px;
+}
+
+.rfqsBudget{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 320px;
+}
+.budgetButtons{
+    display: flex;
+    align-self: stretch;
+}
+.budgetButtons > button{
+    display: flex;
+    padding: 9px 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex: 1 0 0;
+    border-radius: 15px 0 0 15px;
+    border-top: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-left: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-bottom: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.budgetButtons > button:nth-child(2){
+    border-radius: 0 15px 15px 0;
+    border-top: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-bottom: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.budgetButtons > button.active{
+    background: var(--bg-contrast);
+    color: var(--bg-white);
+}
+.rfqsSuplierAvailibilityContent{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+}

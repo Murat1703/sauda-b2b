@@ -52,7 +52,7 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
     const handleCloseModalBlackList = () => {
         setShowBlackListModal(false)
     }
-
+    console.log('data drawer', data)
 
     return(
         <div className={cls.supplierDrawerWrapper} onClick={onClose}>
@@ -97,6 +97,7 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                         </Button>
                         <Button className={cls.supplierDrawerFooterBtn}>
                             <NoteBookIcon />
+                            {data.supplier.notes_count !== 0 &&  <span className={cls.notesCounter}>{data.supplier.notes_count}</span>}
                             <span>Мои заметки</span>
                         </Button>
                         <Button className={`${cls.moreIcon}`} onClick={handleOpenModalBlackList}>

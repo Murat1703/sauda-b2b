@@ -4,6 +4,14 @@ export type AnalyticsPeriod = {
     to: string | null;
 };
 
+export type Period = 'all' | 'year' | 'month' | 'custom';
+
+export type AnalyticFilter = {
+    period: Period;
+    from: string | null;
+    to: string | null;
+};
+
 export type AnalyticsDealObject = {
     name: string;
     amount: number;

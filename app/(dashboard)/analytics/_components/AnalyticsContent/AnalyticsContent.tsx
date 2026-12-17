@@ -7,17 +7,22 @@ import Button from '@/components/shared/ui/Button'
 import { ExcelIcon } from '@/components/shared/ui/icons'
 import AnalyticsFilters from '../AnalyticsFilters'
 import AnalyticsMetrics from '../AnalyticsMetrics'
+import { useAnalitycFilters } from '@/components/modules/hooks/useAnalitycFilters'
 
 type Period = 'all' | 'year' | 'month' | 'custom';
 
 
 
 export default function AnalyticsContent(){
+    const {filters} = useAnalitycFilters();
 
-    const [dateFrom, setDateFrom] = useState("");
-    const [dateTo, setDateto] = useState("");
 
-    const [period, setPeriod] = useState<Period>('all');
+
+    const [dateFrom, setDateFrom] = useState(filters.from ?? '');
+    const [dateTo, setDateto] = useState(filters.to ?? '');
+
+    const [period, setPeriod] = useState<Period>(filters.period ?? 'all');
+
 
     const {
         analytics: {

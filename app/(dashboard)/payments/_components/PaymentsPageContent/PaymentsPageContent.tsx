@@ -8,13 +8,44 @@ import { usePayments } from '@/components/modules/hooks/usePayments'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import PaymentsPageList from '../PaymentsPageList'
 import Pagination from '@/components/shared/ui/Pagination'
-import { useState } from 'react'
-
+import { useState, useEffect } from 'react'
+import {
+    useRouter,
+    usePathname,
+    useSearchParams
+} from 'next/navigation';
 export default function PaymentsPageContent(){
 
-    const [page, setPage] = useState(1);
-    const [perPage, setPerPage] = useState(10);
-    const [statusArr, setStatusArr] = useState<string[]>([]);
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const pathname = usePathname();
+
+    const [page, setPage] = useState(Number(searchParams.get('page')) || 1);
+    const [perPage, setPerPage] = useState(Number(searchParams.get('per_page')) || 10);
+    const [statusArr, setStatusArr] = useState<string[]>(searchParams.getAll('status'));
+    
+    useEffect(() => {
+        const params = new URLSearchParams(searchParams.toString());
+
+        params.set('page', String(page));
+        params.set('per_page', String(perPage));
+
+        params.delete('status');
+
+        statusArr.forEach(status => {
+            params.append('status', status);
+        });
+        
+        const query = params.toString();
+
+        if (query !== searchParams.toString()) {
+            router.replace(`${pathname}?${query}`, {
+                scroll: false
+            });
+        }
+
+    }, [page, perPage, statusArr, pathname, router, searchParams]);
+
 
     const {payments} = usePayments({
         per_page: perPage,
@@ -25,8 +56,6 @@ export default function PaymentsPageContent(){
     if (payments.isError) return <span>{payments.error.message}</span>
     if (payments.isLoading) return <span>Загрузка...</span>
     if (!payments.data) return
-
-    console.log(payments.data)
 
     const handlePerPageChange = (value: number) => {
         setPerPage(value);
@@ -66,7 +95,7 @@ export default function PaymentsPageContent(){
                             </div>
                         </button>
                         <button>
-                            <div>
+                            <div onClick={()=>setStatusArr(prev=>[...prev, 'invoice_rejected'])}>
                                 <div>
                                     <span>Просроченная</span>
                                     <span>С истекшим сроком оплаты</span>
