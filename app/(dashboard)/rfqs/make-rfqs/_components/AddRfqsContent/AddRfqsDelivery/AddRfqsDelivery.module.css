@@ -1,0 +1,74 @@
+.deliveryTypes{
+    display: flex;
+    align-items: flex-start;
+}
+.deliveryTypes > button{
+    font-size: 16px;
+    line-height: 22px;
+    display: flex;
+    padding: 9px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+.deliveryTypes > button:nth-child(1){
+    border-radius: 15px 0 0 15px;
+    border-top: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-left: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-bottom: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.deliveryTypes> button:nth-child(2),
+.deliveryTypes> button:nth-child(3){
+    border-top: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+    border-bottom: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.deliveryTypes> button:nth-child(3){
+    border-radius: 0 15px 15px 0 ;
+}
+.deliveryTypes> button.active{
+    background: var(--bg-contrast);
+    color: var(--bg-white);
+}
+
+.delvieryDate{
+    display: flex;
+    width: 320px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.top > span{
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.delvieryDate > .dateWrapper > button{
+    display: flex;
+    width: 100%;
+    padding: 9px 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-primary, #FFF);
+    font-size: 16px;
+    line-height: 22px;
+    position: relative;
+}
+.dateWrapper{
+    position: relative;
+    align-self: stretch;
+    flex: 1 0 0;
+}
+.dateWrapper > input{
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}

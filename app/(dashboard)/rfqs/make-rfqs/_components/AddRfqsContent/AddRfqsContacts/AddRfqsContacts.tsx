@@ -2,17 +2,32 @@ import Title from "@/components/shared/ui/Title";
 import AddRfqsItem from "../AddRfqsItem";
 import cls from './AddRfqsContacts.module.css'
 import { ChevronDropDownIcon } from "@/components/shared/ui/icons";
-import { useAuthStore } from "@/stores/useAuthStore";
+import { User } from "@/stores/useAuthStore";
 import { useState } from "react";
+import { useFormContext } from "react-hook-form";
+import type { RfqsDraft } from "@/components/modules/types/rfq-form.types";
 
-export default function AddRfqsContacts(){
+type Props = {
+    user: User | null
+}
+export default function AddRfqsContacts({user}:Props){
 
-    const {user} = useAuthStore();
+    const { setValue } = useFormContext<RfqsDraft>();
     const [phone, setPhone ]= useState<string>(user?.member.phone?? '')
     const [email, setEmail ]= useState<string>(user?.member.email?? '')
 
+    const handleChangeEmail = (item:string) =>{
+        setEmail(item);
+        setValue(
+            'contact_email', item,{
+                shouldDirty: true,
+                shouldValidate: true
+            }
+        )
+    }
 
-    console.log(user?.member.full_name)
+
+    console.log(user)
 
     return(
         <AddRfqsItem>
@@ -51,9 +66,18 @@ export default function AddRfqsContacts(){
                                 <span>*</span>
                             </div>
                         </div>
-                        <input value={email} onChange={(e)=>setEmail(e.target.value)}/>
+                        <input value={email} onChange={(e)=>handleChangeEmail(e.target.value)}/>
                     </div>
                 </div>
+            </div>
+            <div className={`${cls.inputWrapper} ${cls.comment}`}>
+                <div className={cls.top}>
+                    <div className={cls.label}>
+                        <span>Комментарий</span>
+                    </div>
+                    <span>0/250</span>
+                </div>
+                <input placeholder="Комментарий"/>
             </div>
         </AddRfqsItem>
     )

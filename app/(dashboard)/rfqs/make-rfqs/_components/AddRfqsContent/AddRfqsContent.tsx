@@ -12,8 +12,16 @@ import type { RfqsDraft } from '@/components/modules/types/rfq-form.types'
 import { useObjects } from '@/components/modules/hooks/useObjects'
 import AddRfqsRules from './AddRfqsRules'
 import AddRfqsContacts from './AddRfqsContacts'
+import AddRfqsTable from './AddRfqsTable'
+import AddRfqsDelivery from './AddRfqsDelivery'
+import AddRfqsPayment from './AddRfqsPayment'
+import AddRfqsFiles from './AddRfqsFiles'
+import AddRfqsApproval from './AddRfqsApproval'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 export default function AddRfqsContent(){
+
+    const {user} = useAuthStore();
 
     const methods = useForm<RfqsDraft>({
         defaultValues: {
@@ -21,7 +29,18 @@ export default function AddRfqsContent(){
             category_ids: [],
             object_id: null,
             summary_mode: 'fixed_day',
-            budget: null
+            budget: null, 
+            contact_email: null,
+            items: [{
+                name: '',
+                model: '',
+                brand: null,
+                quantity: 1,
+                unit_id: 1
+
+            }],
+            delivery_until: '',
+            attachment_ids: ['']
        }
     })
 
@@ -64,7 +83,12 @@ export default function AddRfqsContent(){
                     <div className={cls.contentInfo}>
                         <AddRfqsInfo />
                         <AddRfqsRules />
-                        <AddRfqsContacts />
+                        <AddRfqsContacts user={user}/>
+                        <AddRfqsTable />
+                        <AddRfqsDelivery />
+                        <AddRfqsPayment />
+                        <AddRfqsFiles />
+                        <AddRfqsApproval user={user}/>
                     </div>
                 </div>
             </form>

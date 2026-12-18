@@ -46,3 +46,24 @@
 .inputWrapper > input:focus{
     border: 1px solid var(--border-full)
 }
+.comment{
+    width: 100%;
+}
+.comment .top{
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--content-secondary);
+}
+.comment > input{
+    display: flex;
+    padding: 9px 12px;
+    align-items: center;
+    gap: 6px;
+    align-self: stretch;
+    border-radius: 15px;
+    border: var(--Border-Divider, 1px) solid var(--border-low, rgba(0, 0, 0, 0.16));
+    background: var(--bg-primary, #FFF);
+}
+.comment > input:focus{
+    border: 1px solid var(--border-full)
+}

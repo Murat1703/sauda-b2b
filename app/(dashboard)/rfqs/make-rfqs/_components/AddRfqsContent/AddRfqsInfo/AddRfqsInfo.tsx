@@ -27,8 +27,6 @@ export default function AddRfqsInfo(){
     const selectObjectId = watch('object_id')
 
 
-
-
     if (categories.isLoading) return <span>Загрузка...</span>
     if (categories.isError) return <span>{categories.error.message}</span>
     if (!categories.data) return ;

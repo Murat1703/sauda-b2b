@@ -136,3 +136,9 @@ export {default as PaymentFilledIcon} from './PaymentFilledIcon'
 
 export {default as SupplierResponsesIcon} from './SupplierResponsesIcon'
 export {default as SupplierResponsesFilledIcon} from './SupplierResponsesFilledIcon'
+
+export {default as UploadIcon} from './UploadIcon'
+export {default as RemoveBasketIcon} from './RemoveBasketIcon'
+
+export {default as OutLineGreenIcon} from './OutLineGreenIcon'
+
