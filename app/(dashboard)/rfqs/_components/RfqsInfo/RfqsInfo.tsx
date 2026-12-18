@@ -46,15 +46,6 @@ export default function RfqsInfo(){
         count: rfqs?.data?.tabs?.[tab.value] ?? 0
     }));
 
-    console.log('rfqs, rfqsIUnfo',rfqs.data)
-
-    // const handlePerPageChange = (value: number) => {
-    //     setPerPage(value);
-    //     setFilter('per_page', value)
-    //     setPage(1);
-    // };
-
-
 
     return(
         <div className={cls.rfqsInfo}>

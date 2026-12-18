@@ -13,6 +13,8 @@ type RfqsListProps = {
 export default function RfqsList({rfqsList}:RfqsListProps){
     const drawer = useDrawer();
 
+    console.log(rfqsList)
+
     const handleShowDrawer = (id:number) =>{
         drawer.open(id)
     }

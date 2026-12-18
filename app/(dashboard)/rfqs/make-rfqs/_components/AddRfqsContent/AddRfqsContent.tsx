@@ -18,13 +18,21 @@ import AddRfqsPayment from './AddRfqsPayment'
 import AddRfqsFiles from './AddRfqsFiles'
 import AddRfqsApproval from './AddRfqsApproval'
 import { useAuthStore } from '@/stores/useAuthStore'
+import { useCreateRfqs } from '@/components/modules/hooks/useRfqs'
 
-export default function AddRfqsContent(){
+type Props = {
+    rfqId?: number,
+    initialValues?:RfqsDraft;
+}
+export default function AddRfqsContent({rfqId, initialValues}:Props){
 
     const {user} = useAuthStore();
 
+    const isEdit = rfqId != null;
+
+
     const methods = useForm<RfqsDraft>({
-        defaultValues: {
+        defaultValues: initialValues?? {
             title: '',
             category_ids: [],
             object_id: null,
@@ -40,24 +48,36 @@ export default function AddRfqsContent(){
 
             }],
             delivery_until: '',
-            attachment_ids: ['']
+            attachment_ids: []
        }
     })
-
+    const {createRfq} = useCreateRfqs();
     const {objects} = useObjects();
 
     if (objects.isLoading) return <span>Загрузка...</span>
     if (objects.isError) return <span>{objects.error.message}</span>
     if (!objects.data) return 
 
-    const onSubmit = (data: RfqsDraft) => {
+    const handleToDraft = (data: RfqsDraft) => {
         console.log('Готовая заявка:', data);
+        createRfq.mutate(
+            data,{
+                onSuccess: ()=>{
+                    console.log('Заявка создана:', data);
+                },
+                onError: () =>{
+                    console.log(createRfq.error?.message)
+                }
+            }
+        )
     };
+
+    
     
 
     return(
         <FormProvider {...methods}>
-            <form onSubmit={methods.handleSubmit(onSubmit)}>
+            <form onSubmit={methods.handleSubmit(handleToDraft)}>
                 <div className={cls.pageContent}>
                     <div className={cls.titleBlock}>
                         <div className={cls.left}>
@@ -65,17 +85,19 @@ export default function AddRfqsContent(){
                                 <ArrowBackIcon />
                             </Link>
                             <Title as='h2' size='l'>
-                                Создание заявки
+                                {isEdit ? 
+                                'Редактирование черновика'
+                                : 'Создание заявки'}
                             </Title>
                         </div>
                         <div className={cls.buttons}>
-                            <button>
+                            <button type='button'>
                                 <span>Отмена</span>
                             </button>
-                            <button onClick={()=>onSubmit}>
+                            <button onClick={()=>handleToDraft}>
                                 <span>Сохранить черновик</span>
                             </button>
-                            <button>
+                            <button type="button">
                                 <span>Опубликовать</span>
                             </button>
                         </div>

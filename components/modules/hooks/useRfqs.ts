@@ -1,11 +1,12 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { rfqsApi } from '@/api/rfqs.api';
 import type {
     RfqsParams,
     RfqsViewsParams
 } from '../types/rfqs.types';
+import type { RfqsDraft } from '../types/rfq-form.types';
 
 export function useRfqs(params: RfqsParams = {}) {
     const rfqs =  useQuery({
@@ -102,4 +103,51 @@ export function useRfqsItemComparison(
 
     return {rfqsItemComparison}
 
+}
+
+export function useCreateRfqs(){
+    const queryClient = useQueryClient();
+
+    const createRfq = useMutation({
+        mutationKey: ['rfqs', 'create'],
+
+        mutationFn: (body: RfqsDraft) =>
+            rfqsApi.postRfqs(body),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['rfqs']
+            });
+        }
+    });
+
+    return { createRfq };
+
+}
+
+
+export function useEditRfq() {
+
+    const queryClient = useQueryClient();
+
+    const editRfq = useMutation({
+
+        mutationKey: ['rfqs', 'edit'],
+
+        mutationFn: ({
+            id,
+            body
+        }: {
+            id: number;
+            body: Partial<RfqsDraft>;
+        }) => rfqsApi.editRfqs(body, id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['rfqs']
+            });
+        }
+    });
+
+    return { editRfq };
 }

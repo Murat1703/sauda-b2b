@@ -42,7 +42,7 @@ export default function AddRfqsFiles(){
                 ]);
 
                 field.onChange([
-                    ...getValues('attachment_ids'),
+                    ...(getValues('attachment_ids') ?? []),
                     uploaded.file.id
                 ]);
 

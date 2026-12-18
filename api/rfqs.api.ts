@@ -1,6 +1,6 @@
 import { api } from '@/components/shared/api/client';
 import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItemResponse } from '@/components/modules/types/rfqs.types';
-
+import type { RfqsDraft } from '@/components/modules/types/rfq-form.types';
 
 export const rfqsApi = {
     async getRfqs(
@@ -43,6 +43,20 @@ export const rfqsApi = {
         const response = await api.get<RfqItemComparisonResponse>(
             `/procurement/rfqs/${id}/comparison`,
             {signal}
+        );
+        return response.data;
+    }, 
+    async postRfqs(body: RfqsDraft, signal?: AbortSignal){
+        const response = await api.post<RfqItemComparisonResponse>(
+            `/procurement/rfqs`,
+            body, {signal}
+        );
+        return response.data;
+    },
+    async editRfqs(body: Partial<RfqsDraft>, id:number, signal?: AbortSignal, ){
+        const response = await api.patch(
+            `/procurement/rfqs/${id}`,
+            body, {signal}
         );
         return response.data;
     }

@@ -12,6 +12,8 @@ import { useState } from 'react'
 import Drawer from '@/components/shared/ui/Drawer'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
 import RfqsDrawer from '../RfqsDrawer'
+import RfqsDraftActions from './RfqDraftActions'
+import RfqDraftActions from './RfqDraftActions'
 
 type rfqListItemProps = {
     rfq: RfqsItem,
@@ -20,7 +22,6 @@ type rfqListItemProps = {
 
 
 export default function RfqsListItem ({rfq, openDrawer}:rfqListItemProps){
-
 
     return(
         <>
@@ -53,8 +54,8 @@ export default function RfqsListItem ({rfq, openDrawer}:rfqListItemProps){
                 </div>
             </div>
             <div className={cls.right} onClick={(e)=>e.stopPropagation()}>
-                {rfq.status.value == 'closed' && <RfqClosedActions rfq={rfq}/>
-                }
+                {rfq.status.value == 'draft' && <RfqDraftActions rfq={rfq}/>}
+                {rfq.status.value == 'closed' && <RfqClosedActions rfq={rfq}/>}
                 {rfq.status.value == 'on_approval' && <RfqApprovalActions rfq={rfq}/>                }
                 {rfq.status.value == 'deal_approval' && <RfqDealApprovalActions rfq={rfq}/>                }
                 {rfq.status.value == 'summarizing' && <RfqSummarizingActions rfq={rfq}/>
