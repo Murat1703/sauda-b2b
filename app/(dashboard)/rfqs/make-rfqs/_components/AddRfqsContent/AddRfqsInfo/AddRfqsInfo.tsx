@@ -126,16 +126,16 @@ export default function AddRfqsInfo(){
                     </div>
                     <div className={cls.inputWrapperInner}>
                         <div className={cls.categories}>
-                            {selectedCat.map((selected)=>(
-                                <span className={cls.selectedItem} key={selected.id}>{selected.name}
-                                    <button onClick={() => removeFromSelected(selected.id)}>
+                            {selectedCat.map((selected, index )=>(
+                                <span className={cls.selectedItem} key={`${index}${selected.id}`}>{selected.name}
+                                    <button type='button' onClick={() => removeFromSelected(selected.id)}>
                                         <CloseCircleIcon />
                                     </button>
                                 </span>
                             ))}
                             <span className={cls.catActionPlaceholder}>Выберите категорию</span>
                         </div>
-                        <button onClick={handleShowCategories} className={cls.showMenuBtn}>
+                        <button onClick={handleShowCategories}type='button' className={cls.showMenuBtn}>
                             <MenuIcon/>
                             <span>Меню</span>
                         </button>

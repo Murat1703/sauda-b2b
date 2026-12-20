@@ -10,6 +10,12 @@ export const objectsApi = {
         );
         return response.data;
     },
+    async getObject(id:number, signal?: AbortSignal) {
+        const response = await api.get(
+            `/procurement/company/objects/${id}`,{signal}
+        );
+        return response.data;
+    },
     async addObject(params:AddObjectParams) {
         const response = await api.patch(
             `/procurement/company/objects`,

@@ -7,6 +7,7 @@ import type {
     RfqsViewsParams
 } from '../types/rfqs.types';
 import type { RfqsDraft } from '../types/rfq-form.types';
+import { downloadFile } from '@/components/shared/lib/files/downLoadFile';
 
 export function useRfqs(params: RfqsParams = {}) {
     const rfqs =  useQuery({
@@ -125,7 +126,6 @@ export function useCreateRfqs(){
 
 }
 
-
 export function useEditRfq() {
 
     const queryClient = useQueryClient();
@@ -150,4 +150,63 @@ export function useEditRfq() {
     });
 
     return { editRfq };
+}
+
+export function useCancelRfq() {
+
+    const queryClient = useQueryClient();
+
+    const cancelRfq = useMutation({
+
+        mutationKey: ['rfqs', 'cancel'],
+
+        mutationFn: (id: number) =>
+            rfqsApi.cancelRfqs(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['rfqs']
+            });
+        }
+    });
+
+    return { cancelRfq };
+}
+
+export function useDownloadRfq(id?: number) {
+
+    const downloadRfq = useMutation({
+
+        mutationKey: ['rfqs', 'download'],
+
+        mutationFn: (id: number) =>
+            rfqsApi.downLoadRfqs(id),
+
+        onSuccess: (blob, id) => {
+            downloadFile(blob, `rfq-${id}.zip`);
+        },
+    });
+
+    return { downloadRfq };
+
+}
+
+export function useDeleteDrafts() {
+    const queryClient = useQueryClient();
+
+    const deleteDraft = useMutation({
+        mutationKey: ['rfqs', 'delete'],
+
+        mutationFn: (id: number) =>
+            rfqsApi.deleteDraftRfq(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['rfqs']
+            });
+        }
+    });
+
+    return { deleteDraft };
+
 }

@@ -8,6 +8,7 @@
     /* background: var(--overlay-medium); */
     background: rgba(32,33,33,.15);
     justify-content: end;
+    z-index: 120;
 }
 .drawerContent{
     display: flex;

@@ -59,6 +59,30 @@ export const rfqsApi = {
             body, {signal}
         );
         return response.data;
-    }
+    },
+    async cancelRfqs(id:number, signal?: AbortSignal, ){
+        const response = await api.post(
+            `/procurement/rfqs/${id}/cancel`,
+            {signal}
+        );
+        return response.data;
+    },
+    async downLoadRfqs(id:number, signal?: AbortSignal, ){
+        const response = await api.get<Blob>(
+            `/procurement/rfqs/${id}/documents.zip`,
+            {
+                signal,
+                responseType: 'blob'
+            }
+        );
 
+        return response.data;
+    },
+    async deleteDraftRfq(id:number, signal?: AbortSignal, ){
+        const response = await api.delete(
+            `/procurement/rfqs/${id}`,
+            {signal}
+        );
+        return response.data;
+    },
 };

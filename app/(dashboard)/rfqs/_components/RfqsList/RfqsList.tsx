@@ -5,6 +5,8 @@ import RfqsListEmpty from '../RfqsListEmpty'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
 import Drawer from '@/components/shared/ui/Drawer'
 import RfqsDrawer from '../RfqsDrawer'
+import { useState } from 'react'
+import RfqDeleteDraftModal from '../RfqDeleteDraftModal'
 
 type RfqsListProps = {
     rfqsList: RfqsItem[]
@@ -12,8 +14,7 @@ type RfqsListProps = {
 
 export default function RfqsList({rfqsList}:RfqsListProps){
     const drawer = useDrawer();
-
-    console.log(rfqsList)
+    const [deletedId, setDeletedId] = useState<number | null>(null)
 
     const handleShowDrawer = (id:number) =>{
         drawer.open(id)
@@ -21,11 +22,19 @@ export default function RfqsList({rfqsList}:RfqsListProps){
     const handleCloseDrawer = () =>{
         drawer.close();
     }
+    const handleShowDeleteDraftModal = (id:number) =>{
+        setDeletedId(id)
+    }
+    const handleCloseDeleteDraftModal = () =>{
+        setDeletedId(null)
+    }
+
+
     return(
         <>
         <ul className={cls.rfqsList}>
             {rfqsList.length!==0 && rfqsList.map((item)=>(
-                <RfqsListItem key={item.id} rfq={item} openDrawer={()=>handleShowDrawer(item.id)}/>
+                <RfqsListItem key={item.id} rfq={item} openDrawer={()=>handleShowDrawer(item.id)} showDeleteDraftModal={handleShowDeleteDraftModal}/>
             ))}
             {rfqsList.length == 0 && <RfqsListEmpty />}
         </ul>
@@ -33,6 +42,9 @@ export default function RfqsList({rfqsList}:RfqsListProps){
             <Drawer onClose={handleCloseDrawer}>
                 <RfqsDrawer id={drawer?.id} onClose={handleCloseDrawer}/>
             </Drawer>
+        }
+        {deletedId && 
+            <RfqDeleteDraftModal onClose={handleCloseDeleteDraftModal} id={deletedId}/>
         }
         </>
 

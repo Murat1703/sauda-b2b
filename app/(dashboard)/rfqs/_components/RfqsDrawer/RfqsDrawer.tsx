@@ -9,8 +9,9 @@ import RfqsDrawerInfo from './RfqsDrawerInfo';
 import RfqsDelivery from './RfqsDelivery';
 import RfqsAttachments from './RfqsAttachements';
 import RfqsDrawerViews from './RfqsDrawerViews';
-import { useRfqsItem, useRfqsItemResonses } from '@/components/modules/hooks/useRfqs';
+import { useCancelRfq, useDownloadRfq, useRfqsItem, useRfqsItemResonses } from '@/components/modules/hooks/useRfqs';
 import RfqsDrawerResponses from './RfqsDrawerResponses';
+import { isAxiosError } from 'axios';
 
 type RfqsDrawerProps = {
     id: number ,
@@ -20,7 +21,11 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
 
     const {rfqsItem} = useRfqsItem(id);
 
+    const {cancelRfq} = useCancelRfq();
 
+    const { downloadRfq } = useDownloadRfq();
+
+    
     const { activeTab, setActiveTab } = useQueryTab(
             'info',
             rfqsDrawerFilters,
@@ -38,12 +43,22 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
 
 
 
+
+
     return(
         <div className={cls.drawerContent}>
             <div className={cls.drawerHeader}>
                 <Title as="h3" size='lg'>
                     {rfqsItem.data.rfq.title}
                 </Title>
+                {cancelRfq.isError && (
+                    <span className={cls.error}>
+                        {isAxiosError(cancelRfq.error)
+                            ? cancelRfq.error.response?.data?.message
+                                ?? cancelRfq.error.message
+                            : cancelRfq.error.message}
+                    </span>
+                )}
                 <button onClick={onClose}>
                     <CloseIcon />
                 </button>
@@ -61,7 +76,13 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                 <RfqsAttachments rfq={rfqsItem.data.rfq}/>
             </div>
             <div className={cls.drawerFooter}>
-                <Button>
+                <Button onClick={()=>
+                    cancelRfq.mutate(id, {
+                        onSuccess: (data) => {
+                            console.log('Заявка отменена:', data);
+                        }
+                    })
+                }>
                     <CancelIcon />
                     <span>Отменить заявку</span>
                 </Button>
@@ -69,7 +90,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     <CommentIcon />
                     <span>Комментировать</span>
                 </Button>
-                <Button>
+                <Button onClick={()=>downloadRfq.mutate(id)}>
                     <DownloadIcon />
                     <span>Скачать пакет документов</span>
                 </Button>

@@ -15,6 +15,17 @@ export function useObjects (id:number | null = null, params?: ObjectsParams  ) {
         staleTime: 30_000,
     });
 
+    const getObjectItem = useMutation({
+        mutationFn: (id:number) =>
+            objectsApi.getObject(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['objects'],
+            });
+        }
+    })
+
     const addObject = useMutation({
         mutationFn: (params: AddObjectParams) =>
             objectsApi.addObject(params),
@@ -60,7 +71,7 @@ export function useObjects (id:number | null = null, params?: ObjectsParams  ) {
         staleTime: 60_000,
     });
 
-    return {objects, addObject, editObject, members}
+    return {objects, addObject, editObject, members, getObjectItem}
 }
 
 // export function useDealItem(id: number | null = null){

@@ -2,14 +2,14 @@
 @import './variables.css';
 
 @font-face {
-  font-family: 'CoFo Sans';
+  font-family: 'CoFo Sans VF Trial';
   src: url('/assets/fonts/CoFo_Sans/cofo-sans-vf.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'СoFo Weather';
+  font-family: 'СoFo Weather VF';
   src: url('/assets/fonts/CoFo_Weather/cofo-weather-vf.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
@@ -21,7 +21,7 @@
 }
 
 html{
-  font-family:  'CoFo Sans', sans-serif;
+  font-family:  'CoFo Sans VF Trial', sans-serif;
   font-size: 16px;
   line-height: 22px;
   font-weight: 400;

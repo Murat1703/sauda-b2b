@@ -11,4 +11,141 @@
     align-self: stretch;
     flex-direction: column;
     gap: 20px;
+    height: 100%;
+    overflow-y: auto;
+}
+.filters{
+    align-self: stretch;
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+}
+.searchWrapper{
+    display: flex;
+    width: 400px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 14px;
+    background: var(--bg-white);
+    font-size: 16px;
+    line-height: 22px;
+    position: relative;
+    box-shadow: 0 0 2px #0000001f, 0 0 96px #00000029;
+}
+.searchByList{
+    border-radius: 15px;
+    z-index: 3;
+    position: absolute;
+    bottom: -55px;
+    width: 100%;
+    left: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    background: var(--bg-white);
+    font-size: 14px;
+    line-height: 16px;
+    overflow: hidden;
+}
+.searchByList > li{
+    padding: 5px 10px;
+}
+.searchByList > li:hover{
+    background: var(--border-low);
+}
+.searchWrapper > div:nth-child(1) {
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.searchWrapper > div:nth-child(2){
+    flex: 1 0 0;
+}
+.searchWrapper > div:nth-child(2) > input{
+    width: 100%;
+}
+.searchWrapper > div:nth-child(3){
+    width: 20px;
+    height: 20px;
+    opacity: .5;
+} 
+.modalSortBy{
+    position: absolute;
+    left: 0;
+    background-color: var(--bg-white);
+    border-radius: 15px;
+    bottom: -100px;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+}
+.modalSortBy > li{
+    align-self: stretch;
+    padding: 5px 10px;
+    text-align: left;
+}
+.modalSortBy > li:hover{
+    background: var(--border-low);
+}
+
+.statusesList,
+.objectsList,
+.categoriesList{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: -160px;
+    background: var(--bg-white);
+    font-size: 14px;
+    line-height: 16px;
+    align-items: left;
+    justify-content: start;
+    overflow-y: auto;
+    height: 150px;
+    width: 200px;
+    z-index: 10;
+    border-radius: 15px;
+    overflow-y: auto;
+    box-shadow: 0 0 2px #0000001f, 0 0 96px #00000029;
+}
+.statusesList > li,
+.objectsList > li,
+.categoriesList > li{
+    text-align: left;
+    padding: 5px 10px;
+}
+.statusesList > li:hover,
+.objectsList > li:hover,
+.categoriesList > li:hover{
+    background: var(--border-low);
+}
+
+.objectsList{
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: -160px;
+    background: var(--bg-white);
+    font-size: 14px;
+    line-height: 16px;
+    align-items: left;
+    justify-content: start;
+    overflow-y: auto;
+    height: 150px;
+    width: 200px;
+    z-index: 10;
+    border-radius: 15px;
+    overflow-y: auto;
+    box-shadow: 0 0 2px #0000001f, 0 0 96px #00000029;
+
 }

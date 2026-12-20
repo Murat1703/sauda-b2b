@@ -6,9 +6,10 @@ import Link from 'next/link'
 
 
 type Props = {
+    showDeleteDraftModal: (id:number)=>void;
     rfq: RfqsItem
 }
-export default function RfqDraftActions({rfq}: Props){
+export default function RfqDraftActions({showDeleteDraftModal, rfq}: Props){
     return(
         <div className={cls.draftActions}>
             <div className={cls.closedTop}>
@@ -19,7 +20,7 @@ export default function RfqDraftActions({rfq}: Props){
                     <EditIcon />
                     <span>Редактировать</span>
                 </Link>
-                <button>
+                <button onClick={()=>showDeleteDraftModal(rfq.id)}>
                     <MoreIcon />
                 </button>
             </div>

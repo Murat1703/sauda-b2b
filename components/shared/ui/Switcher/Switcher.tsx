@@ -6,7 +6,6 @@ type FilterButtonProps = ComponentPropsWithoutRef<'button'> & {
     onClick?: () => void;
 };
 
-
 export default function Switcher({
     active = false,
     className = '',
@@ -15,7 +14,7 @@ export default function Switcher({
     ...props
 }:FilterButtonProps){
     return(
-        <button className={`${cls.switcherBtn} ${active? cls.active: ''} ${className}`} {...props} onClick={onClick}>
+        <button className={`${cls.switcherBtn} ${active? cls.active: ''} ${className}`} {...props} onClick={onClick} type='button'>
             <div>
                 <span></span>
             </div>

@@ -56,8 +56,6 @@ export default function SupplierPageContent(){
     }
   });
   
-
-
   const supplierTabs = tabs.map(tab => ({
       ...tab,
       count: data?.tabs[tab.value] ?? 0,

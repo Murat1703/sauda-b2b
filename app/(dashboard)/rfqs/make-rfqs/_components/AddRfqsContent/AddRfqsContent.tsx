@@ -7,7 +7,7 @@ import cls from './AddRfqsContent.module.css'
 import Link from 'next/link'
 import Title from '@/components/shared/ui/Title'
 import AddRfqsInfo from './AddRfqsInfo'
-import {useForm, FormProvider, Form} from 'react-hook-form';
+import {useForm, FormProvider} from 'react-hook-form';
 import type { RfqsDraft } from '@/components/modules/types/rfq-form.types'
 import { useObjects } from '@/components/modules/hooks/useObjects'
 import AddRfqsRules from './AddRfqsRules'
@@ -19,6 +19,8 @@ import AddRfqsFiles from './AddRfqsFiles'
 import AddRfqsApproval from './AddRfqsApproval'
 import { useAuthStore } from '@/stores/useAuthStore'
 import { useCreateRfqs } from '@/components/modules/hooks/useRfqs'
+import SnackBar from '@/components/shared/ui/SnackBar/SnackBar'
+import { useState } from 'react'
 
 type Props = {
     rfqId?: number,
@@ -27,9 +29,10 @@ type Props = {
 export default function AddRfqsContent({rfqId, initialValues}:Props){
 
     const {user} = useAuthStore();
+    const [isOpenSnackBar, setIsOpenSnackBar] = useState(false)
+    const [text, SetText] = useState('')
 
     const isEdit = rfqId != null;
-
 
     const methods = useForm<RfqsDraft>({
         defaultValues: initialValues?? {
@@ -54,28 +57,36 @@ export default function AddRfqsContent({rfqId, initialValues}:Props){
     const {createRfq} = useCreateRfqs();
     const {objects} = useObjects();
 
+    const handleToCloseSnackBar = () =>{
+        setIsOpenSnackBar(false)
+    }
+    const handleToOpenSnackBar = (text:string) =>{
+        setIsOpenSnackBar(true);
+        SetText(text)
+    }
+
     if (objects.isLoading) return <span>Загрузка...</span>
     if (objects.isError) return <span>{objects.error.message}</span>
     if (!objects.data) return 
+
 
     const handleToDraft = (data: RfqsDraft) => {
         console.log('Готовая заявка:', data);
         createRfq.mutate(
             data,{
                 onSuccess: ()=>{
-                    console.log('Заявка создана:', data);
+                    handleToOpenSnackBar('Создан черновик');
                 },
                 onError: () =>{
-                    console.log(createRfq.error?.message)
+                    handleToOpenSnackBar(createRfq.error?.message ?? 'Возникла ошибка');
                 }
             }
         )
-    };
-
-    
+    };    
     
 
     return(
+        <>
         <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(handleToDraft)}>
                 <div className={cls.pageContent}>
@@ -115,5 +126,7 @@ export default function AddRfqsContent({rfqId, initialValues}:Props){
                 </div>
             </form>
         </FormProvider>
+        {isOpenSnackBar && <SnackBar text={text} onClose={handleToCloseSnackBar}/>}
+        </>
     )
 }

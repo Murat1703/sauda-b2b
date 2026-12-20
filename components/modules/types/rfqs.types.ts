@@ -26,10 +26,12 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
         title: string,
         status: RfqsStatus,
         is_private: boolean,
-        object: RfqsObject,
+        object: RfqsObject | null,
         city: string,
         categories: RfqsCategory[],
         summary_mode: string,
+        contact_email: string,
+        summary_days: number,
         budget: number,
         published_at: string,
         responses_until: string,
@@ -204,7 +206,7 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
         per_page?: number,
         page?: number,
         tab?: RfqsTabFilter,
-        sort?: 'newest' | 'oldest' | 'deadline',
+        sort?: string,
         status?: string[],
         object_id?: number[],
         category_id?: number[],
@@ -221,7 +223,15 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
     export type RfqsFilters ={
         per_page: number, 
         page: number,
-        q: string
+        q: string,
+        sort: string,
+        status: string[],
+        object_id: number[],
+        category_id: number[],
+        responsible_id: number[],
+        created_from: string,
+        created_to: string,
+        search_by: string,
     }
 
     export type RfqsDrawerFilter  =  'info' | 'reviews' | 'responses';

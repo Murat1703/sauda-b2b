@@ -17,12 +17,12 @@ import RfqDraftActions from './RfqDraftActions'
 
 type rfqListItemProps = {
     rfq: RfqsItem,
-    openDrawer: (id:number)=>void
+    openDrawer: (id:number)=>void,
+    showDeleteDraftModal?: (id:number)=>void
 }
 
 
-export default function RfqsListItem ({rfq, openDrawer}:rfqListItemProps){
-
+export default function RfqsListItem ({rfq, openDrawer, showDeleteDraftModal}:rfqListItemProps){  
     return(
         <>
         <li className={cls.listItem} onClick={()=>openDrawer(rfq.id)}>
@@ -31,7 +31,7 @@ export default function RfqsListItem ({rfq, openDrawer}:rfqListItemProps){
                     <div className={cls.rfqsTitleBlock}>
                         <div>
                             <span>{rfq.number}</span>
-                            <span>{rfq.object.name}</span>
+                            <span>{rfq.object?.name?? 'Объект не указан'}</span>
                         </div>
                         <span>{rfq.title}</span>
                     </div>
@@ -54,7 +54,7 @@ export default function RfqsListItem ({rfq, openDrawer}:rfqListItemProps){
                 </div>
             </div>
             <div className={cls.right} onClick={(e)=>e.stopPropagation()}>
-                {rfq.status.value == 'draft' && <RfqDraftActions rfq={rfq}/>}
+                {rfq.status.value == 'draft' && <RfqDraftActions rfq={rfq} showDeleteDraftModal={()=>showDeleteDraftModal?.(rfq.id)}/>}
                 {rfq.status.value == 'closed' && <RfqClosedActions rfq={rfq}/>}
                 {rfq.status.value == 'on_approval' && <RfqApprovalActions rfq={rfq}/>                }
                 {rfq.status.value == 'deal_approval' && <RfqDealApprovalActions rfq={rfq}/>                }

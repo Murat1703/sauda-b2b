@@ -3,6 +3,8 @@
     flex-direction: column;
     align-self: stretch;
     width: 100%;
+    position: relative;
+    z-index: 4;
 }
 .drawerHeader{
     display: flex;

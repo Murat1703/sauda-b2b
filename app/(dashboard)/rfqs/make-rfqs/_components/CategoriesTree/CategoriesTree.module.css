@@ -10,6 +10,7 @@
 }
 .categoriesWrapper > div > div{
     padding: 5px 6px;
+    cursor: pointer;
 }
 .children > div{
     position: relative;
