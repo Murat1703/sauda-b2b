@@ -1,6 +1,7 @@
 'use client'
 
 import Tabs from '@/components/shared/ui/Tabs'
+import { MouseEvent, useRef } from 'react'
 import cls from './RfqsInfo.module.css'
 import { tabs, rfqsFilters } from '../../rfqs.config'
 import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
@@ -17,12 +18,15 @@ import RfqsFiltersBar from '../RfqsFiltersBar'
 import { useObjects } from '@/components/modules/hooks/useObjects'
 import { useCategories } from '@/components/modules/hooks/useCategories'
 import { findCategoryById } from '@/components/shared/lib/categories/findCategoryById'
-
+import RfqsFiltersListDropDown from '../RfqsFiltersListDropDown'
+import { sortByList } from '@/components/shared/lib/variables'
+import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
 
 export default function RfqsInfo(){
 
     const [showSearchBy, setShowSearchBy] = useState(false)
     const [searchBy, setSearchBy] = useState<string>('number')
+    
 
     const [showSortBy, setShowSortBy] = useState(false)
     const [sortBy, setSortBy] = useState<string>('newest')
@@ -33,6 +37,11 @@ export default function RfqsInfo(){
 
 
     const [showCategoryList, setShowCategoryList] = useState(false);
+
+    const [showDateInputs, setShowDateInputs] = useState(false)
+
+    const createdFromRef = useRef<HTMLInputElement>(null);
+    const createdToRef = useRef<HTMLInputElement>(null);
 
     const {
         filters,
@@ -58,6 +67,8 @@ export default function RfqsInfo(){
         sort: filters.sort,
         status: filters.status,
         search_by: filters.search_by,
+        created_from: filters.created_from,
+        created_to: filters.created_to,
         q: filters.q
     })
 
@@ -77,7 +88,11 @@ export default function RfqsInfo(){
         setShowSearchBy(true)
     }
 
-    const handleSetShowSearchBy = (e:React.MouseEvent<HTMLLIElement>, item:string) =>{
+    const handleCloseSortBy = () =>{
+        setShowSortBy(false)
+    }
+
+    const handleSetShowSearchBy = (e:MouseEvent<HTMLLIElement>, item:string) =>{
         e.stopPropagation();
         setSearchBy(item);
         setFilter('search_by',item);
@@ -88,7 +103,7 @@ export default function RfqsInfo(){
         setShowSortBy(true)
     }
 
-    const handleSetSortBy = (e:MouseEvent, item:string) =>{
+    const handleSetSortBy = (e:MouseEvent<HTMLLIElement>, item:string) =>{
         e.stopPropagation();
         setSortBy(item);
         setFilter('sort',item);
@@ -98,8 +113,11 @@ export default function RfqsInfo(){
     const handleShowStatuses = () => {
         setShowStatus(true)
     }
+    const handleCloseStatuses = () => {
+        setShowStatus(false)
+    }
 
-    const handleSetStatus = (e:React.MouseEvent<HTMLLIElement>,item:string) =>{
+    const handleSetStatus = (e:MouseEvent<HTMLLIElement>,item:string) =>{
         e.stopPropagation();
         // setStat(prev => [...prev, item])
         const nextStatuses = filters.status.includes(item)
@@ -111,13 +129,27 @@ export default function RfqsInfo(){
     }
 
     const handleResetFilter = () =>{
-        resetFilter('status', 'object_id', 'category_id')
+        resetFilter(
+            'sort',
+            'status',
+            'object_id',
+            'category_id',
+            'responsible_id',
+            'created_from',
+            'created_to',
+            'q'
+        );
+        setShowDateInputs(false)
     }
 
     const handleShowObjectsList = () =>{
         if (!objects.isError && objects.data) {
             setShowObjectsList(true)
         }
+    }
+
+    const handleCloseObjectsList = () =>{
+        setShowObjectsList(false)
     }
 
     const handleSetObjectIds = (e:React.MouseEvent<HTMLLIElement>,id:number) =>{
@@ -135,7 +167,11 @@ export default function RfqsInfo(){
         setShowCategoryList(true)
     }
 
-    const handleSetCategoryIds = (e:React.MouseEvent<HTMLLIElement>,id:number) =>{
+    const handleToCloseCategoryList = () =>{
+        setShowCategoryList(false)
+    }
+
+    const handleSetCategoryIds = (e:React.MouseEvent<HTMLDivElement>,id:number) =>{
         e.stopPropagation();
         const category_ids = filters.category_id.includes(id)
             ? filters.category_id.filter(item => item !== id)
@@ -145,6 +181,25 @@ export default function RfqsInfo(){
         setShowCategoryList(false)
     }
 
+    const hasFilters =
+        !!filters.sort ||
+        filters.status.length > 0 ||
+        filters.object_id.length > 0 ||
+        filters.category_id.length > 0 ||
+        filters.responsible_id.length > 0 ||
+        !!filters.created_from ||
+        !!filters.created_to ;
+    
+    const handleToShowInputDates = () =>{
+        setShowDateInputs(true)
+    }
+
+    // const handleAddSelectCat = (cat: Category) => {
+    //     setSelectedCat(prev=>[...prev, cat])
+    //     if (selectedIds.includes(cat.id)) return;
+
+    //     setFilter('category')
+    // };
 
 
     return(
@@ -156,7 +211,7 @@ export default function RfqsInfo(){
                     onChange={setActiveTab}
                 />
                 <div className={cls.filters}>
-                    <FiltersList>
+                    <FiltersList className={rfqs.data.data.length ==0? cls.opacityFilters: ''} >
                         <FilterButton onClick={handleShowSortBy}>
                             <FilterNewIcon />
                             <span>
@@ -165,55 +220,73 @@ export default function RfqsInfo(){
                                 {sortBy == 'deadline' && 'По срокам сдачи'}
                             </span>
                             {showSortBy && 
-                                <ul className={cls.modalSortBy}>
-                                    <li onClick={(e)=>handleSetSortBy(e, 'newest')}>Сначала новые</li>
-                                    <li onClick={(e)=>handleSetSortBy(e, 'oldest')}>Сначала старые</li>
-                                    <li onClick={(e)=>handleSetSortBy(e, 'deadline')}>По срокам сдачи</li>
-                                </ul>
-                            }
+                            <RfqsFiltersListDropDown 
+                                sorBylist={sortByList} 
+                                onSelect={handleSetSortBy} 
+                                onClose={handleCloseSortBy}
+                            />}
                         </FilterButton>
-                        <FilterButton onClick={(e)=>{handleShowStatuses();e.stopPropagation()}}>
+                        <FilterButton onClick={()=>{handleShowStatuses()}}>
                             <span>Статусы</span>
                             <ChevronDropDownIcon />
                             {showStatus &&
-                            <ul className={cls.statusesList}>
-                                {statuses.map((
-                                    item, index
-                                )=>(
-                                    <li key={index} onClick={(e)=>handleSetStatus(e, item.value)}>{item.label}</li>
-                                ))}
-                            </ul>}
+                            <RfqsFiltersListDropDown 
+                                statuses={statuses} 
+                                onSelect={handleSetStatus} 
+                                onClose={handleCloseStatuses}
+                            />
+                            
+                            }
                         </FilterButton>
                         <FilterButton onClick={handleShowObjectsList}>
                             <span>Объекты</span>
                             <ChevronDropDownIcon />
                             {showObjectsList && 
-                                <ul className={cls.objectsList}>
-                                    {objects.data?.data.map((object)=>(
-                                        <li key={object.id} onClick={(e)=>handleSetObjectIds(e, object.id)}>{object.name}</li>
-
-                                    ))}
-                                </ul>
+                            <RfqsFiltersListDropDown 
+                                objects={objects.data?.data} 
+                                onSelectId={handleSetObjectIds} 
+                                onClose={handleCloseObjectsList}
+                            />
                             }
                         </FilterButton>
                         <FilterButton onClick={handleToShowCategoryList}>
                             <span>Категория</span>
                             <ChevronDropDownIcon />
                             {showCategoryList && 
-                                <ul className={cls.categoriesList}>
-                                    {categories.data?.categories.map((cat)=>(
-                                        <li key={cat.id} onClick={(e)=>handleSetCategoryIds(e, cat.id)}>{cat.name}</li>
-
-                                    ))}
-                                </ul>
+                            <RfqsFiltersListDropDown 
+                                categories={categories.data?.categories} 
+                                onSelectCat={handleSetCategoryIds} 
+                                onClose={handleToCloseCategoryList}
+                            />
                             }
                         </FilterButton>
-                        <FilterButton>
+                        {!showDateInputs &&
+                        <FilterButton onClick={handleToShowInputDates}>
                             <span>Создано</span>
                             <CalendarIcon />
                         </FilterButton>
+                        }
+                        {showDateInputs &&
+                        <>
+                        <FilterButton onClick={()=>createdFromRef.current?.showPicker()} className={cls.dateInputWrapper}>
+                            <span>{filters.created_from?formatUniversalDate(filters.created_from): 'Выберите дату создания' }</span>
+                            <CalendarIcon />
+                            <input type='date' ref={createdFromRef} value={filters.created_from} max={filters.created_to || undefined} onChange={(e)=>setFilter('created_from', e.target.value)}/>
+                        </FilterButton>
+                        <FilterButton className={cls.dateInputWrapper} onClick={()=>createdToRef.current?.showPicker()}>
+                            <span>{filters.created_to?formatUniversalDate(filters.created_to): 'Выберите дату дедлайна' }</span>
+                            <CalendarIcon />
+                            <input 
+                                type='date' 
+                                ref={createdToRef}
+                                value={filters.created_to}
+                                min={filters.created_from || undefined} onChange={(e)=>setFilter('created_to', e.target.value)}
+                            />
+                        </FilterButton>
+                        </>
+                        }
                     </FiltersList>
-                    <button className={cls.searchWrapper}  type='button'>
+                    <button className={cls.searchWrapper} disabled={rfqs.data.data.length ==0}  type='button'>
                         <div onClick={handleShowSearchBy}>
                             <span>{searchBy=='number'? 'По № заявки': 'По названию заявки'}</span>
                             <ChevronDropDownIcon />
@@ -231,7 +304,8 @@ export default function RfqsInfo(){
                         </ul>}
                     </button>
                 </div>
-                <RfqsFiltersBar onReset={handleResetFilter} filters={filters} setFilter={setFilter}/>
+                {hasFilters && 
+                (<RfqsFiltersBar onReset={handleResetFilter} filters={filters} setFilter={setFilter}/>)}
 
                 <RfqsList rfqsList={rfqs.data.data}/>
             </div>

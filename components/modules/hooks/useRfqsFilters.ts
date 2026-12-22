@@ -22,7 +22,7 @@ export function useRfqsFilters() {
             per_page: getCorrectNumber(params.get('per_page'), 10),
             page: getCorrectNumber(params.get('page'), 1),
             q: params.get('q') ?? '',
-            sort: params.get('sort') ?? 'newest',
+            sort: params.get('sort') ?? '',
 
             status: params.getAll('status'),
             object_id: params.getAll('object_id').map(Number),

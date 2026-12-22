@@ -6,7 +6,7 @@ import Title from "@/components/shared/ui/Title";
 import { useState } from "react";
 import { useApprovals } from "@/components/modules/hooks/useApprovals";
 import SnackBar from "@/components/shared/ui/SnackBar/SnackBar";
-import { error } from "console";
+import { isAxiosError } from "axios";
 
 type Props ={
     id: number,
@@ -21,6 +21,7 @@ export default function ApprovalRfqModalReject({id,number,onClose}:Props){
 
     const [showList, setShowList] = useState(false)
     const [showSnackBar, setShowSnackBar] = useState(false)
+    const [snackBarText, setSnackBarText] = useState('Ошибка')
 
     const {rejectApproval} = useApprovals()
 
@@ -54,9 +55,16 @@ export default function ApprovalRfqModalReject({id,number,onClose}:Props){
             {
                 onSuccess: () => {
                 },
-                onError: () =>
+                onError: (error) =>
                 {
-                    handleShowSnackBar()
+                    if (isAxiosError<{ message: string }>(error)) {
+                        setSnackBarText(
+                            error.response?.data?.message ?? error.message
+                        );
+                        handleShowSnackBar()
+                    } else {
+                        setSnackBarText(error.message);
+                    }
 
                 }
             }
@@ -106,7 +114,7 @@ export default function ApprovalRfqModalReject({id,number,onClose}:Props){
                 </div>
             </div>
         </div>
-        {showSnackBar && <SnackBar text={rejectApproval.isError? rejectApproval.error.message : 'Заявка успешно отклонена'} onClose={handleCloseSnackBar}/>}
+        {showSnackBar && <SnackBar text={snackBarText} onClose={handleCloseSnackBar}/>}
         </>
     )
 }

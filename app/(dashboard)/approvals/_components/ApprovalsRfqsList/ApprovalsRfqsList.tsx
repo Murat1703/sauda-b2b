@@ -64,7 +64,7 @@ export default function ApprovalsRfqsList ({rfqs}:Props) {
                                     <span>до {item.responses_until?item.responses_until : 'не указано' }</span>
                                 </div>
                                 <div className={cls.deadLineInfo}>
-                                    <span>Ответственны</span>
+                                    <span>Ответственный</span>
                                     <span>{item.responsible.short_name}</span>
                                 </div>
                             </div>
@@ -94,12 +94,15 @@ export default function ApprovalsRfqsList ({rfqs}:Props) {
                                     <ShowMoreIcon />
                                 </button>
                             </div>
-                            <Button>
+                            <Button >
                                 Согласование
                             </Button>
                         </div>
                     </ApprovalRfqsItem>
                 ))}
+                {rfqs.length == 0 && 
+                <div>Заявки не найдены</div>
+                }
             </ul>
         </div>
 

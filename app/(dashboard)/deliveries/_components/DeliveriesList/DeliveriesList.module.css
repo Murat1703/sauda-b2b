@@ -114,3 +114,31 @@
 .table tbody tr td{
     padding: 0 12px;
 }
+.list{
+    position: absolute;
+    top: 50px;
+    background: var(--bg-white);
+    border-radius: 15px;
+    left: 0;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.list > li{
+    padding: 5px 10px;
+    align-self: stretch;
+    text-align: left;
+}
+.list > li:hover{
+    background: var(--border-low);
+}
+.dateValue{
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    opacity: 0;
+}

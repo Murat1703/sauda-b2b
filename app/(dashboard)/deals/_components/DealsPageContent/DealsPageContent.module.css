@@ -3,5 +3,5 @@
     flex-direction: column;
     align-self: stretch;
     gap: 16px;
-    flex: 1 0 0;
+    height: 100%;
 }

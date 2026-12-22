@@ -6,6 +6,7 @@
     border-radius: 14px;
     background: var(--bg-white);
     position: relative;
+    z-index: 1;
 }
 .filterButton > div{
     width: 16px;

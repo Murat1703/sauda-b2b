@@ -29,6 +29,7 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
         object: RfqsObject | null,
         city: string,
         categories: RfqsCategory[],
+        delivery_mode: string,
         summary_mode: string,
         contact_email: string,
         summary_days: number,

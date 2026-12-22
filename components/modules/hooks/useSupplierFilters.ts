@@ -15,7 +15,7 @@ export function useSupplierFilters() {
     const searchParams = useSearchParams();
 
     const filters: SupplierFilters = {
-        recommended: searchParams.get('recommended') === '1',
+        worked_with: searchParams.get('worked_with') === '1',
 
         category_id: searchParams
             .getAll('category_id')
@@ -66,7 +66,7 @@ export function useSupplierFilters() {
             searchParams.toString()
         );
 
-        params.delete('recommended');
+        params.delete('worked_with');
         params.delete('category_id');
         params.delete('region_id');
         params.delete('page');

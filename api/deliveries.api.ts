@@ -1,11 +1,18 @@
 import { api } from '@/components/shared/api/client';
-import { DeliveriesParams, DeliveriesResponse } from '@/components/modules/types/deliveries.types';
+import { DeliveriesParams, DeliveriesResponse, DeliveriesSumaryResponse, DeliveriesSummaryParams } from '@/components/modules/types/deliveries.types';
 
 export const deliveriesApi = {
 
     async getDeliveries(signal?: AbortSignal, params?:DeliveriesParams) {
         const response = await api.get<DeliveriesResponse>(
             `/procurement/deliveries/`,
+            {signal, params}
+        );
+        return response.data;
+    },
+    async getDeliveriesSummary( params:DeliveriesSummaryParams, signal?: AbortSignal) {
+        const response = await api.get<DeliveriesSumaryResponse>(
+            `/procurement/deliveries/summary`,
             {signal, params}
         );
         return response.data;

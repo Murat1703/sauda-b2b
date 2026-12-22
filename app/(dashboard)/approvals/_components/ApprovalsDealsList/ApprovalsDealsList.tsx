@@ -105,6 +105,7 @@ export default function ApprovalsDealsList ({deals}:Props){
                         </div>
                     </ApprovalsDealsItem>
                 ))}
+                {deals.length == 0 && <div>Сделки не обнаружены</div>}
             </ul>
 
         </div>

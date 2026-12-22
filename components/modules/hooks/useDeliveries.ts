@@ -1,6 +1,6 @@
 import { deliveriesApi } from "@/api/deliveries.api";
 import { useQuery } from "@tanstack/react-query";
-import type { DeliveriesParams  } from "../types/deliveries.types";
+import type { DeliveriesParams, DeliveriesSummaryParams  } from "../types/deliveries.types";
 
 export function useDeliveries ( params?: DeliveriesParams ) {
     const deliveries =  useQuery({
@@ -12,6 +12,18 @@ export function useDeliveries ( params?: DeliveriesParams ) {
         staleTime: 30_000,
     });
     return {deliveries}
+}
+
+export function useDeliveriesSummary (params: DeliveriesSummaryParams) {
+    const deliveriesSummary =  useQuery({
+        queryKey: ['deliveries', 'summary', params],
+
+        queryFn: ({ signal }) =>
+            deliveriesApi.getDeliveriesSummary( params, signal),
+
+        staleTime: 30_000,
+    });
+    return {deliveriesSummary}
 }
 
 // export function useDealItem(id: number | null = null){

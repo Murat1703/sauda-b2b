@@ -53,6 +53,7 @@ export default function SupplierPageContent(){
     per_page: perPage,
     filters: {
       ...filters,
+      worked_with: filters.worked_with ? 1 : undefined
     }
   });
   
@@ -110,8 +111,8 @@ export default function SupplierPageContent(){
 
     const handleSwitcherClick = () => {
       setFilter(
-          'recommended',
-          !filters.recommended
+          'worked_with',
+          !filters.worked_with
       );
       setPage(1);
     }
@@ -153,21 +154,8 @@ export default function SupplierPageContent(){
               value={activeTab}
               onChange={setActiveTab}
           />
-          <FiltersList>
+          <FiltersList className={data?.data.length == 0 ? cls.disabled: ''}>
             <div className={cls.filtersButtons}>
-              <FilterButton
-                active={filters.recommended}
-                onClick={() =>
-                    setFilter(
-                        'recommended',
-                        !filters.recommended
-                    )
-                }
-
-              >
-                <RecommendedIcon />
-                <span>Рекомендуемые</span>
-              </FilterButton>
               <FilterButton onClick={handleGetCategories}>
                 <span>Категории</span>
                 <div>
@@ -187,7 +175,7 @@ export default function SupplierPageContent(){
                 </div>
               </FilterButton>
               <div className={cls.recommendedBtn}>
-                <Switcher onClick={handleSwitcherClick} active={filters.recommended} />
+                <Switcher onClick={handleSwitcherClick} active={filters.worked_with} />
                 <span>С кем уже работали</span>
               </div>
             </div>

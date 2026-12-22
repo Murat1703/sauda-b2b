@@ -38,7 +38,7 @@ export default function SupplierItem({item}: suppplierItemProps){
     return(
         <>
         <div className={cls.supplierItem}>
-            <div className={cls.supplierInfo}>
+            <div className={cls.supplierInfo} onClick={()=>handleToOpenDrawer(item.id)}>
                 <div className={cls.supplierInfoTitle}>
                     <div className={cls.supplierInfoLogo}>
                         <Image 

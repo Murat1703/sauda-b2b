@@ -47,11 +47,11 @@ export default function RfqsDrawerInfo({rfq}:Props){
                                 </li>
                                 <li>
                                     <span>Объект</span>
-                                    <span>{rfq.object.name}</span>
+                                    <span>{rfq.object?.display_name}</span>
                                 </li>
                                 <li>
                                     <span>Уточнение</span>
-                                    <span>{rfq.object.address}</span>
+                                    <span>{rfq.object?.address}</span>
                                 </li>
                                 <li>
                                     <span>Заявку создал</span>

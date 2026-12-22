@@ -53,6 +53,13 @@ export const rfqsApi = {
         );
         return response.data;
     },
+    async submitRfqs(body: RfqsDraft, id:number, signal?: AbortSignal){
+        const response = await api.post<RfqItemComparisonResponse>(
+            `/procurement/rfqs/${id}/submit`,
+            body, {signal}
+        );
+        return response.data;
+    },
     async editRfqs(body: Partial<RfqsDraft>, id:number, signal?: AbortSignal, ){
         const response = await api.patch(
             `/procurement/rfqs/${id}`,

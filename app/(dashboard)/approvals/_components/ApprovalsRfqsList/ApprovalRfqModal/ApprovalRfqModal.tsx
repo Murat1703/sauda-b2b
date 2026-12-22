@@ -31,9 +31,10 @@ export default function ApprovalRfqModal({rfq,onClose}: ApprovalRfqModalProps){
     const[isReject, setIsReject] = useState(false)
     const[isApproval, setIsApproval] = useState(false)
 
-    if (!rfqItem?.rfq) return
     if (isLoading) return <span>Загрузка...</span>
     if (isError) return <span>{error.message}</span>
+    if (!rfqItem?.rfq) return
+
 
     const handleRejectShowModal = () =>{
         setIsReject(true)
@@ -81,16 +82,18 @@ export default function ApprovalRfqModal({rfq,onClose}: ApprovalRfqModalProps){
         </div>
         {isReject && 
         <ApprovalRfqModalReject
-            id = {rfq.id}
+            id = {rfq.approval.id}
             onClose={handleRejectCloseModal}
             number = {rfq.number}
         />}
-        {isApproval && 
+        {isApproval &&( 
         <ApprovalModalApprove
-            id={rfq.id}
+            id={rfq.approval.id}
             onClose={handleApprovalCloseModal}
             rfq_number = {rfq.number}
-        />}
+        />
+
+        )}
         </>
     )
 }

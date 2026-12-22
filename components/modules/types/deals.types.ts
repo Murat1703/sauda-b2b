@@ -17,17 +17,27 @@ export type DealsListParams = {
     tab?: DealTabFilter,
     per_page?: number,
     page?: number,
-    sort?:string,
-    status?: [],
-    supplier_id?: [],
-    buyer_id?: [],
-    object_id?: [],
-    city? : [],
+    sort:string,
+    status: string[],
+    supplier_id?: number[],
+    buyer_id?: number[],
+    object_id?: number[],
+    city? : string[],
     created_from?: string,
     created_to?:string,
     q?: string
 }
-
+export type DealsListFilters = {
+    sort:string,
+    status: string[],
+    supplier_id: number[],
+    buyer_id?: number[],
+    object_id?: number[],
+    city? : string[],
+    created_from?: string | null,
+    created_to?:string | null,
+    q?: string | null
+}
 export type DealListItem = {
     id:number,
     number: string,
@@ -65,7 +75,6 @@ type DealPayments = {
     done: number,
     total: number
 }
-
 export type DealListTabs = {
     all: number,
     mine: number,

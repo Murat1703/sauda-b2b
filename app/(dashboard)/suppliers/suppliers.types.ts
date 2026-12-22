@@ -8,7 +8,7 @@ export type GetSuppliersParams = {
     last_page?: number;
     total?: number;
     current_page?: number;
-    filters?: SupplierFilters;
+    filters?: SupplierApiFilters;
     signal?: AbortSignal;
 };
 
@@ -104,11 +104,18 @@ export type SuppliersResponse = {
 };
 
 export type SupplierFilters = {
-    recommended: boolean;
+    worked_with: boolean;
     category_id: number[] | null;
     region_id: number[] | null;
     search_by: string | null;
     q: string | null;
+};
+
+export type SupplierApiFilters = Omit<
+    SupplierFilters,
+    'worked_with'
+> & {
+    worked_with?: 0 | 1;
 };
 
 export type SuppliersInvite = {

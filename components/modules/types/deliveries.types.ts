@@ -8,12 +8,34 @@ export type DeliveriesResponse = {
     total: number,
     tabs: DeliveriesTabItem
 }
+export type DeliveriesSumaryResponse = {
+    summary: DeliveriesSummary
+}
+export type DeliveriesSummary = {
+    date: string,
+    in_transit: number,
+    planned: number,
+    on_acceptance: number,
+    accepted: number,
+    discrepancies: number
+}
+export type DeliveriesSummaryParams = {
+    date: string
+}
+
+export type DeliveryFilters = {
+    status: string[] ,
+    object_id: number[] ,
+    date_from: string | null,
+    date_to: string | null,
+    q: string | null
+}
 
 export type DeliveriesParams = {
     tab?: string,
     per_page?: number,
     page?: number,
-    status?: [],
+    status?: string[],
     object_id?: [],
     deal_id?: number,
     date_from?: string,

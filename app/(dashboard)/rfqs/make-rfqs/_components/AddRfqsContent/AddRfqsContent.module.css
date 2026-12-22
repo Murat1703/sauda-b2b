@@ -28,7 +28,8 @@
 .left > h2{
     font-weight: 700;
 }
-.buttons > button{
+.buttons > button,
+.buttons >a{
     display: flex;
     padding: 9px 16px;
     align-items: center;

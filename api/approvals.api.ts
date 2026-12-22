@@ -25,9 +25,9 @@ export const approvalsApi = {
         );
         return response.data;
     },
-    async approve(approvalId: number) {
+    async approve(id: number) {
         const response = await api.post(
-            `/procurement/approvals/${approvalId}/approve`,
+            `/procurement/approvals/${id}/approve`,
         );
         return response.data;
     },

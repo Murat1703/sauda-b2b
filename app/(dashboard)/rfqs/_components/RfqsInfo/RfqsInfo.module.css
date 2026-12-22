@@ -149,3 +149,17 @@
     box-shadow: 0 0 2px #0000001f, 0 0 96px #00000029;
 
 }
+.dateInputWrapper{
+    position: relative;
+    cursor: pointer;
+}
+.dateInputWrapper > input{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+.opacityFilters{
+    pointer-events: none;
+    opacity: .5!important;
+}

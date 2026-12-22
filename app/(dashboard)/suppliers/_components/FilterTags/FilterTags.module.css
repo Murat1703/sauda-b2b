@@ -6,3 +6,23 @@
     align-self: stretch;
     flex-wrap: wrap;
 }
+.filterTags > button > div{
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+.filterTags > button > div > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.filterTags > button > div > span:nth-child(1){
+    font-weight: 700;
+}
+.filterTags > button{
+    display: flex;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 200px;
+    background: var(--bg-secondary-light, #EDEEEB);
+}

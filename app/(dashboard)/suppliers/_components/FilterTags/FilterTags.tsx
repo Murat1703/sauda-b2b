@@ -1,9 +1,12 @@
-import cls from "./FilterTags.module.scss"
+import cls from "./FilterTags.module.css"
 
-export default function FilterTags(){
+type Props = {
+    children: React.ReactNode
+}
+export default function FilterTags({children}: Props){
     return (
         <div className={cls.filterTags}>
-            FilterTags
+            {children}
         </div>
     )
 }

@@ -126,6 +126,26 @@ export function useCreateRfqs(){
 
 }
 
+export function useSubmitRfq(){
+    const queryClient = useQueryClient();
+
+    const submitRfq = useMutation({
+        mutationKey: ['rfqs', 'submit'],
+
+        mutationFn: ({body, id}: {body: RfqsDraft, id:number}) =>
+            rfqsApi.submitRfqs(body, id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['rfqs']
+            });
+        }
+    });
+
+    return { submitRfq };
+
+}
+
 export function useEditRfq() {
 
     const queryClient = useQueryClient();

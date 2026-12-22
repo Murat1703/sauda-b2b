@@ -41,8 +41,9 @@ export default function EditRfqsContent({ id }: Props) {
         budget: rfq.budget,
 
         payment_mode: rfq.payment_mode,
+        payment_term: rfq.payment_term,
         payment_term_id: rfq.payment_term?.id ?? null,
-
+        delivery_mode: rfq.delivery_mode ?? 'supplier',
         delivery_until: rfq.delivery_until,
         contact_email: rfq.contact_email,
 

@@ -4,6 +4,7 @@ import cls from './SupplierDrawerResponses.module.css'
 import Title from '@/components/shared/ui/Title'
 import { ShowMoreIcon } from '@/components/shared/ui/icons'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
+import Link from 'next/link'
 
 type props = {
     id: number
@@ -43,9 +44,9 @@ export default function SupplierDrawerResponses({id}:props){
                             <div className={cls.listItemStatus}>
                                 <StatusBadge status={item.status}/>
                             </div>
-                            <button>
+                            <Link href={`/rfqs/?id=${item.rfq.id}`}>
                                 <ShowMoreIcon />
-                            </button>
+                            </Link>
                         </li>
                     ))}
                 </ul>
@@ -75,9 +76,9 @@ export default function SupplierDrawerResponses({id}:props){
                             <div className={cls.listItemStatus}>
                                 <StatusBadge status={item.status}/>
                             </div>
-                            <button>
+                            <Link href={`/rfqs/?id=${item.rfq.id}`}>
                                 <ShowMoreIcon />
-                            </button>
+                            </Link>
                         </li>
                     ))}
                 </ul>

@@ -4,7 +4,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: calc(100dvh - 64px);
+    height: 100dvh;
     background: var(--overlay-medium);
     display: flex;
     flex-direction: column;

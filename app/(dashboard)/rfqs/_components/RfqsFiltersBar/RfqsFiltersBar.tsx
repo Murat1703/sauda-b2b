@@ -4,6 +4,7 @@ import { RfqsFilters } from '@/components/modules/types/rfqs.types';
 import { useObjects } from '@/components/modules/hooks/useObjects';
 import { useCategories } from '@/components/modules/hooks/useCategories';
 import { findCategoryById } from '@/components/shared/lib/categories/findCategoryById';
+import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate';
 
 type Props = {
     filters: RfqsFilters,
@@ -38,11 +39,49 @@ export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
             filters.category_id.filter(id => id !== catId)
         );
     }
+    const handleRemoveCreatedFrom = () =>{
+        setFilter(
+            'created_from',
+            ''
+        );
+    }
+    const handleRemoveCreatedTo = () =>{
+        setFilter(
+            'created_to',
+            ''
+        );
+    }
+    const handleRemoveSort = () =>{
+        setFilter(
+            'sort',
+            ''
+        );
+    }
 
     console.log(categories.data?.categories)
 
     return(
         <div className={cls.filtersBar}>
+            {filters.sort && (
+                <div className={cls.filterItem} >
+                    <div>
+                        <span>Сортировать по:</span>
+                        <span>
+                            {filters.sort == 'deadline' && 'Срокам сдачи'}
+                            {filters.sort == 'newest' && 'Сначала новые'}
+                            {filters.sort == 'oldest' && 'Сначала старые'}
+                        </span>
+                    </div>
+
+
+                    <button
+                        type="button"
+                        onClick={handleRemoveSort}
+                    >
+                        <RemoveIcon />
+                    </button>
+                </div>
+            )}
             {filters.status.map(status => (
                 <div className={cls.filterItem} key={status}>
                     <div>
@@ -108,6 +147,40 @@ export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
                     </button>
                 </div>
             ))}
+            {filters.created_to && (
+                <div className={cls.filterItem} >
+                    <div>
+                        <span>Дата создания:</span>
+                        <span>
+                            {formatUniversalDate(filters.created_to)}
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={handleRemoveCreatedTo}
+                    >
+                        <RemoveIcon />
+                    </button>
+                </div>
+            )}
+            {filters.created_from && (
+                <div className={cls.filterItem} >
+                    <div>
+                        <span>Дата создания:</span>
+                        <span>
+                            {formatUniversalDate(filters.created_from)}
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={handleRemoveCreatedFrom}
+                    >
+                        <RemoveIcon />
+                    </button>
+                </div>
+            )}
             <button className={cls.resetBtn} onClick={onReset}>
                 <span>Сбросить</span>
             </button>
