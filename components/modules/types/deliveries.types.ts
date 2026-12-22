@@ -30,7 +30,6 @@ export type DeliveryFilters = {
     date_to: string | null,
     q: string | null
 }
-
 export type DeliveriesParams = {
     tab?: string,
     per_page?: number,
@@ -49,8 +48,10 @@ type DeliveriesTabItem = {
     active: number,
     archived: number
 }
-
-type DeliveryItem ={
+export type DeliveryItemRes = {
+    delivery: DeliveryItem
+}
+export type DeliveryItem ={
     id:number,
     number: string,
     type: RfqsStatus,
@@ -61,12 +62,29 @@ type DeliveryItem ={
     actual_at: string | null,
     is_overdue: boolean,
     items_count: number,
+    confirmed_at: string | null,
     object: DeliveryItemObject,
+    object_note: string,
+    responsible: DeliveryResponsible,
+    receiver: DeliveryReceiver,
     counterparty: DeliveryItemCounterParty,
     deal: DeliveryItemDeal,
     rfq: DeliveryItemDeal,
-    rating: number| null,
+    rating: number | null,
+    rating_comment: string | null,
     actions: []
+}
+type DeliveryResponsible = {
+    avatar_url: string,
+    email: string | null, 
+    full_name: string , 
+    id: number,
+    is_me: boolean,
+    number: string,
+    phone: string, 
+    role: string, 
+    role_label: string,
+    short_name: string
 }
 type DeliveryItemObject = {
     id:number,
@@ -93,4 +111,17 @@ type DeliveryItemCounterParty = {
 type DeliveryItemDeal = {
     id: number, 
     number: string
+}
+type DeliveryReceiver = {
+    avatar_url: string | null,
+    email: string | null,
+    full_name: string, 
+    id: number,
+    is_me: boolean,
+    number: string,
+    phone: string, 
+    role: string, 
+    role_label: string,
+    short_name: string,
+    whatsapp: string
 }

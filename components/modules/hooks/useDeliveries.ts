@@ -26,6 +26,18 @@ export function useDeliveriesSummary (params: DeliveriesSummaryParams) {
     return {deliveriesSummary}
 }
 
+export function useDeliveryItem(id:number){
+    const deliveryItem =  useQuery({
+        queryKey: ['deliveryItem'],
+
+        queryFn: ({ signal }) =>
+            deliveriesApi.getDeliveryItem(id, signal),
+
+        staleTime: 30_000,
+    });
+    return {deliveryItem}
+}
+
 // export function useDealItem(id: number | null = null){
 //     const dealItem = useQuery({
 //         queryKey: ['deal', id],

@@ -17,6 +17,8 @@ import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 import FilterTags from '@/app/(dashboard)/suppliers/_components/FilterTags'
 import { ObjectItem } from '@/components/modules/types/objects.type'
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
+import { useDrawer } from '@/components/modules/hooks/useDrawer'
+import DeliveriesDrawer from '../DeliveriesDrawer'
 
 type tabsListItem = {
     value: string, 
@@ -69,6 +71,24 @@ export default function DeliveriesList({searchString, setSearchString, deliverie
 
     const dateFromRef = useRef<HTMLInputElement>(null)
     const dateToRef = useRef<HTMLInputElement>(null)
+
+   const drawer = useDrawer();
+
+    const handleOpenDrawer = (id:number)=>{
+        drawer.open(id)
+    }
+
+    const handleCloseDrawer = ()=>{
+        drawer.close()
+    }
+
+    const handleOpenDrawerTab = (
+        id: number,
+    ) => {
+        drawer.open(id);
+    };
+
+
     const groupedDeliveries = groupByDate(
         deliveries,
         item => item.planned_date
@@ -88,8 +108,6 @@ export default function DeliveriesList({searchString, setSearchString, deliverie
     || (Boolean(filters.date_from) ||
     Boolean(filters.date_to))
 
-    console.log(hasFilter)
-
     const handleShowObjectsList = () => setShowObjectsList(true)
 
     const handleShowDateFromPickUp = () =>{
@@ -101,6 +119,7 @@ export default function DeliveriesList({searchString, setSearchString, deliverie
     }
 
     return(
+        <>
         <div className={cls.deliveriesList}>
             <Tabs 
                 items={tabsList}
@@ -219,7 +238,7 @@ export default function DeliveriesList({searchString, setSearchString, deliverie
                             {formatGroupDate(deliveryItem.date)}
                         </Title>
                         {deliveryItem.items.map((item, idx)=>(
-                            <div key={idx}>
+                            <div key={idx} onClick={()=>handleOpenDrawer(item.id)}>
                                 <table className={cls.table}>
                                     <thead>
                                         <tr>
@@ -258,5 +277,9 @@ export default function DeliveriesList({searchString, setSearchString, deliverie
             </div>
 
         </div>
+        {drawer.id && (
+        <DeliveriesDrawer id={drawer.id} onClose={handleCloseDrawer}/>)
+        }
+        </>
     )
 }

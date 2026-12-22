@@ -1,5 +1,6 @@
 import { api } from '@/components/shared/api/client';
-import { DeliveriesParams, DeliveriesResponse, DeliveriesSumaryResponse, DeliveriesSummaryParams } from '@/components/modules/types/deliveries.types';
+import { DeliveriesParams, DeliveriesResponse, DeliveriesSumaryResponse, DeliveriesSummaryParams, DeliveryItemRes } from '@/components/modules/types/deliveries.types';
+import { DeliveryItem, DeliveryItemResponse } from '@/components/modules/types/dashboard.buyer.types';
 
 export const deliveriesApi = {
 
@@ -14,6 +15,13 @@ export const deliveriesApi = {
         const response = await api.get<DeliveriesSumaryResponse>(
             `/procurement/deliveries/summary`,
             {signal, params}
+        );
+        return response.data;
+    },
+    async getDeliveryItem( id:number, signal?: AbortSignal) {
+        const response = await api.get<DeliveryItemRes>(
+            `/procurement/deliveries/${id}`,
+            {signal}
         );
         return response.data;
     },

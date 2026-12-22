@@ -16,4 +16,5 @@
     width: 840px;
     height: 100%;
     align-self: stretch;
+    flex-direction: column;
 }

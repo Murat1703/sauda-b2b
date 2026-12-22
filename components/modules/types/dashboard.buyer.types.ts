@@ -64,7 +64,9 @@ export type DeliveryCounterparty = {
     city: string;
     rating: number | null;
 };
-
+export type DeliveryItemResponse = {
+    delivery: DeliveryItem
+}
 export type DeliveryItem = {
     id: number;
     number: string;
@@ -77,8 +79,11 @@ export type DeliveryItem = {
     is_overdue: boolean;
     items_count: number;
 
+
     object: DeliveryObject;
     counterparty: DeliveryCounterparty;
+
+    object_note: string,
 
     deal: DashboardReference;
     rfq: DashboardReference;

@@ -71,18 +71,10 @@ export default function DealsPageList(){
     if( suppliers.isError)return <span>{suppliers.error.message}</span>
     if( !suppliers.data)return 
 
-    console.log('suppliers',  suppliers.data?.data)
-
-
-
-
     const tabsList = tabs.map(tab => ({
         ...tab,
         count: deals?.tabs?.[tab.value] ?? 0
     }));
-
-    console.log('deals', deals)
-
 
     if (isLoading) return <span>Загрузка...</span>
     if (isError) return <span>{error.message}</span>
