@@ -28,7 +28,7 @@ export function useDeliveriesSummary (params: DeliveriesSummaryParams) {
 
 export function useDeliveryItem(id:number){
     const deliveryItem =  useQuery({
-        queryKey: ['deliveryItem'],
+        queryKey: ['deliveryItem', 'detail', id],
 
         queryFn: ({ signal }) =>
             deliveriesApi.getDeliveryItem(id, signal),

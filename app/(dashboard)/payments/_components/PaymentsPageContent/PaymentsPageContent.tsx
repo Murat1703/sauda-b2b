@@ -3,64 +3,94 @@ import Title from '@/components/shared/ui/Title'
 import cls from './PaymentsPageContent.module.css'
 import FiltersList from '@/app/(dashboard)/suppliers/_components/SupplierItem/_components/FiltersList'
 import FilterButton from '@/components/shared/ui/FilterButton'
-import { CalendarIcon, ChevronDropDownIcon, ChevronRightIcon, FilterNewIcon } from '@/components/shared/ui/icons'
-import { usePayments } from '@/components/modules/hooks/usePayments'
+import { CalendarIcon, ChevronDropDownIcon, ChevronRightIcon, CloseCircleIcon, FilterNewIcon } from '@/components/shared/ui/icons'
+import { usePaymensSummary, usePayments } from '@/components/modules/hooks/usePayments'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import PaymentsPageList from '../PaymentsPageList'
 import Pagination from '@/components/shared/ui/Pagination'
-import { useState, useEffect } from 'react'
-import {
-    useRouter,
-    usePathname,
-    useSearchParams
-} from 'next/navigation';
+import { useRef, useState } from 'react'
+import { usePaymentFilters } from '@/components/modules/hooks/usePaymentFilters'
+import { paymentStatuses } from '@/components/shared/lib/variables'
+import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
+import FilterTags from '@/app/(dashboard)/suppliers/_components/FilterTags'
+import { stat } from 'fs'
+
+
 export default function PaymentsPageContent(){
 
-    const searchParams = useSearchParams();
-    const router = useRouter();
-    const pathname = usePathname();
+    const {paymentsSummary} = usePaymensSummary(); 
+    const statusesListRef = useRef<HTMLUListElement>(null)
 
-    const [page, setPage] = useState(Number(searchParams.get('page')) || 1);
-    const [perPage, setPerPage] = useState(Number(searchParams.get('per_page')) || 10);
-    const [statusArr, setStatusArr] = useState<string[]>(searchParams.getAll('status'));
-    
-    useEffect(() => {
-        const params = new URLSearchParams(searchParams.toString());
 
-        params.set('page', String(page));
-        params.set('per_page', String(perPage));
-
-        params.delete('status');
-
-        statusArr.forEach(status => {
-            params.append('status', status);
-        });
-        
-        const query = params.toString();
-
-        if (query !== searchParams.toString()) {
-            router.replace(`${pathname}?${query}`, {
-                scroll: false
-            });
-        }
-
-    }, [page, perPage, statusArr, pathname, router, searchParams]);
-
+    const {filters, setFilter, resetFilters} = usePaymentFilters()
+    const [showStatus, setShowStatus] = useState(false)
+    useClickOutside(statusesListRef, ()=>setShowStatus(false))
 
     const {payments} = usePayments({
-        per_page: perPage,
-        page: page,
-        status: statusArr,
+        per_page: filters.per_page,
+        page: filters.page,
+        status: filters.status,
+        sort: filters.sort 
     });
+    console.log('payment filters', filters)
+
+    if (paymentsSummary.isError) return <span>{paymentsSummary.error.message}</span>
+    if (paymentsSummary.isLoading) return <span>Загрузка...</span>
+    if (!paymentsSummary.data) return
 
     if (payments.isError) return <span>{payments.error.message}</span>
     if (payments.isLoading) return <span>Загрузка...</span>
     if (!payments.data) return
 
     const handlePerPageChange = (value: number) => {
-        setPerPage(value);
-        setPage(1);
+        setFilter('per_page', value)
     };
+
+    const sort = filters.sort || 'newest';
+
+    const handleSort = () => {
+        setFilter(
+            'sort',
+            sort === 'newest' ? 'oldest' : 'newest'
+        );
+    };
+
+    const handleShowStatusesList = () =>{
+        setShowStatus(true)
+    }
+
+    const handleSetStatus = (status: string) => {
+        const statuses = filters.status ?? [];
+
+        const nextStatuses = statuses.includes(status)
+            ? statuses.filter(item => item !== status)
+            : [...statuses, status];
+
+        setFilter('status', nextStatuses);
+    };
+
+    const handleResetSort = () => {
+        setFilter('sort', '')        
+    }
+
+    const handleRemoveStatus = (value:string) => {
+        setFilter(
+            'status',
+            (filters.status?? []).filter(item => item !== value)
+        );
+    };
+
+
+const hasFilters =
+    Boolean(filters.sort) ||
+    (filters.status?.length ?? 0) > 0 ||
+    Boolean(filters.issued_from) ||
+    Boolean(filters.issued_to) ||
+    Boolean(filters.paid_at) ||
+    Boolean(filters.q);
+
+
+    console.log(payments.data)
 
     return(
         <div className={cls.paymentsPage}>
@@ -77,7 +107,7 @@ export default function PaymentsPageContent(){
                                     <span>Текущая</span>
                                     <span>Общая сумма на текущий день</span>
                                 </div>
-                                <span>{formatNumber(payments.data.summary.current)} ₸</span>
+                                <span>{formatNumber(paymentsSummary.data.summary.current)} ₸</span>
                             </div>
                         </button>
                         <button 
@@ -88,7 +118,7 @@ export default function PaymentsPageContent(){
                                     <span>Выставленная</span>
                                     <span>Cумма по выставленным документам</span>
                                 </div>
-                                <span>{formatNumber(payments.data.summary.issued)} ₸</span>
+                                <span>{formatNumber(paymentsSummary.data.summary.issued)} ₸</span>
                             </div>
                             <div>
                                 <ChevronRightIcon />
@@ -100,7 +130,7 @@ export default function PaymentsPageContent(){
                                     <span>Просроченная</span>
                                     <span>С истекшим сроком оплаты</span>
                                 </div>
-                                <span className={cls.overduePayment}>{formatNumber(payments.data.summary.overdue)} ₸</span>
+                                <span className={cls.overduePayment}>{formatNumber(paymentsSummary.data.summary.overdue)} ₸</span>
 
                             </div>
                             <div>
@@ -112,13 +142,22 @@ export default function PaymentsPageContent(){
                 <div>
                     <FiltersList>
                         <div className={cls.left}>
-                            <FilterButton>
+                            <FilterButton onClick={()=>handleSort(sort)}>
                                 <FilterNewIcon/>
-                                <span>Сначала новые</span>
+                                <span>{filters.sort == 'newest'? 'Сначала новые':'Сначала старые'}</span>
                             </FilterButton>
-                            <FilterButton>
+                            <FilterButton onClick={handleShowStatusesList}>
                                 <span>Статусы</span>
                                 <ChevronDropDownIcon />
+                                {showStatus && 
+                                <ul className={cls.dropdown} ref={statusesListRef}>
+                                    {paymentStatuses.map((status,index)=>(
+                                        <li key={index} onClick={()=>handleSetStatus(status.value)}>
+                                            {status.label}
+                                        </li>
+                                    ))}
+                                </ul>
+                                }
                             </FilterButton>
                             <FilterButton>
                                 <span>Выставлено</span>
@@ -132,14 +171,41 @@ export default function PaymentsPageContent(){
                         <div></div>
                     </FiltersList>
                 </div>
+                {hasFilters && 
+                <FilterTags>
+                    {filters.sort && 
+                    <button onClick={handleResetSort}>
+                        <div>
+                            <span>Сортировка:</span>
+                            <span>{filters.sort == 'newest'? 'Сначала новые':'Сначала старые'}</span>
+                        </div>
+                        <CloseCircleIcon />
+                    </button>
+                    }
+                    {(filters.status?.length !== 0) && 
+                        filters.status?.map((status, index)=>(
+                            <button key={index} onClick={()=>handleRemoveStatus(status)}>
+                                <div>
+                                    <span>Статус:</span>
+                                    <span>
+                                        {paymentStatuses.find(item => item.value == status)?.label}
+                                    </span>
+                                </div>
+                                <CloseCircleIcon />
+                            </button>
+                        ))
+                    }
+                    <button onClick={resetFilters}>Очистить</button>
+                </FilterTags>
+                }
                 <div className={cls.list}>
                     <PaymentsPageList payments={payments.data?.data}/>
                 </div>
                 <Pagination 
-                    currentPage={page}
-                    lastPage={payments.data.last_page ?? 1}
-                    perPage={perPage}
-                    onPageChange={setPage}
+                    currentPage={filters.page}
+                    perPage={filters.per_page}
+                    lastPage={payments.data.last_page}
+                    onPageChange={(page) => setFilter('page', page)}
                     onPerPageChange={handlePerPageChange}
                 />
             </div>

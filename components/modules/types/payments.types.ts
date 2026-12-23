@@ -9,6 +9,9 @@ import { RfqsStatus } from "./rfqs.types"
     summary: PaymentsSummary
  }
 
+ export type PaymentSummaryResponse = {
+   summary: PaymentsSummary
+ }
  export type PaymentsParams = {
     per_page?: number,
     page?: number,
@@ -17,6 +20,18 @@ import { RfqsStatus } from "./rfqs.types"
     invoice_issued_at?: string,
     paid_at?: string,
     q?: string
+ }
+
+ export type PaymentFilters = {
+   page: number,
+   per_page: number,
+   sort?: string,
+   status?: string[],
+   issued_from?: string,
+   issued_to?: string,
+   invoice_issued_at?: string,
+   paid_at?: string,
+   q?: string
  }
  export type GetPaymentItemResponse = {
    payment: PaymentResponse

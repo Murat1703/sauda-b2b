@@ -1,3 +1,4 @@
+import { Unit } from "./responses.types"
 import { RfqsStatus } from "./rfqs.types"
 
 export type DeliveriesResponse = {
@@ -57,11 +58,15 @@ export type DeliveryItem ={
     type: RfqsStatus,
     status: RfqsStatus,
     planned_date: string,
+    documents: DeliveryDocument[],
     time_from: string,
+    comment: string | null,
     time_to: string,
     actual_at: string | null,
     is_overdue: boolean,
+    items: DeliveryTableItem[],
     items_count: number,
+    photos: string[],
     confirmed_at: string | null,
     object: DeliveryItemObject,
     object_note: string,
@@ -73,6 +78,28 @@ export type DeliveryItem ={
     rating: number | null,
     rating_comment: string | null,
     actions: []
+}
+type DeliveryDocument = {
+    collection: string,
+    created_at: string,
+    id: string,
+    mime: string,
+    name: string,
+    size: number,
+    url: string
+}
+type DeliveryTableItem = {
+    analog_name: string,
+    brand: string | null,
+    deal_item_id: number,
+    id: number, 
+    is_short: boolean,
+    model: string,
+    name: string,
+    position: number,
+    quantity_actual: number | null,
+    quantity_planned: number,
+    unit: Unit
 }
 type DeliveryResponsible = {
     avatar_url: string,

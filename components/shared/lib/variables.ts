@@ -113,3 +113,35 @@ export const deliveryStatuses = [
         label: 'Расхождения'
     }
 ]
+
+export const paymentStatuses = [
+    {
+        value: 'cancelled',
+        label: "Отменено"
+    },
+    {
+        value: 'paid',
+        label: 'Оплачено'
+    },
+    {
+        value: 'partially_paid',
+        label: 'Частично оплачено'
+    },
+    {
+        value:'planned',
+        label: 'Запланировано'
+    },
+    {
+        value:'on_confirmation"',
+        label: 'На подтверждении'
+    },
+    {
+        value:'sent_to_payment"',
+        label: 'Отправлено на оплату'
+    },
+    {
+        value:'invoice_rejected"',
+        label: 'Счет отклонен'
+    }
+
+]

@@ -277,8 +277,8 @@ export default function DeliveriesList({searchString, setSearchString, deliverie
             </div>
 
         </div>
-        {drawer.id && (
-        <DeliveriesDrawer id={drawer.id} onClose={handleCloseDrawer}/>)
+        {drawer.id!==null && (
+        <DeliveriesDrawer key={drawer.id} id={drawer.id} onClose={handleCloseDrawer}/>)
         }
         </>
     )

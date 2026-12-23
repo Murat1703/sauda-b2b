@@ -100,3 +100,26 @@
 .list > table{
     width: 100%;
 }
+.dropdown{
+    position: absolute;
+    align-self: stretch;
+    border-radius: 15px;
+    top: 50px;
+    left: 0;
+    background: var(--bg-white);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+    font-size: 14px;
+    line-height: 16px;
+    overflow: hidden;
+}
+.dropdown > li{
+    padding: 5px 10px;
+    align-self: stretch;
+    cursor: pointer;
+}
+.dropdown > li:hover{
+    background: var(--border-low);
+}

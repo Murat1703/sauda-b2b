@@ -42,7 +42,14 @@ export default function Pagination({
                 {showOptions == true && 
                 <ul className={cls.optionsList}>
                     {perPageOptions.map(option => (
-                        <li key={option} value={option} onClick={(e)=>{e.stopPropagation();onPerPageChange(Number(option)); handleCloseOptions()}}>
+                        <li 
+                            key={option} 
+                            value={option} 
+                            onClick={(e)=>{
+                                e.stopPropagation();
+                                onPerPageChange(Number(option)); handleCloseOptions()}
+                            }
+                        >
                             {option}
                         </li>
                     ))}

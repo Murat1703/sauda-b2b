@@ -145,6 +145,9 @@
 .list > li > span:nth-child(1){
     color: var(--content-secondary);
 }
+.list > li > span:nth-child(2){
+    text-align: right;
+}
 .info > div:nth-child(2){
     display: flex;
     flex-direction: column;
@@ -155,8 +158,10 @@
 }
 .comment{
     display: flex;
+    height: auto!important;
     flex-direction: column;
     gap: 8px;
+    align-items: flex-start!important;
     text-align: left;
     align-items: flex-start;
     align-self: stretch;

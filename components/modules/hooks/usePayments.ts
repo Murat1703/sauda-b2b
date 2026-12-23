@@ -32,6 +32,20 @@ export function usePaymentItem(id:number | null) {
     return {paymentItem}
 }
 
+export function usePaymensSummary(){
+    const paymentsSummary =  useQuery({
+        queryKey: ['payments', 'summary'],
+
+        queryFn: ({ signal }) =>{
+            return paymentsApi.getPaymentSummary( signal)
+
+        },
+
+        staleTime: 30_000,
+    });
+    return {paymentsSummary}
+}
+
 export function useConfirmPayment() {
     const queryClient = useQueryClient();
 

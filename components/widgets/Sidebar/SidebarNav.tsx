@@ -15,8 +15,6 @@ export default function SidebarNav() {
 
     const counter = useCountersStore(state => state.counters);
 
-    console.log(counter)
-
     const navigation = side === 'supplier'
         ? sideBarSupplierNavigation
         : sidebarNavigation;
