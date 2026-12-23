@@ -7,6 +7,17 @@ export type DocumentsResponse = {
     per_page: number,
     total: number
 }
+
+export type DocumentsFilters = {
+    per_page: number, 
+    page: number,
+    sort: string,
+    type: string[],
+    status: string[],
+    supplier_id: number[],
+    created_from: string, 
+    q: string
+}
 export type DocumentsParams = {
     per_page?: number,
     page?: number,

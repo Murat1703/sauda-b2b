@@ -13,13 +13,15 @@ import { usePaymentFilters } from '@/components/modules/hooks/usePaymentFilters'
 import { paymentStatuses } from '@/components/shared/lib/variables'
 import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 import FilterTags from '@/app/(dashboard)/suppliers/_components/FilterTags'
-import { stat } from 'fs'
+import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
 
 
 export default function PaymentsPageContent(){
 
     const {paymentsSummary} = usePaymensSummary(); 
     const statusesListRef = useRef<HTMLUListElement>(null)
+    const issuedFromDate = useRef<HTMLInputElement>(null)
+    const issuedToDate = useRef<HTMLInputElement>(null)
 
 
     const {filters, setFilter, resetFilters} = usePaymentFilters()
@@ -30,7 +32,9 @@ export default function PaymentsPageContent(){
         per_page: filters.per_page,
         page: filters.page,
         status: filters.status,
-        sort: filters.sort 
+        sort: filters.sort ,
+        issued_from: filters.issued_from,
+        issued_to: filters.issued_to
     });
     console.log('payment filters', filters)
 
@@ -80,6 +84,22 @@ export default function PaymentsPageContent(){
         );
     };
 
+    const handleShowIssuedFromDate = () =>{
+        issuedFromDate.current?.showPicker();
+    }
+
+    const handleResetIssuedFrom =() =>{
+        setFilter('issued_from', '')
+    }
+
+    const handleShowIssuedToDate = () =>{
+        issuedToDate.current?.showPicker();
+    }
+
+    const handleResetIssuedTo =() =>{
+        setFilter('issued_to', '')
+    }
+
 
 const hasFilters =
     Boolean(filters.sort) ||
@@ -101,7 +121,7 @@ const hasFilters =
                         Задолженность
                     </Title>
                     <div className={cls.countsList}>
-                        <button onClick={()=>setStatusArr([])}>
+                        <button onClick={()=>setFilter('status', [])}>
                             <div>
                                 <div>
                                     <span>Текущая</span>
@@ -111,7 +131,7 @@ const hasFilters =
                             </div>
                         </button>
                         <button 
-                            onClick={()=>setStatusArr(prev=>[...prev, 'planned', 'partially_paid'])}
+                            onClick={()=>setFilter('status', ['planned', 'on_confirmation'])}
                         >
                             <div>
                                 <div>
@@ -124,8 +144,8 @@ const hasFilters =
                                 <ChevronRightIcon />
                             </div>
                         </button>
-                        <button>
-                            <div onClick={()=>setStatusArr(prev=>[...prev, 'invoice_rejected'])}>
+                        <button onClick={()=>setFilter('status', ['invoice_rejected'])}>
+                            <div >
                                 <div>
                                     <span>Просроченная</span>
                                     <span>С истекшим сроком оплаты</span>
@@ -142,7 +162,7 @@ const hasFilters =
                 <div>
                     <FiltersList>
                         <div className={cls.left}>
-                            <FilterButton onClick={()=>handleSort(sort)}>
+                            <FilterButton onClick={()=>handleSort()}>
                                 <FilterNewIcon/>
                                 <span>{filters.sort == 'newest'? 'Сначала новые':'Сначала старые'}</span>
                             </FilterButton>
@@ -152,20 +172,32 @@ const hasFilters =
                                 {showStatus && 
                                 <ul className={cls.dropdown} ref={statusesListRef}>
                                     {paymentStatuses.map((status,index)=>(
-                                        <li key={index} onClick={()=>handleSetStatus(status.value)}>
+                                        <li key={index} onClick={(e)=>{e.stopPropagation(); handleSetStatus(status.value); setShowStatus(false)}}>
                                             {status.label}
                                         </li>
                                     ))}
                                 </ul>
                                 }
                             </FilterButton>
-                            <FilterButton>
-                                <span>Выставлено</span>
+                            <FilterButton onClick={handleShowIssuedFromDate}>
+                                <span>{filters.issued_from ?? 'Выставлено'} </span>
                                 <CalendarIcon />
+                                <input 
+                                    type="date" 
+                                    className={cls.date} 
+                                    ref={issuedFromDate} 
+                                    value={filters.issued_from ?? ''} onChange={(e)=>setFilter('issued_from', e.target.value)}
+                                />
                             </FilterButton>
-                            <FilterButton>
-                                <span>Оплачено</span>
+                            <FilterButton onClick={handleShowIssuedToDate}>
+                                <span>{filters.issued_to ?? 'Оплачено'}</span>
                                 <CalendarIcon />
+                                <input 
+                                    type="date" 
+                                    className={cls.date} 
+                                    ref={issuedToDate} 
+                                    value={filters.issued_to ?? ''} onChange={(e)=>setFilter('issued_to', e.target.value)}
+                                />
                             </FilterButton>
                         </div>
                         <div></div>
@@ -194,6 +226,24 @@ const hasFilters =
                                 <CloseCircleIcon />
                             </button>
                         ))
+                    }
+                    {filters.issued_from && 
+                    <button onClick={handleResetIssuedFrom}>
+                        <div>
+                            <span>Дата выставления счета:</span>
+                            <span>{formatUniversalDate(filters.issued_from)}</span>
+                        </div>
+                        <CloseCircleIcon />
+                    </button>
+                    }
+                    {filters.issued_to && 
+                    <button onClick={handleResetIssuedTo}>
+                        <div>
+                            <span>Дата выставления счета:</span>
+                            <span>{formatUniversalDate(filters.issued_to)}</span>
+                        </div>
+                        <CloseCircleIcon />
+                    </button>
                     }
                     <button onClick={resetFilters}>Очистить</button>
                 </FilterTags>

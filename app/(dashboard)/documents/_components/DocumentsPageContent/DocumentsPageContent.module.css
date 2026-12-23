@@ -39,3 +39,31 @@
 .filtersRight > input{
     flex: 1 0 0;
 }
+.dropDown{
+    left: 0;
+    width: 100%;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    top: 50px;
+    background: var(--bg-white);
+    border-radius: 15px;
+    overflow-x: hidden;
+}
+.dropDown > li{
+    padding: 5px 10px;
+    text-align: left;
+    display: flex;
+    align-self: stretch;
+}
+.dropDown > li:hover{
+    background: var(--border-low);
+}
+.inputDate{
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}

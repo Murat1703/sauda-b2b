@@ -33,7 +33,7 @@ export default function PaymentsPageList({payments}: Props){
             </thead>
             <tbody>
                 {payments.map((item)=>(
-                    <tr key={item.id}>
+                    <tr key={item.id} onClick={()=>drawer.open(item.id)}>
                         <td>
                             <div className={cls.info}>
                                 <span>{item.number}</span>

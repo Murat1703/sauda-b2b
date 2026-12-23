@@ -1,5 +1,5 @@
 import { documentsApi } from "@/api/documents.api";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { DocumentsParams } from "../types/documents.types";
 
 export function useDocuments ( params?: DocumentsParams  ) {
@@ -8,6 +8,8 @@ export function useDocuments ( params?: DocumentsParams  ) {
 
         queryFn: ({ signal }) =>
             documentsApi.getDocuments(signal, params),
+
+        placeholderData: keepPreviousData,
 
         staleTime: 30_000,
     });

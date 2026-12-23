@@ -2,6 +2,7 @@ import cls from './DocumentsList.module.css'
 import type { DocumentsItem } from '@/components/modules/types/documents.types'
 import { formatDateTime } from '@/components/shared/lib/date/formatDateTime'
 import { DownloadIcon, ShowMoreIcon, ViewIcon } from '@/components/shared/ui/icons'
+import Link from 'next/link'
 
 type Props = {
     docs: DocumentsItem[]
@@ -30,7 +31,6 @@ export default function DocumentsList({docs}:Props){
                             Сделка
                         </th>
                         <th>
-                            Сделка
                         </th>
                     </tr>
                 </thead>
@@ -44,7 +44,7 @@ export default function DocumentsList({docs}:Props){
                             <td>{document.deal.number}</td>
                             <td>
                                 <div className={cls.actionButtons}>
-                                    <button>
+                                    <button >
                                         <ViewIcon/>
                                     </button>
                                     <button>

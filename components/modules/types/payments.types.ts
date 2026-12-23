@@ -5,6 +5,8 @@ import { RfqsStatus } from "./rfqs.types"
     current_page:number,
     last_page: number,
     per_page: number,
+    issued_from?: string,
+    issued_to?: string,
     total: number,
     summary: PaymentsSummary
  }
@@ -17,7 +19,8 @@ import { RfqsStatus } from "./rfqs.types"
     page?: number,
     sort?: string,
     status?: string[],
-    invoice_issued_at?: string,
+    issued_from?: string,
+    issued_to?: string,
     paid_at?: string,
     q?: string
  }

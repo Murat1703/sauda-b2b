@@ -21,6 +21,9 @@
 .table tbody tr td:nth-child(7){
     text-align: right;
 }
+.table tbody tr{
+    cursor: pointer;
+}
 .table tbody tr td:nth-child(7) span{
     margin-left: auto;
 }
