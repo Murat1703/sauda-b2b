@@ -117,7 +117,7 @@ export default function MembersPageModal({id,onClose}:Props){
         id: number
     ) => {
         e.stopPropagation();
-
+        
         setMemberForm(prev => ({
             ...prev,
             objects: prev.objects.includes(id)
