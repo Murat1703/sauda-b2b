@@ -62,3 +62,14 @@ type ObjectItemMember = {
     avatar_url: string | null,
     is_me: boolean
 }
+
+export type ObjectsFilters = {
+    per_page: number,
+    page: number,
+    sort: string,
+    type: string[],
+    status: string[],
+    created_from: string,
+    q: string,
+    only_mine: boolean,
+}

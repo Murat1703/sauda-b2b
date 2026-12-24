@@ -106,15 +106,13 @@ export default function DocumentsPageContent(){
         setFilter('created_from', date)
     } 
 
-    console.log(documents.data)
 
     const hasFilter =  Boolean(filters.sort) ||
         filters.type.length > 0 ||
         filters.status.length > 0 ||
         filters.supplier_id.length > 0 ||
         Boolean(filters.created_from);
-
-    console.log(hasFilter)
+        
     return(
         <div className={cls.pageContent}>
             <Title as='h1' size='xl'>Документы</Title>

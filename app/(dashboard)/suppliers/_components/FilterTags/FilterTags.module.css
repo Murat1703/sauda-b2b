@@ -20,6 +20,8 @@
 }
 .filterTags > button{
     display: flex;
+    font-size: 14px;
+    line-height: 16px;
     padding: 8px 12px;
     align-items: center;
     gap: 8px;

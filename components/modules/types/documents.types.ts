@@ -31,7 +31,9 @@ export type DocumentsParams = {
     created_to?: string,
     q?: string
 }
-
+export type DocumentItemResponse = {
+    document: DocumentsItem
+}
 export type DocumentsItem = {
     id:number,
     number: string,
@@ -40,14 +42,47 @@ export type DocumentsItem = {
     status: RfqsStatus,
     counterparty: DocumentsItemCounterParty,
     deal: DocumentItemDealRfqPayment,
+    object: DocumentItemObject,
     rfq: DocumentItemDealRfqPayment,
-    delivery: string | null,
+    delivery: DocumentItemDelivery, 
+    object_note: string | null,
     payment: DocumentItemDealRfqPayment,
     files: DocumentFileItem[],
     issued_at: string,
-    created_at: string
+    created_at: string,
+    responsible: DocumentItemResponsible,
+    accepted_by: DocumentItemResponsible
 }
-type DocumentsItemCounterParty = {
+
+type DocumentItemResponsible = {
+    avatar_url: string | null,
+    email: string | null, 
+    full_name: string,
+    id: number,
+    is_me: boolean,
+    number: string,
+    phone: string,
+    role: string,
+    role_label: string,
+    short_name: string
+}
+type DocumentItemObject = {
+    acceptance_hours: string,
+    address: string,
+    city: string,
+    display_name: string,
+    id: number,
+    map_url: string | null ,
+    name: string,
+    number: string,
+    type: string,
+    type_label: string
+}
+type DocumentItemDelivery = {
+    id:number, 
+    number: string
+}
+export type DocumentsItemCounterParty = {
     id:number,
     number:string,
     type: string,

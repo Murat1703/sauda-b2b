@@ -6,10 +6,15 @@ import { useState } from 'react'
 import ObjectItemModal from '../ObjectItemModal'
 import ObjectItemMembersModal from '../ObjectItemMembersModal'
 
+type ObjectType = {
+    value: string, 
+    label: string
+}
 type Props = {
+    types: ObjectType[],
     objects: ObjectItem[]
 }
-export default function ObjectsList({objects}:Props){
+export default function ObjectsList({types, objects}:Props){
     
     const [selectedObject, setSelectedObject] = useState<ObjectItem | null>(null)
     const [showModal, setShowModal] = useState(false);
@@ -87,7 +92,7 @@ export default function ObjectsList({objects}:Props){
                 </tbody>
             </table>
         </div>
-        {(showModal && selectedObject) && <ObjectItemModal objectItem={selectedObject} onClose={handleCloseModal}/>}
+        {(showModal && selectedObject) && <ObjectItemModal types={types} objectItem={selectedObject} onClose={handleCloseModal}/>}
         {(showMembersModal && selectedObject) && <ObjectItemMembersModal object={selectedObject} onClose={handleCloseMembersModal}/>}
         </>
     )

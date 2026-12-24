@@ -16,6 +16,20 @@ export function useDocuments ( params?: DocumentsParams  ) {
     return {documents}
 }
 
+export function useDocumentItem( id:number ) {
+    const documentItem =  useQuery({
+        queryKey: ['document', 'details', id],
+
+        queryFn: ({ signal }) =>
+            documentsApi.getDocumentItem(id, signal),
+
+        placeholderData: keepPreviousData,
+
+        staleTime: 30_000,
+    });
+    return {documentItem}
+}
+
 // export function useDealItem(id: number | null = null){
 //     const dealItem = useQuery({
 //         queryKey: ['deal', id],

@@ -2,35 +2,47 @@ import { AddObjectParams, ObjectItem } from '@/components/modules/types/objects.
 import cls from './ObjectItemModal.module.css'
 import Title from '@/components/shared/ui/Title'
 import { ChevronDropDownIcon, ClockIcon, CloseIcon } from '@/components/shared/ui/icons'
-import { useObjects } from '@/components/modules/hooks/useObjects'
+import { useAddObject, useEditObject, useObjects } from '@/components/modules/hooks/useObjects'
 import { object_types, object_time } from '@/components/shared/lib/object_types/object_types'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { handleBuildComplete } from 'next/dist/build/adapter/build-complete'
 import SnackBar from '@/components/shared/ui/SnackBar/SnackBar'
+import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 
+type ObjectType = {
+    value: string, 
+    label: string
+}
 type Props = {
+    types: ObjectType[],
     objectItem?: ObjectItem,
     onClose: ()=>void
 }
-export default function ObjectItemModal({objectItem, onClose}:Props){
+export default function ObjectItemModal({types,objectItem, onClose}:Props){
 
     
-    const {addObject, editObject} = useObjects();
+    const {addObject} = useAddObject();
+    const {editObject} = useEditObject();
+
+    const typesRef = useRef<HTMLUListElement>(null)
 
     const [isActive, setIsActive] = useState(objectItem?.status.value == 'active'? 1 : 0)
 
     console.log(objectItem)
 
     const [form, setForm] = useState<AddObjectParams>({
-        type: 'residential_complex',
-        name: objectItem? objectItem.name : '',
-        city: objectItem? objectItem.city :'',
-        address: objectItem? objectItem.address: '',
-        map_url: objectItem? objectItem.map_url: '',
-        acceptance_hours:  objectItem? objectItem.acceptance_hours: ' 09:00 - 18:00',
-    })
+        type: objectItem?.type ?? 'residential_complex',
+        name: objectItem?.name ?? '',
+        city: objectItem?.city ?? '',
+        address: objectItem?.address ?? '',
+        map_url: objectItem?.map_url ?? '',
+        acceptance_hours: objectItem?.acceptance_hours ?? '09:00 - 18:00'
+    });
 
     const [showHours, setShowHours] = useState(false)
+    const [showTypes, setShowTypes ] = useState(false)
+    useClickOutside(typesRef, ()=>setShowTypes(false))
+
 
     const [showSnackBar, setShowSnackBar] = useState(false)
 
@@ -75,6 +87,17 @@ export default function ObjectItemModal({objectItem, onClose}:Props){
         setShowSnackBar(false)
     )
 
+    const handleShowTypes =() =>setShowTypes(true)
+
+    const handleSelectType = (e:React.MouseEvent<HTMLLIElement>, value: string) => {
+        setForm(prev => ({
+            ...prev,
+            type: value
+        }));
+        e.stopPropagation();
+        setShowTypes(false);
+    };
+
     return(
         <>
         <div className={cls.modalWrapper} onClick={onClose}>
@@ -108,9 +131,21 @@ export default function ObjectItemModal({objectItem, onClose}:Props){
                             <span>Тип</span>
                             <span>*</span>
                         </div>
-                        <button>
-                            <span>Жилой комплекс</span>
+                        <button onClick={handleShowTypes}>
+                            <span>
+                                {types?.find(item => item.value === form.type)?.label ?? 'Выберите тип'}
+    
+                            </span>
                             <ChevronDropDownIcon/>
+                            {showTypes && 
+                            <ul className={cls.dropDown} ref={typesRef}>
+                                {types.map((item)=>(
+                                    <li key={item.value} onClick={(e)=>handleSelectType(e,item.value)}>
+                                        {item.label}
+                                    </li>
+                                ))}
+                            </ul>
+                            }
                         </button>
                     </div>
                     <div className={cls.item}>

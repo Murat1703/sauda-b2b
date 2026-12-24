@@ -1,30 +1,34 @@
 import { objectsApi } from "@/api/objects.api";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { ObjectsParams, AddObjectParams } from "../types/objects.type";
 
-export function useObjects (id:number | null = null, params?: ObjectsParams  ) {
-
-    const queryClient = useQueryClient();
-
+export function useObjects (params?: ObjectsParams  ) {
     const objects =  useQuery({
         queryKey: ['objects', 'list', params],
 
         queryFn: ({ signal }) =>
             objectsApi.getObjects(signal, params),
 
+        placeholderData: keepPreviousData,
         staleTime: 30_000,
     });
+    return {objects}
+}
 
-    const getObjectItem = useMutation({
-        mutationFn: (id:number) =>
-            objectsApi.getObject(id),
+export function useObjectItem(id:number){
+    const objectItem =  useQuery({
+        queryKey: ['object', 'details', id],
 
-        onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: ['objects'],
-            });
-        }
-    })
+        queryFn: ({ signal }) =>
+            objectsApi.getObject(id,signal),
+
+        staleTime: 30_000,
+    });
+    return {objectItem}
+}
+
+export function useAddObject(){
+    const queryClient = useQueryClient();
 
     const addObject = useMutation({
         mutationFn: (params: AddObjectParams) =>
@@ -36,6 +40,12 @@ export function useObjects (id:number | null = null, params?: ObjectsParams  ) {
             });
         }
     })
+
+    return { addObject };
+}
+
+export function useEditObject(){
+    const queryClient = useQueryClient();
 
     const editObject = useMutation({
         mutationKey: ['objects', 'edit'],
@@ -55,12 +65,16 @@ export function useObjects (id:number | null = null, params?: ObjectsParams  ) {
         }
     });
 
+    return { editObject };
+}
+
+export function useObjectMembers(id:number){
     const members = useQuery({
         queryKey: ['objects', 'object member', id],
 
         queryFn: ({ signal }) => {
             if (id === null) {
-                throw new Error('Не указан ID поставщика');
+                throw new Error('Не указан ID объекта');
             }
 
             return objectsApi.getObjectMembers(id, signal);
@@ -70,6 +84,5 @@ export function useObjects (id:number | null = null, params?: ObjectsParams  ) {
 
         staleTime: 60_000,
     });
-
-    return {objects, addObject, editObject, members, getObjectItem}
+    return {members}
 }

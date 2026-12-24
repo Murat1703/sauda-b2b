@@ -1,7 +1,15 @@
 import { RfqsStatus } from "./rfqs.types"
 
 export type MembersResponse = {
-    members: MemberItem[]
+    data: MemberItem[],
+    current_page: number,
+    last_page: number,
+    per_page: number,
+    total: number
+}
+
+export type MemberItemResponse = {
+    member: MemberItem
 }
 
 export type MemberItem = {
@@ -20,12 +28,16 @@ export type MemberItem = {
     middle_name: string | null,
     status: RfqsStatus,
     all_objects: boolean,
-    objects: [],
+    objects: MemberItemObject[],
     contacts: [],
     created_at: string,
     company: MemberItemCompany
 }
-
+type MemberItemObject = {
+    id:number, 
+    name: string,
+    display_name: string
+}
 export type MemberItemCompany = {
     id: number,
     number: string,
@@ -37,3 +49,37 @@ export type MemberItemCompany = {
     rating: number | null
 }
 
+export type MemberParams = {
+    per_page?: number,
+    page?: number,
+    sort? : string,
+    role?: string[],
+    object_id?: number[],
+    status?: string[],
+    created_from?: string,
+    q?: string
+}
+
+export type MembersFilters = {
+    per_page: number,
+    page: number,
+    sort : string,
+    role: string[],
+    object_id: number[],
+    status: string[],
+    created_from: string,
+    q: string
+}
+
+export type MemberForm = {
+    last_name: string;
+    first_name: string;
+    middle_name: string;
+    phone: string;
+    role: string;
+    objects: number[];
+}
+export type MemberStatus = {
+    status: 'active' | 'blocked'
+}
+export type MemberEditForm = MemberForm & Partial<MemberStatus>;

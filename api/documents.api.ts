@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import { DocumentsParams, DocumentsResponse } from '@/components/modules/types/documents.types';
+import { DocumentItemResponse, DocumentsItem, DocumentsParams, DocumentsResponse } from '@/components/modules/types/documents.types';
 
 export const documentsApi = {
 
@@ -7,6 +7,13 @@ export const documentsApi = {
         const response = await api.get<DocumentsResponse>(
             `/procurement/documents/`,
             {signal, params}
+        );
+        return response.data;
+    },
+    async getDocumentItem(id:number, signal?: AbortSignal){
+        const response = await api.get<DocumentItemResponse>(
+            `/procurement/documents/${id}`,
+            {signal}
         );
         return response.data;
     },

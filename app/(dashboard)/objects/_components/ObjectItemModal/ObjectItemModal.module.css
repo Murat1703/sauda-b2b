@@ -56,6 +56,25 @@
     line-height: 16px;   
     color: var(--content-secondary);
 }
+.dropDown{
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background: var(--bg-white);
+    border-radius: 15px;
+    top: 50px;
+    left: 0;
+    z-index: 10;
+    text-align: left;
+}
+.dropDown > li{
+    padding: 5px 10px;
+    align-self: stretch;
+    width: 100%;
+}
+.dropDown > li:hover{
+    background: var(--border-low);
+}
 .item > button{
     align-self: stretch;
     display: flex;
@@ -67,6 +86,7 @@
     padding: 9px 12px;
     font-size: 16px;
     line-height: 22px;
+    position: relative;
 }
 .item > input{
     border-radius: 15px;

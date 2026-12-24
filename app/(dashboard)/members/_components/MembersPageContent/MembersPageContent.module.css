@@ -4,6 +4,7 @@
     gap: 16px;
     align-items: flex-start;
     align-self: stretch;
+    height: 100%;
 }
 .titleBlock{
     display: flex;
@@ -11,4 +12,85 @@
     justify-content: space-between;
     align-items: flex-end;
     align-self: stretch;
+}
+.membersContent{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch;
+    flex: 1 0 0;
+}
+.filters{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.filters > .left{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.filters > .left > button{
+    display: flex;
+    position: relative;
+    padding: 9px 12px 9px 10px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: var(--bg-primary, #FFF);
+    font-size: 16px;
+    line-height: 22px;
+}
+.search{
+    display: flex;
+    width: 400px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 14px;
+    background: var(--bg-primary, #FFF);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px; /* 137.5% */
+
+}
+.searchBy{
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.search > input{
+    flex: 1 0 0;
+}
+.dropdown{
+    position: absolute;
+    top: 50px;
+    left: 0;
+    background: var(--bg-white);
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 16px;
+    display: flex;
+    overflow-x: hidden;
+    flex-direction: column;
+    max-height: 150px;
+    z-index: 100;
+}
+.dropdown > li{
+    padding: 5px 10px;
+    text-align: left;
+}
+.dropdown > li:hover{
+    background: var(--border-low)
+}
+.date{
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    height: 100%;
+    opacity: 0;
 }

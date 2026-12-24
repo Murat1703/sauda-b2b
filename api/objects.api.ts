@@ -17,7 +17,7 @@ export const objectsApi = {
         return response.data;
     },
     async addObject(params:AddObjectParams) {
-        const response = await api.patch(
+        const response = await api.post(
             `/procurement/company/objects`,
             params
         );

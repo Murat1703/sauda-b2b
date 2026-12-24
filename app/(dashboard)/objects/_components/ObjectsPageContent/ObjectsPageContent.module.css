@@ -46,3 +46,33 @@
     gap: 20px;
     flex: 1 0 0;
 }
+.dropDown{
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    top: 50px;
+    left: 0;
+    border-radius: 15px;
+    background: var(--bg-white);
+    overflow-x: auto;
+}
+.dropDown > li{
+    text-align: left;
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 16px;
+    align-self: stretch;
+    width: 100%;
+    cursor: pointer;
+}
+.dropDown > li:hover{
+    background: var(--border-low);
+}
+.dateInput{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    height: 100%;
+}

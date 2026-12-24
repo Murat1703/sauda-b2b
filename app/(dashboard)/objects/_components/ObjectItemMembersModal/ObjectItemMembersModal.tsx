@@ -3,15 +3,16 @@ import cls from './ObjectItemMembersModal.module.css'
 import { ObjectItem } from '@/components/modules/types/objects.type'
 import { useObjects } from '@/components/modules/hooks/useObjects'
 import { CloseIcon, ShowMoreIcon } from '@/components/shared/ui/icons'
+import { useMembers } from '@/components/modules/hooks/useMembers'
 
 type props = {
     object: ObjectItem ,
     onClose: () =>void
 }
 export default function ObjectItemMembersModal({object,onClose}:props){
-    const {members} = useObjects(object?.id);
-
-    console.log(members.data?.members)
+    // const {members} = useMembers(object?.id);
+    const {members} = useMembers();
+    console.log(members.data?.data)
 
     if (members.isError) return <span>Ошибка</span>
     if (members.isLoading) return <span>Загрузка...</span>
@@ -29,7 +30,7 @@ export default function ObjectItemMembersModal({object,onClose}:props){
                     </button>
                 </div>
                 <div className={cls.modalContent}>
-                    {members.data.members.length > 0 ? 
+                    {members.data.data.length > 0 ? 
                     <table className={cls.table}>
                         <thead>
                             <tr>
@@ -41,7 +42,7 @@ export default function ObjectItemMembersModal({object,onClose}:props){
                             </tr>
                         </thead>
                         <tbody>
-                            {members.data?.members.map((member)=>(
+                            {members.data?.data.map((member)=>(
                                 <tr key={member.id}>
                                     <td>{member.number}</td>
                                     <td>

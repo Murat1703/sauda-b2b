@@ -1,13 +1,35 @@
 import { api } from '@/components/shared/api/client';
 import { ObjectsParams, ObjectsResponse , AddObjectParams, ObjectMemberResponse } from '@/components/modules/types/objects.type';
-import { MembersResponse } from '@/components/modules/types/members.types';
+import { MemberEditForm, MemberForm, MemberItemResponse, MemberParams, MembersResponse, MemberStatus } from '@/components/modules/types/members.types';
 
 export const membersApi = {
 
-    async getMembers(id: number, signal?: AbortSignal){
+    async getMembers(signal?:AbortSignal, params?:MemberParams ){
         const response = await api.get<MembersResponse>(
-            `/admin/procurement/compaines/${id}/members`,
+            `/procurement/company/members`,
+            {params, signal}
+        );
+        return response.data;
+    },
+
+    async getMember(id: number, signal?: AbortSignal){
+        const response = await api.get<MemberItemResponse>(
+            `/procurement/company/members/${id}`,
             {signal}
+        );
+        return response.data;
+    },
+    async addMember(params: MemberForm, signal?: AbortSignal){
+        const response = await api.post(
+            `/procurement/company/members`,
+            params, {signal}
+        );
+        return response.data;
+    },
+    async editMember(id:number, params: MemberEditForm){
+        const response = await api.patch(
+            `/procurement/company/members/${id}`,
+            params
         );
         return response.data;
     },
