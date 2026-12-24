@@ -3,6 +3,7 @@
     align-items: flex-start;
     gap: 32px;
     flex: 1 0 0;
+    height: 100%;
 }
 .left{
     display: flex;
@@ -11,6 +12,16 @@
     align-items: flex-start;
     gap: 16px;
     flex: 1 0 0;
+    height: 100%;
+}
+.top{
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    align-self: stretch;
+}
+.bottom{
+    align-self: stretch;
 }
 .right{
     display: flex;
@@ -19,4 +30,10 @@
     align-items: flex-start;
     gap: 16px;
     align-self: stretch;
+}
+.bottom{
+    height: 100%;
+}
+.bottom > div{
+    height: 100%;
 }

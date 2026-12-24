@@ -524,3 +524,10 @@ type DealTabDocumentCounterParty = {
     city: string,
     rating: number | null
 }
+
+export type SupplierDealsCount = {
+    awaiting_confirmation:number,
+    awaiting_payment:number,
+    closed:number,
+    in_progress:number
+}

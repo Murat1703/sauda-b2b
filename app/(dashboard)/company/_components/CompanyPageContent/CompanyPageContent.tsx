@@ -8,6 +8,7 @@ import type { CompanyItem } from '@/components/modules/types/company.types'
 import { useRef } from 'react'
 import { getApiError } from '@/components/shared/api/errrors'
 import SnackBar from '@/components/shared/ui/SnackBar/SnackBar'
+import { useUploadFile } from '@/components/modules/hooks/useUploadFile'
 
 export type CompanyForm = Pick<
     CompanyItem,
@@ -20,6 +21,7 @@ export type CompanyForm = Pick<
     | 'bank_name'
     | 'bik'
     | 'owner_name'
+    | 'logo_url'
     | 'phone'
     | 'whatsapp'
     | 'email'
@@ -38,12 +40,21 @@ export default function CompanyPageContent(){
         iban: '',
         bank_name: '',
         bik: '',
+        logo_url: '',
         owner_name: '',
         phone: '',
         whatsapp: '',
         email: '',
         work_schedule: ''        
     })
+
+    console.log(companyForm)
+
+    const {addFile} = useUploadFile()
+
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const [logoUrl, setLogoUrl] = useState<string | null>(null);
 
     const [snackBarText, setSnackBarText] = useState<string |null>(null)
 
@@ -94,7 +105,30 @@ export default function CompanyPageContent(){
         })
     }
 
-    console.log(company.data)
+    const handleSelectLogo = () => {
+        fileInputRef.current?.click();
+    };
+
+    const handleUploadLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+
+        if (!file) return;
+
+        addFile.mutate(file, {
+            onSuccess: (data) => {
+                setLogoUrl(data.file.url);
+                console.log(data.file.url)
+                handleChange('logo_url', data.file.url);
+                handleEditSave();
+                setSnackBarText('Логотип успешно загружен');
+            },
+            onError: (error) => {
+                setSnackBarText(getApiError(error));
+            }
+        });
+
+        e.target.value = '';
+    };
 
     return(
         <div className={cls.companyPage}>
@@ -119,10 +153,16 @@ export default function CompanyPageContent(){
                                     Логотип*
                                 </span>
                                 <div className={cls.logoImgWrapper}>
-                                    {company.data.company.logo_url && <Image src={company.data.company.logo_url} alt={company.data.company.name} width={104} height={104} />}
+                                    {companyData?.logo_url && <Image src={companyData?.logo_url} alt={companyData.name} width={104} height={104} />}
                                 </div>
                             </div>
-                            <button>
+                            <button onClick={handleSelectLogo}>
+                                <input 
+                                    type='file' 
+                                    ref={fileInputRef} 
+                                    className={cls.fileInput}         accept="image/*"
+                                    onChange={(e)=>handleUploadLogo(e)}
+                                />
                                 Изменить
                             </button>
                         </div>

@@ -44,7 +44,7 @@ export default function MembersPageModal({id,onClose}:Props){
         middle_name: memberItem.data?.member.middle_name??'',
         phone: memberItem.data?.member.phone?? '',
         role: memberItem.data?.member.role??'',
-        objects: memberItem.data?.member.objects.map(item=>item.id) ?? []
+        objects: memberItem.data?.member.objects?.map(item=>item.id) ?? []
     })
     const member = memberItem.data?.member;
     const initializedId = useRef<number | null>(null);
@@ -59,7 +59,7 @@ export default function MembersPageModal({id,onClose}:Props){
             middle_name: member.middle_name ?? '',
             phone: member.phone ?? '',
             role: member.role ?? '',
-            objects: member.objects.map(item => item.id)
+            objects: member.objects?.map(item => item.id) ?? []
         });
     }, [id, member]);
 

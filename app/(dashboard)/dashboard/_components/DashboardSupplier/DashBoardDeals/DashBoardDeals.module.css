@@ -1,0 +1,30 @@
+.title{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 120%; /* 28.8px */
+    letter-spacing: 0.317px;
+}
+.metricsContent{
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch;
+}
+.metricsItem{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+}
+.metricsItem >span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.metricsSegments{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+}

@@ -1,7 +1,5 @@
 import { api } from '@/components/shared/api/client';
 
-
-
 export const uploadApi = {
     async uploadFile(file:File) {
         const formData = new FormData();

@@ -8,6 +8,7 @@ import { ExcelIcon } from '@/components/shared/ui/icons'
 import AnalyticsFilters from '../AnalyticsFilters'
 import AnalyticsMetrics from '../AnalyticsMetrics'
 import { useAnalitycFilters } from '@/components/modules/hooks/useAnalitycFilters'
+import { getApiError } from '@/components/shared/api/errrors'
 
 type Period = 'all' | 'year' | 'month' | 'custom';
 
@@ -15,8 +16,6 @@ type Period = 'all' | 'year' | 'month' | 'custom';
 
 export default function AnalyticsContent(){
     const {filters} = useAnalitycFilters();
-
-
 
     const [dateFrom, setDateFrom] = useState(filters.from ?? '');
     const [dateTo, setDateto] = useState(filters.to ?? '');
@@ -43,7 +42,7 @@ export default function AnalyticsContent(){
     // }
     if (isError) {
         return(
-            <span>{error.message}</span>
+            <span>{getApiError(error)}</span>
         )
     }
     if (!data) return;

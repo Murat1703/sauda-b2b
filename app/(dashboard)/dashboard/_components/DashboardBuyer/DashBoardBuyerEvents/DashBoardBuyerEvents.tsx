@@ -21,7 +21,6 @@ type eventProps = {
 }
 
 export default function DashBoardBuyerEvents({events}: eventProps){
-    console.log(events)
     return(
         <DashboardMetrics className={cls.eventsWrapper}>
             <Title as="h3" size="lg">

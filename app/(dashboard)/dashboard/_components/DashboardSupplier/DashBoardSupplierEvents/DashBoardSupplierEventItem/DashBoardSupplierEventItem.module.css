@@ -1,0 +1,37 @@
+.item{
+    display: flex;
+    padding: 8px 12px 8px 16px;
+    align-self: stretch;
+    align-items: center;
+    gap: 16px;
+    align-self: stretch;
+    border-radius: 8px 16px 16px 8px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+    background: var(--bg-white)
+}
+.item > div{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 0 0;
+    font-size: 14px;
+    line-height: 16px;
+}
+
+.item > div > span:nth-child(1){
+    font-weight: 500;
+}
+.item > div > span:nth-child(2){
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    align-self: stretch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.item > div > span:nth-child(3){
+    text-align: right;
+    color: var(--content-secondary);
+    align-self: stretch;
+}

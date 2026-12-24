@@ -32,6 +32,7 @@ export default function MembersPageContent () {
         created_from: filters.created_from || undefined,
         sort: filters.sort  || undefined,
         q: filters.q  || undefined,
+        object_id: filters.object_id 
     }
     );
 

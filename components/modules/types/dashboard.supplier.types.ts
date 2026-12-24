@@ -2,12 +2,23 @@ import { RfqsStatus } from "./rfqs.types"
 
 export type  DashBoardSupplierResponse = {
     deals: DashBoardSupplierDeals,
-    deliveries_today: DeliveriesToday,
+    deliveries_today: SupplierDeliveriesCount,
     events: DashBoardSupplierEvent[],
     receivables: DashBoardSupplierReceivables,
     responses: DashBoardSupplierResponseResonses,
     rfqs: DashBoardSupplierResponseRfqs
 }
+export type SupplierDeliveriesCount = {
+    items: [];
+    summary: SupplierDeliveriesSummaryToday;
+};
+
+export type SupplierDeliveriesSummaryToday = {
+    accepted: number;
+    discrepancies: number;
+    on_acceptance: number;
+    planned: number;
+};
 
 type DashBoardSupplierDeals = {
     awaiting_confirmation: number,
@@ -28,7 +39,7 @@ type SummaryDeliveriesToday ={
     planned: number
 }
 
-type DashBoardSupplierEvent = {
+export type DashBoardSupplierEvent = {
     created_at: string, 
     id: number,
     message: string,

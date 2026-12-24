@@ -94,3 +94,11 @@ export type ReposnseItemPaymentTermStage = {
     trigger: string
 }
 
+export type SupplierResponsesCount = {
+    draft: number,
+    rejected: number,
+    revision_requested: number,
+    selected: number,
+    submitted: number,
+    viewed: number
+}

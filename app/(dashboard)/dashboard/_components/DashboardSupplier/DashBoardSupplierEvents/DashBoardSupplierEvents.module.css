@@ -1,0 +1,10 @@
+.eventsWrapper{
+    height: 100%;
+    overflow-y: auto;
+}
+.eventsList{
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    gap: 10px;
+}

@@ -3,4 +3,5 @@
     align-items: flex-start;
     gap: 32px;
     flex: 1 0 0;
+    height: 100%;
 }

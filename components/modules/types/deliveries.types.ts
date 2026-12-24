@@ -152,3 +152,4 @@ type DeliveryReceiver = {
     short_name: string,
     whatsapp: string
 }
+
