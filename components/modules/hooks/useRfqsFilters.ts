@@ -9,6 +9,8 @@ import {
 } from 'next/navigation';
 
 import type { RfqsFilters } from '../types/rfqs.types';
+import { RfqsSupplierFilters } from '../types/rfqs.supplier.types';
+
 
 export function useRfqsFilters() {
     const router = useRouter();
@@ -92,90 +94,24 @@ export function useRfqsFilters() {
     };
 }
 
-
-
-// import {
-//     useRouter,
-//     usePathname,
-//     useSearchParams
-// } from 'next/navigation';
-
-// import type { SupplierFilters } from
-//     '@/app/(dashboard)/suppliers/suppliers.types';
-
-// export function useSupplierFilters() {
-//     const router = useRouter();
-//     const pathname = usePathname();
-//     const searchParams = useSearchParams();
-
-//     const filters: SupplierFilters = {
-//         recommended: searchParams.get('recommended') === '1',
-
-//         category_id: searchParams
-//             .getAll('category_id')
-//             .map(Number)
-//             .filter(id => Number.isInteger(id) && id > 0),
-
-//         region_id: searchParams
-//             .getAll('region_id')
-//             .map(Number)
-//             .filter(id => Number.isInteger(id) && id > 0),
-//         search_by: searchParams.get('search_by') || null,
-//         q: searchParams.get('q') || null
-//     };
-
-//     function setFilter<K extends keyof SupplierFilters>(
-//         key: K,
-//         value: SupplierFilters[K]
-//     ) {
-//         const params = new URLSearchParams(
-//             searchParams.toString()
-//         );
-
-//         params.delete(key);
-
-//         if (Array.isArray(value)) {
-//             value.forEach(item => {
-//                 params.append(key, String(item));
-//             });
-//         } else if (value !== null && value !== false) {
-//             params.set(
-//                 key,
-//                 value === true ? '1' : String(value)
-//             );
-//         }
-
-//         params.delete('page');
-
-//         const query = params.toString();
-
-//         router.replace(
-//             query ? `${pathname}?${query}` : pathname,
-//             { scroll: false }
-//         );
-//     }
-
-//     function resetFilters() {
-//         const params = new URLSearchParams(
-//             searchParams.toString()
-//         );
-
-//         params.delete('recommended');
-//         params.delete('category_id');
-//         params.delete('region_id');
-//         params.delete('page');
-
-//         const query = params.toString();
-
-//         router.replace(
-//             query ? `${pathname}?${query}` : pathname,
-//             { scroll: false }
-//         );
-//     }
-
-//     return {
-//         filters,
-//         setFilter,
-//         resetFilters
-//     };
-// }
+export function useRfqsSuppliersFilters() {
+    return useFilters<RfqsSupplierFilters>({
+        resetPage: true,
+        parse: params => ({
+            per_page: Number(params.get('per_page')) || 10,
+            page: Number(params.get('page')) || 1,
+            tab: params.get('tab') ?? '',
+            sort: params.get('sort') ?? '',
+            object_id: params.getAll('object_id').map(Number),
+            category_id: params.getAll('category_id').map(Number),
+            city: params.getAll('city'),
+            status: params.getAll('status'),
+            participation: params.get('participation') ?? '',
+            favorites:  params.get('favorites') === '1',
+            created_from: params.get('created_from') ?? '',
+            created_to: params.get('created_to') ?? '',
+            search_by: params.get('search_by') ?? '',
+            q: params.get('q')?? '',
+        })
+    });
+}

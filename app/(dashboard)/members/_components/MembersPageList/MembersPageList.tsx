@@ -14,8 +14,6 @@ export default function MembersPageList({members}:Props){
 
     const handleShowModal = (id:number) =>{setMemberID(id)};
     const handleCloseModal = () =>{setMemberID(null)}
-    console.log('...members = ', members)
-
     return(
         <div className={cls.membersList}>
             <table className={cls.table}>

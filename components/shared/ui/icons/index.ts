@@ -141,4 +141,4 @@ export {default as UploadIcon} from './UploadIcon'
 export {default as RemoveBasketIcon} from './RemoveBasketIcon'
 
 export {default as OutLineGreenIcon} from './OutLineGreenIcon'
-
+export {default as AllFiltersIcon} from './AllFiltersIcon'

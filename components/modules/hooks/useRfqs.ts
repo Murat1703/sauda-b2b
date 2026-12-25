@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useMutation, keepPreviousData } from '@tanstack/react-query';
 import { rfqsApi } from '@/api/rfqs.api';
 import type {
     RfqsParams,
@@ -8,6 +8,7 @@ import type {
 } from '../types/rfqs.types';
 import type { RfqsDraft } from '../types/rfq-form.types';
 import { downloadFile } from '@/components/shared/lib/files/downLoadFile';
+import { RfqsSupplierParams } from '../types/rfqs.supplier.types';
 
 export function useRfqs(params: RfqsParams = {}) {
     const rfqs =  useQuery({
@@ -229,4 +230,18 @@ export function useDeleteDrafts() {
 
     return { deleteDraft };
 
+}
+
+
+export function useSupplierRfqs(params: RfqsSupplierParams) {
+    const supplierRfqs =  useQuery({
+        queryKey: ['supplier-rfqs', 'list', params],
+
+        queryFn: ({ signal }) =>
+            rfqsApi.getSupplierRfqs(params, signal),
+        
+        placeholderData: keepPreviousData,
+        staleTime: 30_000,
+    });
+    return {supplierRfqs}
 }

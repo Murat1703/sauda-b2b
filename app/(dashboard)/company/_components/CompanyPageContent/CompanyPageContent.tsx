@@ -75,6 +75,7 @@ export default function CompanyPageContent(){
             iban: companyData.iban ?? '',
             bank_name: companyData.bank_name ?? '',
             bik: companyData.bik ?? '',
+            logo_url: companyData.logo_url  ?? '',
             owner_name: companyData.owner_name ?? '',
             phone: companyData.phone ?? '',
             whatsapp: companyData.whatsapp ?? '',

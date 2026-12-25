@@ -1,6 +1,7 @@
 import { api } from '@/components/shared/api/client';
 import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItemResponse } from '@/components/modules/types/rfqs.types';
 import type { RfqsDraft } from '@/components/modules/types/rfq-form.types';
+import { RfqsSupplierParams, RfqsSupplierResponse } from '@/components/modules/types/rfqs.supplier.types';
 
 export const rfqsApi = {
     async getRfqs(
@@ -92,4 +93,12 @@ export const rfqsApi = {
         );
         return response.data;
     },
+/////
+    async getSupplierRfqs(params?: RfqsSupplierParams, signal?:AbortSignal){
+        const response = await api.get<RfqsSupplierResponse>(
+            `/procurement/supplier/rfqs`,
+            {params, signal}
+        );
+        return response.data;
+    }
 };
