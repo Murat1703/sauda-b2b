@@ -404,3 +404,26 @@ type RfqItemComparisonItem = {
     quantity: number,
     unit: Unit,
 }
+
+
+export type RfqsSupplierItemResponse = {
+    rfq: RfqsSupplierItemRfq
+}
+
+type RfqsSupplierItemRfq = {
+    id:number, 
+    number: string, 
+    title: string, 
+    status:RfqsStatus, 
+    is_private: boolean,
+    object: RfqsSupplierItemRfqObject,
+    city: string, 
+    categories: RfqsSupplierItemRfqCat[],
+    summary_mode: string, 
+    published_at: string,
+    reponses_until: string,
+    days_left: number,
+    created_at: string,
+    buyer: RfqsSupplierItemRfqBuyer,
+    
+}

@@ -32,6 +32,32 @@ export const statuses = [
         label: 'Отменена'
     }
 ]
+export const responses_statuses = [{
+    value: 'draft',
+    label: 'Черновик'
+},{
+    value: 'submitted',
+    label: 'Потвержден'
+},{
+    value: 'viewed',
+    label: 'Просмотрен'
+},{
+    value: 'revision_requested',
+    label: 'Отправлен на доработку'
+},{
+    value: 'rejected',
+    label: 'Отменен'
+},{
+    value: 'selected',
+    label: 'Выбран'
+},{
+    value: 'selected_partial',
+    label: 'Выбран частично'
+},{
+    value: 'withdrawn',
+    label: 'Отозван'
+}
+]
 export const sortByList = [
     {
         value: 'newest',

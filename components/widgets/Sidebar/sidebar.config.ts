@@ -121,13 +121,13 @@ export const sideBarSupplierNavigation = [
     },
     {
         title: 'Приглашения',
-        href: '/supplier/rfqs',
+        href: '/rfqs/invations',
         icon: InvitesIcon,
         filledIcon: InvitesFilledIcon
     },
     {
         title: 'Отклики',
-        href: '/supplier/responses',
+        href: '/responses',
         icon: SupplierResponsesIcon,
         filledIcon: SupplierResponsesFilledIcon,
     },

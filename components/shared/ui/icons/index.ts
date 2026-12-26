@@ -142,3 +142,6 @@ export {default as RemoveBasketIcon} from './RemoveBasketIcon'
 
 export {default as OutLineGreenIcon} from './OutLineGreenIcon'
 export {default as AllFiltersIcon} from './AllFiltersIcon'
+
+export {default as ExclamationMarkRed} from './ExclamationMarkRed'
+export {default as ExlamationMark} from './ExlamationMark'

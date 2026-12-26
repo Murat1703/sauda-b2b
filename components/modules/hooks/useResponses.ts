@@ -1,7 +1,8 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, QueryClient, keepPreviousData } from '@tanstack/react-query';
 import { responsesApi } from '@/api/responses.api';
+import { SupplierResponseParams } from '../types/responses.types';
 
 export function useResponses(id:number | null) {
     const response =  useQuery({
@@ -19,6 +20,33 @@ export function useResponses(id:number | null) {
         staleTime: 30_000,
     });
     return {response}
+}
+
+export function useSupplierResponses (params: SupplierResponseParams, signal?: AbortSignal){
+    const responses =  useQuery({
+        queryKey: ['responses', 'supplier', params],
+
+        queryFn: ({ signal }) =>
+            responsesApi.getSupplierResponses(params, signal),
+
+        placeholderData: keepPreviousData,
+
+        staleTime: 30_000,
+    });
+    return {responses}
+}
+export function useSupplierResponseItem (id: number, signal?: AbortSignal){
+    const responseSupplierItem =  useQuery({
+        queryKey: ['responses', 'details', id],
+
+        queryFn: ({ signal }) =>
+            responsesApi.getSupplierResponseItem(id, signal),
+
+        placeholderData: keepPreviousData,
+
+        staleTime: 30_000,
+    });
+    return {responseSupplierItem}
 }
 
 // export function useRfqsItem(id?: number | null) {

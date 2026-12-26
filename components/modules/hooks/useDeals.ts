@@ -1,6 +1,6 @@
 import { dealsApi } from "@/api/deals.api";
-import { useQuery } from "@tanstack/react-query";
-import type { DealsListParams } from "../types/deals.types";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import type { DealsListParams, SupplierDealsListParams } from "../types/deals.types";
 
 export function useDeals ( params?: DealsListParams ) {
     const deals =  useQuery({
@@ -8,7 +8,8 @@ export function useDeals ( params?: DealsListParams ) {
 
         queryFn: ({ signal }) =>
             dealsApi.getDeals(signal, params),
-
+        
+        placeholderData: keepPreviousData,
         staleTime: 30_000,
     });
     return {deals}
@@ -88,4 +89,17 @@ export function useDealsDocuments(id:number){
         staleTime: 60_000,
     });
     return {dealsDocumentsTab}
+}
+
+export function useSupplierDeals ( params?: SupplierDealsListParams ) {
+    const deals =  useQuery({
+        queryKey: ['deals-supplier', 'list', params],
+
+        queryFn: ({ signal }) =>
+            dealsApi.getSupplierDeals(signal, params),
+        
+        placeholderData: keepPreviousData,
+        staleTime: 30_000,
+    });
+    return {deals}
 }

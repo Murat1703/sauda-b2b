@@ -13,6 +13,17 @@ export type DealsListResponse = {
     tabs: DealListTabs,
     sumary: DealListSummary
 };
+
+
+export type SupplierDealsListResponse = {
+    data: DealListItem[];
+    current_page: number,
+    last_page: number,
+    per_page: number,
+    total: number,
+    tabs: SupplierDealListTabs,
+    summary: DealListSummary
+};
 export type DealsListParams = {
     tab?: DealTabFilter,
     per_page?: number,
@@ -27,7 +38,23 @@ export type DealsListParams = {
     created_to?:string,
     q?: string
 }
+export type SupplierDealsListParams = {
+    tab?: SupplierDealTabFilter,
+    per_page?: number,
+    page?: number,
+    sort?:string,
+    status?: string[],
+    supplier_id?: number[],
+    buyer_id?: number[],
+    object_id?: number[],
+    city? : string[],
+    created_from?: string,  
+    created_to?:string,
+    q?: string
+}
 export type DealsListFilters = {
+    per_page:number | 10,    
+    page: number | 1,
     sort:string,
     status: string[],
     supplier_id: number[],
@@ -62,10 +89,14 @@ export type DealListItem = {
     created_at: string,
     buyer: DealBuyer,
     delivery_until: string,
-    alerts: [],
+    alerts: DealItemAlert[],
     rating: number | null,
-    actions: [],
+    actions: string[],
     supplier: DealSupplier
+}
+type DealItemAlert = {
+    code: string, 
+    label:  string
 }
 type DealDeliveries = {
     done: number,
@@ -81,6 +112,12 @@ export type DealListTabs = {
     approval: number,
     archived: number
 }
+export type SupplierDealListTabs = {
+    all: number,
+    mine: number,
+    confirmation: number,
+    archived: number
+}
 export type DealListSummary = {
     active_count: number,
     active_amount: number
@@ -88,6 +125,7 @@ export type DealListSummary = {
 
 
 export type DealTabFilter = 'all' | 'mine' | 'approval' | 'archived';
+export type SupplierDealTabFilter = 'all' | 'mine' | 'confirmation' | 'archived';
 
 export type DealItem = {
     approval: DealItemApproval,

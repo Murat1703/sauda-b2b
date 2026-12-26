@@ -100,3 +100,141 @@ type RfqsSupplierTabs ={
     archived: number,
     invitations: number
 }
+
+export type SupplierRfqItemResponse = {
+    rfq: SupplierRfqDetail;
+};
+
+export type SupplierRfqDetail = {
+    id: number;
+    number: string;
+    title: string;
+    status: SupplierRfqStatus;
+    is_private: boolean;
+    object: SupplierRfqObject;
+    city: string;
+    categories: SupplierRfqCategory[];
+    summary_mode: string;
+    published_at: string | null;
+    responses_until: string | null;
+    days_left: number | null;
+    created_at: string;
+
+    buyer: SupplierRfqBuyer;
+
+    is_invited: boolean;
+    is_favorite: boolean;
+    notes_count: number;
+    views_count: number;
+    my_response: Record<string, unknown> | null;
+    actions: string[];
+
+    type: SupplierRfqStatus;
+    object_note: string | null;
+    summary_days: number;
+    auto_extend: boolean;
+    summarizing_at: string | null;
+    results_at: string | null;
+    comment: string | null;
+
+    delivery_mode: string;
+    delivery_until: string | null;
+
+    payment_mode: string;
+    payment_term: SupplierRfqPaymentTerm | null;
+
+    items: SupplierRfqPosition[];
+    attachments: SupplierRfqAttachment[];
+    responsible: SupplierRfqResponsible;
+
+    contact_phone: string | null;
+    contact_email: string | null;
+
+    responses: unknown[];
+};
+
+export type SupplierRfqStatus = {
+    value: string;
+    label: string;
+};
+
+export type SupplierRfqObject = {
+    id: number;
+    number: string;
+    type: string;
+    type_label: string;
+    name: string;
+    display_name: string;
+    city: string;
+    address: string;
+    map_url: string | null;
+    acceptance_hours: string | null;
+};
+
+export type SupplierRfqCategory = {
+    id: number;
+    name: string;
+    parent_id: number | null;
+};
+
+export type SupplierRfqBuyer = {
+    id: number;
+    number: string;
+    type: string;
+    name: string;
+    bin: string | null;
+    logo_url: string | null;
+    city: string;
+    rating: number | null;
+};
+
+export type SupplierRfqPaymentTerm = {
+    id: number;
+    name: string;
+    stages: SupplierRfqPaymentStage[];
+};
+
+export type SupplierRfqPaymentStage = {
+    percent: number;
+    trigger: string;
+};
+
+export type SupplierRfqPosition = {
+    id: number;
+    position: number;
+    name: string;
+    brand: string | null;
+    model: string | null;
+    quantity: number;
+    unit: SupplierRfqUnit;
+};
+
+export type SupplierRfqUnit = {
+    id: number;
+    code: string;
+    name: string;
+};
+
+
+export type SupplierRfqAttachment = {
+    id: string;
+    name: string;
+    mime: string;
+    size: number;
+    url: string;
+    collection: string;
+    created_at: string;
+};
+
+export type SupplierRfqResponsible = {
+    id: number;
+    number: string;
+    full_name: string;
+    short_name: string;
+    role: string;
+    role_label: string;
+    phone: string;
+    email: string | null;
+    avatar_url: string | null;
+    is_me: boolean;
+};

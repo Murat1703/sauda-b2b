@@ -245,3 +245,22 @@ export function useSupplierRfqs(params: RfqsSupplierParams) {
     });
     return {supplierRfqs}
 }
+
+
+export function useSupplierRfqsItem(id?: number | null) {
+    const rfqsItem =  useQuery({
+        queryKey: ['rfqs-supplier', 'detail', id],
+
+        queryFn: ({ signal }) => {
+            if (id == null) {
+                throw new Error('Не указан ID заявки');
+            }
+
+            return rfqsApi.getSupplierRfqsItem(id, signal);
+        },
+
+        enabled: id != null,
+        staleTime: 60_000,
+    });
+    return {rfqsItem}
+}

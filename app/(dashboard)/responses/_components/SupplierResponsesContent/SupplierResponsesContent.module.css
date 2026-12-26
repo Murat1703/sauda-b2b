@@ -1,0 +1,60 @@
+.content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1 0 0;
+    height: 100%;
+}
+.contentInner{
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 20px;
+    flex: 1 0 0;
+}
+.filtersLeft{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 0 0;
+}
+.filtersRight{
+    display: flex;
+    width: 368px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-white);
+    border-radius: 14px;
+}
+.searchBy{
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.filtersRight > input{
+    flex: 1 0 0;
+}
+.dropDown{
+    position: absolute;
+    top: 50px;
+    left: 0;
+    min-width: 100%;
+    background: var(--bg-white);
+    border-radius: 15px;
+    cursor: pointer;
+    overflow-x: auto;
+    max-height: 200px;
+}
+.dropDown > li{
+    font-size: 14px;
+    line-height: 16px;
+    text-align: left;
+    padding: 5px 10px;
+}
+.dropDown > li:hover{
+    background: var(--border-low);
+}

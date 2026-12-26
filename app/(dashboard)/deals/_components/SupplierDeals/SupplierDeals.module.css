@@ -1,0 +1,36 @@
+.supplierDealsWrapper{
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 0 0;
+}
+.left{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 0 0;
+}
+.search{
+    display: flex;
+    width: 400px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 14px;
+    background: var(--bg-white);
+}
+.search > div{
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low)
+}
+.search > input{
+    flex: 1 0 0;
+}
+.empty{
+    pointer-events: none;
+    opacity: .5;
+}

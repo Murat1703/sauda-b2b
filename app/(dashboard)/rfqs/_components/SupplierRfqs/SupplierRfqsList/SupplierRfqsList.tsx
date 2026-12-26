@@ -10,6 +10,8 @@ import SupplierRfqsEmtpy from "../SupplierRfqsEmpty";
 import { useRef, useState } from "react";
 import { useClickOutside } from "@/components/modules/hooks/useClickOutside";
 import FilterTags from "@/app/(dashboard)/suppliers/_components/FilterTags";
+import SupplierRfqsListItems from "../SupplierRfqsListItems";
+import { useDictionaries } from "@/components/modules/hooks/useDictionaries";
 
 export default function SupplierRfqsList(){
 
@@ -21,6 +23,8 @@ export default function SupplierRfqsList(){
             'all',
             rfqsSupplierTabFilters,
     );
+
+    const {dictionaries} = useDictionaries();
 
     const {supplierRfqs} = useSupplierRfqs({
         per_page: 10,
@@ -35,6 +39,11 @@ export default function SupplierRfqsList(){
     if (supplierRfqs.isLoading) return <span>Загрузка...</span>
     if (supplierRfqs.isError) return <span>{supplierRfqs.error.message}</span>
     if (!supplierRfqs.data) return 
+    if (dictionaries.isLoading) return <span>Загрузка...</span>
+    if (dictionaries.isError) return <span>{dictionaries.error.message}</span>
+    if (!dictionaries.data) return 
+
+    console.log(dictionaries.data)
 
     const handleShowSortList = () =>{
         setShowSortList(true)
@@ -119,6 +128,7 @@ export default function SupplierRfqsList(){
             </FilterTags>
             }
             {supplierRfqs.data.data.length == 0 && <SupplierRfqsEmtpy />}
+            {supplierRfqs.data.data.length !== 0 && <SupplierRfqsListItems />}
         </div>
     )
 }
