@@ -145,3 +145,8 @@ export {default as AllFiltersIcon} from './AllFiltersIcon'
 
 export {default as ExclamationMarkRed} from './ExclamationMarkRed'
 export {default as ExlamationMark} from './ExlamationMark'
+
+export {default as PhoneIcon} from './PhoneIcon'
+export {default as InfoIcon} from './InfoIcon'
+
+export {default as SendIcon} from './SendIcon'

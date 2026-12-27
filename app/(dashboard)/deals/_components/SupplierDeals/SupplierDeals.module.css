@@ -34,3 +34,25 @@
     pointer-events: none;
     opacity: .5;
 }
+.dropDown{
+    top: 50px;
+    left: 0;
+    position: absolute;
+    min-width: 100%;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-white);
+    overflow-x: auto;
+    max-height: 180px;
+}
+.dropDown > li{
+    text-align: left;
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 16px;
+    cursor: pointer;
+}
+.dropDown > li:hover{
+    background: var(--border-low);
+}

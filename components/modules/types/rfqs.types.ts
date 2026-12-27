@@ -416,14 +416,14 @@ type RfqsSupplierItemRfq = {
     title: string, 
     status:RfqsStatus, 
     is_private: boolean,
-    object: RfqsSupplierItemRfqObject,
+    object: [],
     city: string, 
-    categories: RfqsSupplierItemRfqCat[],
+    categories: [],
     summary_mode: string, 
     published_at: string,
     reponses_until: string,
     days_left: number,
     created_at: string,
-    buyer: RfqsSupplierItemRfqBuyer,
+    buyer: [],
     
 }

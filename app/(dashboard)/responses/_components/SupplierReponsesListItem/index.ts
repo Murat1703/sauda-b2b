@@ -1,3 +1,3 @@
-import SupplierReponsesListItem from "./SupplierReponsesListItem";
+import SupplierReponsesListItem from "./SupplierReponseItem";
 
 export default SupplierReponsesListItem

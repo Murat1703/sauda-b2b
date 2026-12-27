@@ -1,3 +1,4 @@
+import { Unit } from "./responses.types";
 import { RfqsStatus } from "./rfqs.types";
 
 export type DealItemResponse = {
@@ -28,8 +29,8 @@ export type DealsListParams = {
     tab?: DealTabFilter,
     per_page?: number,
     page?: number,
-    sort:string,
-    status: string[],
+    sort?:string,
+    status?: string[],
     supplier_id?: number[],
     buyer_id?: number[],
     object_id?: number[],
@@ -58,12 +59,117 @@ export type DealsListFilters = {
     sort:string,
     status: string[],
     supplier_id: number[],
-    buyer_id?: number[],
-    object_id?: number[],
-    city? : string[],
-    created_from?: string | null,
-    created_to?:string | null,
-    q?: string | null
+    buyer_id: number[],
+    object_id: number[],
+    city : string[],
+    created_from: string | null,
+    created_to:string | null,
+    q: string | null
+}
+
+export type DealListItemResponse = {
+    deal: DealListItem
+}
+
+export type DealListItemDeliveriesResponse = {
+    deliveries: DealListItemDelivery[]
+}
+type DealListItemDelivery = {
+    id:number, 
+    number: string, 
+    type: RfqsStatus,
+    status: RfqsStatus, 
+    planned_date: string,
+    time_from: string | null,
+    time_to: string | null,
+    actual_at: string | null,
+    is_overdue: boolean,
+    items_count: number, 
+    object: DealsListDeliveryObject,
+    counterparty: DealListDeliveryCounterparty,
+    deal: DealListDeliveryDeal,
+    rfq: DealListDeliveryDeal
+    rating: number | null,
+    actions: string[],
+    object_note: string | null,
+    responsible: DealListDeliveryResponsible,
+    warehouse: string | null,
+    confirmed_at: string | null,
+    dispatched_at: string | null,
+    accepted_by: string | null,
+    receiver: DealListDeliveryReceiver,
+    items: DealListDeliveryItem[], 
+    photos: [],
+    documents: [],
+    comment: string | null,
+    reject_reason: string | null,
+    rating_comment: string | null,
+    follow_up_delivery: string | null,
+    parent_delivery_id: number | null
+}
+type DealListDeliveryItem = {
+    id: number, 
+    deal_item_id: number, 
+    position: number, 
+    name: string,
+    model: string,
+    brand: string | null,
+    analog_name: string | null,
+    unit: Unit,
+    quantity_planned: number, 
+    quantity_actual: number| null,
+    is_short: boolean
+}
+type DealListDeliveryReceiver = {
+    id:number, 
+    number: string, 
+    full_name: string,
+    short_name: string,
+    role: string,
+    role_label: string,
+    phone: string,
+    email: string | null,
+    avatar_url: string | null,
+    is_me:boolean,
+    whatsapp: string
+}
+type DealListDeliveryResponsible = {
+    id:number, 
+    number: string, 
+    full_name: string,
+    short_name: string,
+    role: string,
+    role_label: string,
+    phone: string,
+    email: string | null,
+    avatar_url: string | null,
+    is_me:boolean
+}
+type DealListDeliveryDeal = {
+    id:number, 
+    number: string
+}
+type DealListDeliveryCounterparty = {
+    id: number, 
+    number: string,
+    type: string, 
+    name: string, 
+    bin: string | null, 
+    logo_url: string | null,
+    city: string,
+    rating: number | null
+}
+type DealsListDeliveryObject = {
+    id:number, 
+    number: string, 
+    type: string,
+    type_label: string,
+    name: string, 
+    display_name: string,
+    city: string, 
+    address: string,
+    map_url: string | null,
+    acceptance_hours: string | null
 }
 export type DealListItem = {
     id:number,
@@ -71,9 +177,11 @@ export type DealListItem = {
     budget: number,
     budget_deviation_percent: number , 
     status: DealStatus,
+    object_note: string,
     rfq: DealRfq,
     coverage: DealCoverage,
     object: DealObject,
+    categories: DealListItemCat[]
     city: string,
     responsible: DealResponsible,
     amount: number, 
@@ -92,7 +200,81 @@ export type DealListItem = {
     alerts: DealItemAlert[],
     rating: number | null,
     actions: string[],
-    supplier: DealSupplier
+    items: DealListItemContent[]
+    supplier: DealSupplier,
+    delivery_groups: DealListItemDeliveryGroup[], 
+    delivery_mode: string, 
+    payment_term: DealListItemPaymentTerm,
+    supplier_comment: string,
+    supplier_attachments: DealAttachment[],
+    buyer_attachments: DealAttachment[],
+    buyer_contacts: DealListItemBuyerContacts
+}
+type DealListItemBuyerContacts = {
+    company: DealListItemBuyerContactsCompany,
+    responsible:DealListItemBuyerContactsResponsible
+}
+type DealListItemBuyerContactsCompany = {
+    address: string, 
+    bin: string, 
+    city: string, 
+    id: number, 
+    email: string | null,
+    logo_url: string | null, 
+    map_url: string | null, 
+    name: string, 
+    number: string, 
+    phone: string, 
+    rating: number | null, 
+    type: string
+}
+type DealListItemBuyerContactsResponsible = {
+    avatar_url: string | null, 
+    email: string | null, 
+    full_name: string, 
+    id: number, 
+    is_me: boolean,
+    number: string, 
+    phone: string, 
+    role: string, 
+    role_label: string,
+    short_name: string,
+    whatsapp: string
+}
+type DealListItemPaymentTerm = {
+    id:number, 
+    name: string,
+    stages: DealListItemPaymentTermStage[]
+}
+type DealListItemPaymentTermStage={
+    percent: number,
+    trigger: string
+}
+type DealListItemContent = {
+    analog_name: string | null, 
+    brand: string | null, 
+    delivery_date: string, 
+    id:number, 
+    is_short: boolean, 
+    model: string, 
+    name: string, 
+    position: number, 
+    price: number,
+    quantity: number, 
+    requested_quantity: number, 
+    rfq_item_id: number, 
+    sum: number, 
+    type: string, 
+    unit: Unit, 
+}
+type DealListItemDeliveryGroup = {
+    delivery_date: string, 
+    positions: number[]
+}
+type DealListItemCat = {
+    id:number, 
+    name: string,
+    parent_id: number | null
 }
 type DealItemAlert = {
     code: string, 
@@ -568,4 +750,81 @@ export type SupplierDealsCount = {
     awaiting_payment:number,
     closed:number,
     in_progress:number
+}
+
+export type SupplierDealDrawerTabs  =  'info' | 'deliveries' | 'payments'| 'documents';
+
+
+export type SupplierDealItemDrawerPaymentResponse = {
+    payments: SupplierDealItemDrawerPayment[]
+}
+type SupplierDealItemDrawerPayment = {
+    id:number, 
+    number: string, 
+    stage: number, 
+    trigger: RfqsStatus, 
+    percent: number, 
+    status: RfqsStatus, 
+    is_overdue: boolean,
+    overdue_days: number, 
+    counterparty: SupplierDealItemDrawerCounterparty, 
+    deal: SupplierDealDrawerDeal,
+    rfq:  SupplierDealDrawerDeal,
+    invoice_number: string | null,
+    invoice_issued_at: string | null,
+    due_date: string | null,
+    amount: number, 
+    paid_amount: number, 
+    remaining: number,
+    paid_at: string | null, 
+    created_at: string,
+    actions: string[]
+}
+type SupplierDealDrawerDeal = {
+    id: number,
+    number: string
+}
+type SupplierDealItemDrawerCounterparty = {
+    id:number, 
+    number: string, 
+    type: string, 
+    name: string, 
+    bin: string | null, 
+    logo_url: string | null, 
+    city: string, 
+    rating: number | null
+}
+
+export type SupplierDealItemDrawerDocumentsResponse = {
+    documents: SupplierDealItemDrawerDocument[]
+}
+
+type SupplierDealItemDrawerDocument = {
+    id: number, 
+    number: string, 
+    external_number: string | null, 
+    type: RfqsStatus, 
+    status: RfqsStatus,
+    counterparty: SupplierDealItemDrawerDocumentCounterParty, 
+    deal: SupplierDealItemDocumentDeal, 
+    rfq: SupplierDealItemDocumentDeal, 
+    delivery: SupplierDealItemDocumentDeal,
+    payment: string | null,
+    files: [],
+    issued_at: string, 
+    created_at: string
+}
+type SupplierDealItemDocumentDeal = {
+    id:number, 
+    number: string
+}
+type SupplierDealItemDrawerDocumentCounterParty = {
+    id:number, 
+    number: string, 
+    type: string, 
+    name: string, 
+    bin: string | null, 
+    logo_url: string | null, 
+    city: string, 
+    rating: number | null
 }

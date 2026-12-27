@@ -103,3 +103,80 @@ export function useSupplierDeals ( params?: SupplierDealsListParams ) {
     });
     return {deals}
 }
+
+export function useSupplierDealItem(id: number ){
+    const dealItem = useQuery({
+        queryKey: ['supplier-deal', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID поставщика');
+            }
+
+            return dealsApi.getSupplierDealItem(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {dealItem}
+}
+
+
+export function useSupplierDealItemDelivery(id: number ){
+    const deliveryData = useQuery({
+        queryKey: ['supplier-deal-delivery', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID поставщика');
+            }
+
+            return dealsApi.getSupplierDealItemDeliveries(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {deliveryData}
+}
+
+export function useSupplierDealItemPayments(id: number ){
+    const payments = useQuery({
+        queryKey: ['supplier-deal-payments', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID ');
+            }
+
+            return dealsApi.getSupplierDealItemPayments(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {payments}
+}
+
+export function useSupplierDealItemDocuments(id: number ){
+    const documents = useQuery({
+        queryKey: ['supplier-deal-documents', id],
+
+        queryFn: ({ signal }) => {
+            if (id === null) {
+                throw new Error('Не указан ID ');
+            }
+
+            return dealsApi.getSupplierDealItemDocuments(id, signal);
+        },
+
+        enabled: id !== null,
+
+        staleTime: 60_000,
+    });
+    return {documents}
+}

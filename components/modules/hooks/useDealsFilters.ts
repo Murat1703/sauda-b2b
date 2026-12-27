@@ -20,6 +20,8 @@ export function useDealsFilters() {
         resetPage: true,
 
         parse: params => ({
+            per_page: Number(params.get('per_page')) ?? 10,
+            page: Number(params.get('per_page')) ?? 1,
             q: params.get('q') ?? '',
             sort: params.get('sort') ?? '',
             status: params.getAll('status'),

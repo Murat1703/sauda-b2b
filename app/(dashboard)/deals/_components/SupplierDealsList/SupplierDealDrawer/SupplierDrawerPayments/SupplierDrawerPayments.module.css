@@ -1,0 +1,55 @@
+.table{
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+}
+.table thead{
+    height: 32px;
+    background: var(--bg-secondary-light, #EDEEEB);
+
+}
+.table thead tr th{
+    padding: 0 12px;
+    text-align: left;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 109.091% */
+    letter-spacing: 0.44px;
+    text-transform: uppercase;
+    color: var(--content-secondary);
+}
+.table thead tr th:last-child{
+    width: 40px;
+}
+.table thead tr th:nth-child(3),
+.table thead tr th:nth-child(4),
+.table thead tr th:nth-child(5),
+.table tbody tr td:nth-child(3),
+.table tbody tr td:nth-child(4),
+.table tbody tr td:nth-child(5){
+    text-align: right;
+}
+.table tbody tr{
+    height: 48px;
+    border-bottom: var(--border-divider, 1px) solid var(--border-thin, rgba(0, 0, 0, 0.07));
+    background: var(--bg-primary, #FFF);
+}
+.table tbody tr td{
+    font-size: 14px;
+    line-height: 16px;
+    padding: 0 12px;
+}
+.invoiceBtn{
+    display: flex;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 4px;
+    border-radius: 11px;
+    background: var(--bg-contrast, #202121);
+    color: var(--bg-white);
+}
+.table tbody tr td span,
+.table tbody tr td button{
+    margin-left: auto;
+}

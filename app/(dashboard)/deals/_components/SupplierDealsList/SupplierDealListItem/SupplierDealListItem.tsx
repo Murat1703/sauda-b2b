@@ -8,11 +8,12 @@ import StatusBadge from '@/components/shared/ui/StatusBadge'
 import Button from '@/components/shared/ui/Button'
 
 type Props = {
-    deal: DealListItem
+    deal: DealListItem,
+    showDrawer: ()=>void;
 }
-export default function SupplierDealListItem({deal}:Props){
+export default function SupplierDealListItem({showDrawer, deal}:Props){
     return(
-        <li className={cls.item}>
+        <li className={cls.item} onClick={showDrawer}>
             <div className={cls.itemInfo}>
                 <div className={cls.itemTitleBlock}>
                     <span className={cls.title}>{deal.number}</span>
