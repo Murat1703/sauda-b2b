@@ -1,3 +1,5 @@
+import { RfqsStatus } from "./rfqs.types";
+
 export type RfqsSupplierResponse = {
     data: RfqsSupplierListItem[],
     current_page: number,
@@ -6,6 +8,10 @@ export type RfqsSupplierResponse = {
     total: number,
     tabs: RfqsSupplierTabs
 }
+
+
+export type RfqsSupplierRfqsTabFilter =  'archived' | 'active' 
+
 export type RfqsSupplierTabFilter = 'all' | 'mine' | 'approval' | 'archived' | 'active' | 'invitations';
 export type RfqsSupplierFilters = {
     per_page: number | 10, 
@@ -59,8 +65,27 @@ export type RfqsSupplierListItem= {
     is_favorite: boolean,
     notes_count: number,
     views_count: number,
-    my_response: string | null,
+    my_response: RfqsSupplierListItemMyResponse | null,
     actions: string[]
+}
+type RfqsSupplierListItemMyResponse = {
+    author: RfqsSupplierListItemMyResponseAuthor,
+    id: number,
+    number: number, 
+    status: RfqsStatus,
+    updated_at: string
+}
+type RfqsSupplierListItemMyResponseAuthor = {
+    avatar_url: string | null,
+    email: string | null, 
+    full_name: string, 
+    id: number, 
+    is_me:boolean, 
+    number: string, 
+    phone: string, 
+    role: string, 
+    role_label: string, 
+    short_name: string
 }
 export type RfqsSupplierListItemBuyer = {
     id: 1,

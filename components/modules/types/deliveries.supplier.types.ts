@@ -1,0 +1,1 @@
+export type DeliveriesSupplierTab = 'active' | 'archived'

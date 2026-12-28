@@ -12,6 +12,7 @@ import { useClickOutside } from "@/components/modules/hooks/useClickOutside";
 import FilterTags from "@/app/(dashboard)/suppliers/_components/FilterTags";
 import SupplierRfqsListItems from "../SupplierRfqsListItems";
 import { useDictionaries } from "@/components/modules/hooks/useDictionaries";
+import Pagination from "@/components/shared/ui/Pagination";
 
 export default function SupplierRfqsList(){
 
@@ -20,21 +21,20 @@ export default function SupplierRfqsList(){
     useClickOutside(sortListRef, ()=>setShowSortList(false))
 
     const { activeTab, setActiveTab } = useQueryTab(
-            'all',
+            'active',
             rfqsSupplierTabFilters,
     );
 
     const {dictionaries} = useDictionaries();
-
-    const {supplierRfqs} = useSupplierRfqs({
-        per_page: 10,
-        page: 1, 
-        tab: activeTab,
-    });
-
     const {filters, setFilter, resetFilters} = useRfqsSuppliersFilters();
 
-    
+    const {supplierRfqs} = useSupplierRfqs({
+        per_page: filters.per_page,
+        page: filters.page, 
+        tab: activeTab,
+        q: filters.q
+    });
+
 
     if (supplierRfqs.isLoading) return <span>Загрузка...</span>
     if (supplierRfqs.isError) return <span>{supplierRfqs.error.message}</span>
@@ -54,14 +54,22 @@ export default function SupplierRfqsList(){
         setShowSortList(false)
     }
 
+    const handleChangePage  = (num:number) => setFilter('page', num) 
+    const handleChangePerPage  = (num:number) => setFilter('per_page', num) 
     console.log(supplierRfqs.data)
 
     const hasFilters = filters.sort!==''
 
+    const tabsList = tabs.map(tab => ({
+        ...tab,
+        count: supplierRfqs.data?.tabs[tab.value] ?? 0
+    }));
+
+
     return(
         <div className={cls.supplierRfqsListWrapper}>
             <Tabs
-                items={tabs}
+                items={tabsList}
                 value={activeTab}
                 onChange={setActiveTab}
             />
@@ -104,7 +112,7 @@ export default function SupplierRfqsList(){
                         <span>По № заявки</span>
                         <ChevronDropDownIcon />
                     </div>
-                    <input placeholder="Поиск"/>
+                    <input placeholder="Поиск" onChange={(e)=>setFilter('q', e.target.value)}/>
                     <SearchIcon />
                 </div>
 
@@ -128,7 +136,14 @@ export default function SupplierRfqsList(){
             </FilterTags>
             }
             {supplierRfqs.data.data.length == 0 && <SupplierRfqsEmtpy />}
-            {supplierRfqs.data.data.length !== 0 && <SupplierRfqsListItems />}
+            {supplierRfqs.data.data.length !== 0 && <SupplierRfqsListItems rfqs={supplierRfqs.data.data}/>}
+            <Pagination 
+                perPage={filters.per_page}
+                lastPage={supplierRfqs.data.last_page}
+                currentPage={filters.page}
+                onPageChange={handleChangePage}
+                onPerPageChange={handleChangePerPage}
+            />
         </div>
     )
 }

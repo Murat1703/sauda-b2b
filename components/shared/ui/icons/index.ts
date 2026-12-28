@@ -150,3 +150,4 @@ export {default as PhoneIcon} from './PhoneIcon'
 export {default as InfoIcon} from './InfoIcon'
 
 export {default as SendIcon} from './SendIcon'
+export {default as NotesIcon} from './NotesIcon'

@@ -1,0 +1,89 @@
+.supplierDeliveries{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    flex: 1 0 0;
+}
+.supplierDeliveriesInner{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    align-self: stretch;
+}
+.summary{
+    display: flex;
+    padding: 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+    border-radius: 24px;
+    background: var(--bg-white);
+}
+.summary > h3{
+    font-size: 24px;
+    line-height: 120%;
+}
+
+.summaryCounts{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+}
+.summaryCount{
+    display: flex;
+    padding: 8px 12px 8px 16px;
+    align-items: center;
+    gap: 8px;
+    flex: 1 0 0;
+    border-radius: 16px;
+    border: 1px solid var(--border-thin, rgba(0, 0, 0, 0.07));
+}
+.summaryCount > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1 0 0;
+}
+.summaryCount > div >h3{
+    font-size: 24px;
+    line-height: 120%;
+}
+.summaryCount > div > span{
+    font-size: 14px;
+    line-height: 16px;
+}
+.summaryCount:last-child > div > h3{
+    color: var(--content-error);
+}
+.filtersLeft{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 0 0;
+}
+.filtersRight{
+    cursor: pointer;
+    display: flex;
+    width: 400px;
+    padding: 7px 10px 7px 12px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 14px;
+    background: var(--bg-white);
+}
+.filtersRight > div{
+    display: flex;
+    padding: 2px 8px 2px 0;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-low, rgba(0, 0, 0, 0.16));
+}
+.filtersRight > input{
+    flex: 1 0 0;
+}
