@@ -12,6 +12,8 @@ export type RfqsSupplierResponse = {
 
 export type RfqsSupplierRfqsTabFilter =  'archived' | 'active' 
 
+export type RfqsSupplierDrawerRfqsTabFilter =  'info' | 'responses' 
+
 export type RfqsSupplierTabFilter = 'all' | 'mine' | 'approval' | 'archived' | 'active' | 'invitations';
 export type RfqsSupplierFilters = {
     per_page: number | 10, 

@@ -21,8 +21,8 @@ export default function SupplierRfqsList(){
     useClickOutside(sortListRef, ()=>setShowSortList(false))
 
     const { activeTab, setActiveTab } = useQueryTab(
-            'active',
-            rfqsSupplierTabFilters,
+        'active',
+        rfqsSupplierTabFilters,
     );
 
     const {dictionaries} = useDictionaries();
