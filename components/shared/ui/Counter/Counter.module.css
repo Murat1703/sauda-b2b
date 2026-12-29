@@ -1,0 +1,20 @@
+.counter{
+    display: flex;
+    height: 20px;
+    min-width: 20px;
+    padding: 4px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 32px;
+    background: var(--bg-accent);
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--bg-white);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 12px; /* 100% */
+    letter-spacing: -0.12px;
+}

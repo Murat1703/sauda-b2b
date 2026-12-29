@@ -8,7 +8,12 @@ export type GetSuppliersParams = {
     last_page?: number;
     total?: number;
     current_page?: number;
-    filters?: SupplierApiFilters;
+    worked_with?: 1 | 0;
+    category_id?: number[];
+    region_id?: number[] ;
+    search_by?: string ;
+    q?: string;
+    // filters?: SupplierApiFilters;
     signal?: AbortSignal;
 };
 
@@ -104,11 +109,13 @@ export type SuppliersResponse = {
 };
 
 export type SupplierFilters = {
-    worked_with: boolean;
-    category_id: number[] | null;
-    region_id: number[] | null;
-    search_by: string | null;
-    q: string | null;
+    per_page: number, 
+    page: number,
+    worked_with: 1 | 0;
+    category_id: number[];
+    region_id: number[] ;
+    search_by: string;
+    q: string;
 };
 
 export type SupplierApiFilters = Omit<

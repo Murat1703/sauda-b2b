@@ -107,5 +107,19 @@ export const rfqsApi = {
             {signal}
         );
         return response.data;
+    },
+    async addFavoriteSupplierRfqs(id:number, signal?:AbortSignal){
+        const response = await api.post(
+            `/procurement/supplier/rfqs/${id}/favorite`,
+            {signal}
+        );
+        return response.data;
+    },
+    async deleteFromFavoriteSupplierRfqs(id:number, signal?:AbortSignal){
+        const response = await api.delete(
+            `/procurement/supplier/rfqs/${id}/favorite`,
+            {signal}
+        );
+        return response.data;
     }
 };

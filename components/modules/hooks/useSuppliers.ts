@@ -11,7 +11,7 @@ export function useSuppliers(
     const queryClient = useQueryClient();
 
     const suppliers = useQuery({
-        queryKey: ['suppliers', params],
+        queryKey: ['suppliers', 'list', params],
 
         queryFn: ({ signal }) =>
             suppliersApi.getSuppliers(params, signal),

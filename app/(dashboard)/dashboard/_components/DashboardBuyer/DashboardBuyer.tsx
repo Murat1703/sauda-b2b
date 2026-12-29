@@ -24,8 +24,6 @@ export default function DashboardBuyer(){
     if (isLoading) return <span>Загрузка</span>
     if (isError) return <span>{error.message}</span>
 
-    console.log(data)
-
     return(
         <div className={cls.dashBoardBuyerWrapper}>
             <div className={cls.dashBoardMetricsContent}>

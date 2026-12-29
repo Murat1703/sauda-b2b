@@ -7,6 +7,7 @@
     border-radius: 20px;
     background: var(--bg-primary, #FFF);
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.04), 0 2px 6px 0 rgba(0, 0, 0, 0.08);
+    cursor: pointer;
 }
 .supplierInfo{
     display: flex;
@@ -132,7 +133,14 @@
     width: 40px;
     height: 40px;
     border-radius: 48px;
+    position: relative;
+}
+.supplierItemActions > button >div:last-child{
+    display: none
 }
 .supplierItemActions > button:hover{
     background-color: var(--hover-low);
+}
+.supplierItemActions > button:hover>div:last-child{
+    display: flex;
 }

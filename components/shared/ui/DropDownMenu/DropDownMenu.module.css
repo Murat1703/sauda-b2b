@@ -1,0 +1,22 @@
+.list{
+    position: absolute;
+    top: 50px;
+    left: 0;
+    background: var(--bg-white);
+    border-radius: 15px;
+    min-width: 100%;
+    max-height: 170px;
+    cursor: pointer;
+    overflow-y: auto;
+}
+.list > li{
+    text-align: left;
+    font-size: 14px;
+    line-height: 16px;
+    width: 100%;
+    padding: 5px 10px;
+    align-self: stretch;
+}
+.list > li:hover{
+    background: var(--border-low);
+}

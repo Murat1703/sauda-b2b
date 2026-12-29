@@ -1,7 +1,7 @@
 import Drawer from "@/components/shared/ui/Drawer"
 import cls from './SupplierRfqsDrawer.module.css'
-import { ChevronDropDownIcon, ClockIcon, CloseIcon, CopyIcon, DeliveriesIcon, DownloadIcon, FavoriteIcon, MessageIcon, MoreIcon, PaymentIcon, SendIcon, ViewIcon } from "@/components/shared/ui/icons"
-import { useRfqsItem, useSupplierRfqsItem } from "@/components/modules/hooks/useRfqs"
+import { ChevronDropDownIcon, ClockIcon, CloseIcon, CopyIcon, DeliveriesIcon, DownloadIcon, FavoriteFilledIcon, FavoriteIcon, MessageIcon, MoreIcon, PaymentIcon, SendIcon, ViewIcon } from "@/components/shared/ui/icons"
+import { useRfqsItem, useSupplierAddFavoriteRfqsItem, useSupplierRfqsItem } from "@/components/modules/hooks/useRfqs"
 import Title from "@/components/shared/ui/Title"
 import Image from "next/image"
 import NoteIcon from "@/components/shared/ui/icons/NotesIcon"
@@ -11,6 +11,7 @@ import Link from "next/link"
 import { rfqsSupplierDrawerTabFilters, tabs } from "./supplierrfqs.drawer.tabs.config"
 import { useQueryTab } from "@/components/modules/hooks/useQueryTab"
 import Tabs from "@/components/shared/ui/Tabs"
+import SupplierRfqsDrawerResponses from "../SupplierRfqsDrawerResponses"
 
 type Props = {
     id: number, 
@@ -24,13 +25,25 @@ export default function SupplierRfqsDrawer({id, onClose}:Props){
         rfqsSupplierDrawerTabFilters,
     );
 
+    const {addFavoriteRfqs} = useSupplierAddFavoriteRfqsItem();
+
 
     if (rfqsItem.isLoading) return <span>Загрузка...</span>
     if (rfqsItem.isError) return <span>{rfqsItem.error.message}</span>
     if (!rfqsItem.data) return
 
     const hasResponse = rfqsItem.data.rfq.responses.length > 0
+    console.log('activeTab = ',activeTab)
+    console.log('rfq = ',rfqsItem.data.rfq)
 
+    const handleAddToFavorite = (id:number) => {
+        addFavoriteRfqs.mutate(
+            {id}, 
+            {
+                onSuccess: ()=>console.log('success')
+            }
+        )
+    }
 
     return(
         <Drawer onClose={onClose}>
@@ -58,6 +71,7 @@ export default function SupplierRfqsDrawer({id, onClose}:Props){
                 </div>
 
                 }
+                {activeTab=='info' && 
                 <div className={cls.content}>
                     <div className={cls.contentItem}>
                         <div className={cls.contentItemTitle}>
@@ -322,7 +336,10 @@ export default function SupplierRfqsDrawer({id, onClose}:Props){
                         </div>
                     </div>
 
-                </div>
+                </div>}
+                {activeTab=='responses' && 
+                <SupplierRfqsDrawerResponses />
+                }
                 <div className={cls.footer}>
                     {rfqsItem.data.rfq.responses.length == 0 &&
                     <button className={cls.resonseActionBtn}>
@@ -337,8 +354,8 @@ export default function SupplierRfqsDrawer({id, onClose}:Props){
                         <MessageIcon />
                         <span>Чат с закупщиком</span>
                     </button>
-                    <button>
-                        <FavoriteIcon />
+                    <button onClick={()=>handleAddToFavorite(id)}>
+                        {rfqsItem.data.rfq.is_favorite ? <FavoriteFilledIcon />:<FavoriteIcon />}
                     </button>
                     <button>
                         <MoreIcon />

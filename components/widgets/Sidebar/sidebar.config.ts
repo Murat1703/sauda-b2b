@@ -121,7 +121,7 @@ export const sideBarSupplierNavigation = [
     },
     {
         title: 'Приглашения',
-        href: '/rfqs/invations',
+        href: '/inivations',
         icon: InvitesIcon,
         filledIcon: InvitesFilledIcon
     },

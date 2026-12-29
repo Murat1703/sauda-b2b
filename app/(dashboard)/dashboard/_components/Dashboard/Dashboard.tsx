@@ -8,9 +8,7 @@ export default function Dashboard(){
 
     const side = useAuthStore(state => state.user?.side);
 
-    if (!side){
-        return <span>Загрузка...</span>
-    }
+    if (!side){return <span>Загрузка...</span>}
 
     switch (side) {
         case 'buyer':
@@ -22,5 +20,4 @@ export default function Dashboard(){
         default:
             return null;
     }
-
 }

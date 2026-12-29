@@ -1,18 +1,35 @@
-import { CommentIcon, FavoriteIcon, NotesIcon } from '@/components/shared/ui/icons';
+import { CommentIcon, FavoriteFilledIcon, FavoriteIcon, NotesIcon } from '@/components/shared/ui/icons';
 import cls from './SupplierRfqsListItem.module.css'
 import type { RfqsSupplierListItem } from '@/components/modules/types/rfqs.supplier.types'
 import Image from 'next/image';
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate';
 import StatusBadge from '@/components/shared/ui/StatusBadge';
+import { useDeleteDrafts, useSupplierAddFavoriteRfqsItem, useSupplierDeleteFromFavoriteRfqsItem } from '@/components/modules/hooks/useRfqs';
+import { useState } from 'react';
+import SnackBar from '@/components/shared/ui/SnackBar/SnackBar';
 
 type Props = {
     rfq: RfqsSupplierListItem,
     showDrawer: (id:number)=>void
 }
 export default function SupplierRfqsListItem({rfq, showDrawer}:Props){
+    const {addFavoriteRfqs} = useSupplierAddFavoriteRfqsItem();
+    const {deleteFromFavoritesRfqs} = useSupplierDeleteFromFavoriteRfqsItem()
+
+    const [snackBarText, setSnackBarText] = useState<string | null>(null)
+    
+    const handleAddFavorite = (id:number)=>{
+        addFavoriteRfqs.mutate({id}, {onSuccess: ()=>setSnackBarText('Успешно добавлено в избранное')})
+    }
+   const handleDeleteFromFavorite = (id:number)=>{
+        deleteFromFavoritesRfqs.mutate({id}, {onSuccess: ()=>setSnackBarText('Успешно удалено из избранного')})
+    }
+
+    const handleCloseSnackBar = () => setSnackBarText(null)
+
     return(
-        <li className={cls.rfqItem} onClick={()=>showDrawer(rfq.id)}>
-            <div>
+        <li className={cls.rfqItem} >
+            <div onClick={()=>showDrawer(rfq.id)}>
                 <div className={cls.rfqItemTitle}>
                     <div className={cls.rfqItemTitleContent}>
                         <div>
@@ -60,8 +77,9 @@ export default function SupplierRfqsListItem({rfq, showDrawer}:Props){
                 </div>
             </div>
             <div className={cls.rfqItemButtons}>
-                <button>
-                    <FavoriteIcon />
+                <button onClick={rfq.is_favorite==true ? () =>handleDeleteFromFavorite(rfq.id)
+                    : ()=>handleAddFavorite(rfq.id)}>
+                    {rfq.is_favorite == true ? <FavoriteFilledIcon /> :       <FavoriteIcon />}
                 </button>
                 <button>
                     <CommentIcon />
@@ -73,6 +91,7 @@ export default function SupplierRfqsListItem({rfq, showDrawer}:Props){
                     }
                 </button>
             </div>
+            {snackBarText !==null && <SnackBar text={snackBarText} onClose={handleCloseSnackBar}/>}
         </li>
     )
 }

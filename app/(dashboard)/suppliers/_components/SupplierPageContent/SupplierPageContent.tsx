@@ -21,6 +21,10 @@ import { useCategories } from '@/components/modules/hooks/useCategories';
 import FilterTagsCategories from '../FilterTags/FilterTagsCategories';
 import {CloseCircleIcon} from '@/components/shared/ui/icons'
 import SupplierInviteModal from '../SupplierInviteModal';
+import DropDownMenu from '@/components/shared/ui/DropDownMenu/DropDownMenu';
+import FilterTags from '../FilterTags';
+import { findCategoryById } from '@/components/shared/lib/categories/findCategoryById';
+import { useDictionaries } from '@/components/modules/hooks/useDictionaries';
 
 export default function SupplierPageContent(){
 
@@ -30,6 +34,7 @@ export default function SupplierPageContent(){
   const [showSearchBy, setShowSearchBy] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
 
+  const {dictionaries} = useDictionaries();
 
   const { activeTab, setActiveTab } = useQueryTab(
         'all',
@@ -49,23 +54,19 @@ export default function SupplierPageContent(){
     }
   } = useSuppliers({
     tab:activeTab,
-    page,
-    per_page: perPage,
-    filters: {
-      ...filters,
-      worked_with: filters.worked_with ? 1 : undefined
-    }
+    page: filters.page,
+    per_page: filters.per_page,
+    worked_with: filters.worked_with,
+    category_id: filters.category_id,
+    region_id: filters.region_id,
+    search_by: filters.search_by,
+    q: filters.q,
   });
   
   const supplierTabs = tabs.map(tab => ({
       ...tab,
       count: data?.tabs[tab.value] ?? 0,
   }));
-
-    const handlePerPageChange = (value: number) => {
-        setPerPage(value);
-        setPage(1);
-    };
 
       const { 
         categories: {
@@ -75,6 +76,17 @@ export default function SupplierPageContent(){
           isFetching: isCategoriesFetching,
         }
       } = useCategories();
+
+    if (dictionaries.isLoading) return <span>Загрузка...</span>
+    if (dictionaries.isError) return <span>{dictionaries.error.message}</span>
+    if (!dictionaries.data) return 
+
+    const handlePerPageChange = (value: number) => {
+        setPerPage(value);
+        setPage(1);
+    };
+
+
 
 
     if (categoriesData==undefined || isCategoriesLoading) return <div>Загрузка...</div>;
@@ -98,7 +110,6 @@ export default function SupplierPageContent(){
 
     const handleAddCategory = (categoryId:number) =>{
       const selected = filters.category_id ?? [];
-
       setFilter(
           'category_id',
           selected.includes(categoryId)
@@ -112,7 +123,7 @@ export default function SupplierPageContent(){
     const handleSwitcherClick = () => {
       setFilter(
           'worked_with',
-          !filters.worked_with
+          filters.worked_with == 1? 0: 1,
       );
       setPage(1);
     }
@@ -136,6 +147,7 @@ export default function SupplierPageContent(){
   const selectedCategories = categoriesData?.categories.filter(
       category => filters?.category_id?.includes(category.id)
   ) ?? [];
+  const hasFilter = filters?.category_id?.length > 0
 
     return(
         <>
@@ -162,11 +174,12 @@ export default function SupplierPageContent(){
                   <ChevronDropDownIcon />
                 </div>
                 {showFilterTags && 
-                <FilterTagsCategories 
-                  categoriesList={categoriesData?.categories} 
-                  addCategory={handleAddCategory} 
-                  onClose={handleCloseFilterTags} 
-                />}
+                <DropDownMenu 
+                    categories={categoriesData.categories} 
+                    onClose={()=>setShowFilterTags(false)}
+                    selectCategory={handleAddCategory}
+                />
+                }
               </FilterButton>
               <FilterButton>
                 <span>Регион</span>
@@ -175,7 +188,7 @@ export default function SupplierPageContent(){
                 </div>
               </FilterButton>
               <div className={cls.recommendedBtn}>
-                <Switcher onClick={handleSwitcherClick} active={filters.worked_with} />
+                <Switcher onClick={handleSwitcherClick} active={filters.worked_with==1} />
                 <span>С кем уже работали</span>
               </div>
             </div>
@@ -219,20 +232,25 @@ export default function SupplierPageContent(){
               </div>
             </div>
           </FiltersList>
-          {selectedCategories.length!==0 && (
-            <div className={cls.selectedFilters}>
-              {selectedCategories.map((category) => (
-                <div key={category.id}>
-                  <div className={cls.label}>
-                    <span>Категория:</span>
-                    <span>{category.name}</span>
-                  </div>
-                  <button onClick={()=> handleRemoveCategory(category.id)}>
+          {hasFilter && (
+            <FilterTags>
+              {filters.category_id.length > 0 && 
+                filters.category_id.map((cat, index)=>(
+                  <button key={index} onClick={()=>handleRemoveCategory(cat)}>
+                    <div>
+                      <span>Категория</span>
+                      <span>
+                        {findCategoryById(
+                                categoriesData.categories ?? [],
+                                cat)?.name ?? cat}
+                      </span>
+                    </div>
                     <CloseCircleIcon />
                   </button>
-                </div>
-              ))}
-            </div>
+                ))
+              }
+              <FilterButton onClick={()=>resetFilters()}>Очистить</FilterButton>
+            </FilterTags>
           )}
           {isError ? (
               <span>{error.message}</span>

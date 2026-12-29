@@ -151,3 +151,6 @@ export {default as InfoIcon} from './InfoIcon'
 
 export {default as SendIcon} from './SendIcon'
 export {default as NotesIcon} from './NotesIcon'
+
+
+export {default as TooltipArrow} from './TooltipArrow'

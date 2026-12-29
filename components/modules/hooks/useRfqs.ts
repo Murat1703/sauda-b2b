@@ -264,3 +264,50 @@ export function useSupplierRfqsItem(id?: number | null) {
     });
     return {rfqsItem}
 }
+
+
+export function useSupplierAddFavoriteRfqsItem() {
+    const queryClient = useQueryClient();
+
+    const addFavoriteRfqs = useMutation({
+        mutationKey: ['supplier-rfqs', 'list', 'favorite'],
+
+        mutationFn: ({
+            id
+        }: {
+            id: number;
+        }) => rfqsApi.addFavoriteSupplierRfqs(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['supplier-rfqs', 'list']
+            });
+        }
+    });
+
+    return { addFavoriteRfqs };
+
+}
+
+export function useSupplierDeleteFromFavoriteRfqsItem() {
+    const queryClient = useQueryClient();
+
+    const deleteFromFavoritesRfqs = useMutation({
+        mutationKey: ['supplier-rfqs', 'list', 'favorite', 'delete'],
+
+        mutationFn: ({
+            id
+        }: {
+            id: number;
+        }) => rfqsApi.deleteFromFavoriteSupplierRfqs(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['supplier-rfqs', 'list']
+            });
+        }
+    });
+
+    return { deleteFromFavoritesRfqs };
+
+}

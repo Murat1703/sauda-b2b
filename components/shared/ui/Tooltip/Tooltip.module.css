@@ -1,0 +1,24 @@
+.tooltipWrapper{
+    display: flex;
+    gap: 0;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    /* left: -50%;
+    top: -20px;  */
+    margin-left: -40px;
+    margin-top: -60px;
+    width: fit-content;
+    color: var(--bg-white);
+    font-size: 14px;
+    line-height: 16px;
+    z-index: 1000;
+}
+.tooltipWrapper > span{
+    text-align: left;
+    width: fit-content;
+    border-radius: 8px;
+    padding: 4px 8px;
+    background: var(--bg-contrast);
+    white-space: nowrap;
+}

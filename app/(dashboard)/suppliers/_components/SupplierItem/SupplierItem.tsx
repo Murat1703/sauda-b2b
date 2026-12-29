@@ -7,6 +7,8 @@ import CategoryBadge from '@/components/shared/ui/CategoryBadge'
 import SupplierDrawer from '../SupplierDrawer/SupplierDrawer'
 import { useDrawer } from '@/components/modules/hooks/useDrawer'
 import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers'
+import Tooltip from '@/components/shared/ui/Tooltip'
+import Counter from '@/components/shared/ui/Counter'
 
 type suppplierItemProps = {
     item: Supplier
@@ -79,12 +81,17 @@ export default function SupplierItem({item}: suppplierItemProps){
                     {isFavorite
                     ?<FavoriteFilledIcon />
                     :<FavoriteIcon />}
+                    <Tooltip text='В избранное'/>
                 </button>
                 <button>
                     <NoteBookIcon />
+                    {(item.notes_count || item.notes_count!==0) && <Counter value={item.notes_count} />}
+
+                    <Tooltip text='Мои заметки'/>
                 </button>
                 <button onClick={()=>handleToOpenDrawer(item.id)}>
                     <ShowMoreIcon />
+                    <Tooltip text='Детали'/>
                 </button>
             </div>
         </div>

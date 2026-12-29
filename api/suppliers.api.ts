@@ -1,22 +1,18 @@
 import { api } from '@/components/shared/api/client';
 import type { SuppliersResponse, GetSuppliersParams,SupplierFilters, SuppliersInvite, SupplierBlackListReasonParams } from '@/app/(dashboard)/suppliers/suppliers.types';
-
+import { cleanParams } from '@/components/shared/lib/cleanParams';
 
 
 export const suppliersApi = {
     async getSuppliers(
-        params: GetSuppliersParams = {},
+        params: GetSuppliersParams,
         signal?: AbortSignal,
     ) {
-        const { filters, ...rest } = params;
 
         const { data } = await api.get<SuppliersResponse>(
             '/procurement/suppliers',
             {
-                params: {
-                    ...rest,
-                    ...filters
-                },
+                params : cleanParams(params),
                 signal,
             }
         );
