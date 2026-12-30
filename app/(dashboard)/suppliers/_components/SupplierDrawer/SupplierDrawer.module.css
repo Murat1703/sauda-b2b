@@ -2,7 +2,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 3;
+    z-index: 100;
     width: 100%;
     height: 100dvh;
     background: var(--border-low);
@@ -93,6 +93,14 @@
     align-items: flex-end;
     align-self: stretch;
     gap: 10px;
+}
+.supplierDrawerFooter > button{
+    display: flex;
+    padding: 9px 16px;
+    align-items: center;
+    gap: 6px;
+    border-radius: 15px;
+    background: var(--Bg-Secondary, #E3E5E2);
 }
 .supplierDrawerFooterBtn{
     background: var(--bg-secondary);

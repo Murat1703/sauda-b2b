@@ -7,6 +7,9 @@
     height: 100%;
     overflow-y: auto;
 }
+.supplierDrawerContent > div:nth-child(1){
+    background: var(--bg-white);
+}
 .responsesDrawerContent{
     background: var(--bg-secondary);
 }
@@ -34,4 +37,12 @@
 .categoriesList > span{
     padding: 4px 8px;
     color: var(--content-primary);
+}
+.scrolled{
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-self: stretch;
+    height: 100%;
+    overflow-y: auto;
 }

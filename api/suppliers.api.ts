@@ -32,6 +32,12 @@ export const suppliersApi = {
         );
         return response.data;
     },
+    async deleteSupplierFromBlackList(id:number){
+        const response = await api.delete(
+            `/procurement/suppliers/${id}/blacklist`
+        );
+        return response.data;
+    },
     async deleteSuppliersFromFavorite(supplierId: number) {
         const response = await api.delete(
             `/procurement/suppliers/${supplierId}/favorite`

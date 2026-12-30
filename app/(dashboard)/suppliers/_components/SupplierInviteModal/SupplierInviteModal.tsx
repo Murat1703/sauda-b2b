@@ -2,7 +2,7 @@ import { CloseIcon } from '@/components/shared/ui/icons'
 import cls from './SupplierInviteModal.module.css'
 import Title from '@/components/shared/ui/Title'
 import Button from '@/components/shared/ui/Button'
-import { useSuppliers } from '@/components/modules/hooks/useSuppliers'
+import { useInviteSupplier, useSuppliers } from '@/components/modules/hooks/useSuppliers'
 import { useRef, useState } from 'react'
 import { SuppliersInvite } from '../../suppliers.types'
 import CheckFiledIcon from '@/components/shared/ui/icons/CheckFilledIcon'
@@ -13,7 +13,7 @@ type props = {
 }
 export default function SupplierInviteModal({onClose}:props){ 
 
-    const {inviteSupplier} = useSuppliers()
+    const {inviteSupplier} = useInviteSupplier()
 
     const [form, setForm] = useState<SuppliersInvite>({
         company_name: '', 

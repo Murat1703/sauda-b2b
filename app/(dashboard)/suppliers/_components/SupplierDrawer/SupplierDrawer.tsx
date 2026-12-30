@@ -1,11 +1,10 @@
 import Title from '@/components/shared/ui/Title';
 import cls from './SupplierDrawer.module.css'
 import Image from 'next/image';
-import { CloseIcon, FavoriteFilledIcon, FavoriteIcon, MessageIcon, MoreIcon, NoteBookIcon } from '@/components/shared/ui/icons';
+import { CancelIcon, CloseIcon, FavoriteFilledIcon, FavoriteIcon, MessageIcon, MoreIcon, NoteBookIcon } from '@/components/shared/ui/icons';
 import SupplierDrawerContent from './SupplierDrawerContent';
-import Button from '@/components/shared/ui/Button';
 import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSuppliers';
-import { useSuppliers } from '@/components/modules/hooks/useSuppliers';
+import { useSupplierDeleteFromBlackList, useSupplierItem, useSuppliers } from '@/components/modules/hooks/useSuppliers';
 import { useState } from 'react';
 import SupplierBlackListModal from './SupplierBlackListModal';
 
@@ -23,12 +22,12 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
             isLoading,
             error
         }
-    } = useSuppliers({},id);
+    } = useSupplierItem(id);
 
     const [showBlackListModal, setShowBlackListModal] = useState(false)
 
-
     const {toggleFavorite} = useSupplierFavorite()
+    const {deleteFromBlackList} = useSupplierDeleteFromBlackList(id);
 
     if (isLoading) return 
     if (error) return <span>{error?.message}</span>
@@ -44,6 +43,12 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
             isFavorite: data.supplier.is_favorite,
         });
     };
+
+    const handleDeleteFromBlacklist= (id:number) =>{
+        deleteFromBlackList.mutate({id},
+            {onSuccess: () =>console.log('success')}
+        )
+    }
 
 
     const handleOpenModalBlackList = () => {
@@ -83,26 +88,32 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                     </div>
                     <SupplierDrawerContent id={id} data={data.supplier}/>
                     <div className={cls.supplierDrawerFooter}>
-                        <Button className={cls.supplierDrawerFooterBtn}>
+                        <button className={cls.supplierDrawerFooterBtn}>
                             <MessageIcon />
                             <span>Написать</span>
-                        </Button>
-                        <Button className={cls.supplierDrawerFooterBtn} onClick={handleFavorite}>
+                        </button>
+                        {data.supplier.is_blacklisted && 
+                        <button onClick={()=>handleDeleteFromBlacklist(id)}>
+                            <CancelIcon />
+                            <span>Убрать из ЧС</span>
+                        </button>}
+                        {!data.supplier.is_blacklisted && 
+                        <button className={cls.supplierDrawerFooterBtn} onClick={handleFavorite} disabled={data.supplier.is_blacklisted}>
                             {isFavorite ?
                             <FavoriteFilledIcon/> :<FavoriteIcon />}                            
                             <span>
                                 {isFavorite ?
                                 'В избранном': 'В избранное'}
                             </span>
-                        </Button>
-                        <Button className={cls.supplierDrawerFooterBtn}>
+                        </button>}
+                        <button className={cls.supplierDrawerFooterBtn}>
                             <NoteBookIcon />
                             {data.supplier.notes_count !== 0 &&  <span className={cls.notesCounter}>{data.supplier.notes_count}</span>}
                             <span>Мои заметки</span>
-                        </Button>
-                        <Button className={`${cls.moreIcon}`} onClick={handleOpenModalBlackList}>
+                        </button>
+                        <button className={`${cls.moreIcon}`} onClick={handleOpenModalBlackList}>
                             <MoreIcon />
-                        </Button>
+                        </button>
                     </div>
                 </div>
             </div>

@@ -1,24 +1,42 @@
 import { useClickOutside } from '@/components/modules/hooks/useClickOutside';
 import cls from './DropDownMenu.module.css'
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { Category } from '@/components/modules/types/responses.types';
 
 
+type searchBy = {
+    value: string, 
+    label: string
+}
 type Props ={
     categories?: Category[],
-    selectCategory: (id:number)=>void, 
-    // list: [], 
-    onClose: ()=>void
+    selectCategory?: (id:number)=>void, 
+    onClose: ()=>void,
+    searchBy?: searchBy[],
+    selectSearchBy?: (label:string)=>void
 }
-export default function DropDownMenu({categories, onClose, selectCategory}:Props){
+export default function DropDownMenu({searchBy, selectSearchBy, categories, onClose, selectCategory}:Props){
 
     const dropDownRef = useRef<HTMLUListElement>(null);
     useClickOutside(dropDownRef, onClose);
 
     return(
         <ul className={cls.list} ref={dropDownRef}>            
-            {categories && categories?.map((item, index)=>(
-                <li key={item.id} onClick={(e)=>{e.stopPropagation();selectCategory(item.id); onClose()}}>{item.name}</li>
+            {categories && categories?.map((item)=>(
+                <Fragment key={item.id} >
+                    <li key={item.id} onClick={(e)=>{e.stopPropagation();selectCategory?.(item.id); onClose()}}>{item.name}</li>
+                    {item.children && 
+                        item.children.map((childItem)=>(
+                            <li key={childItem.id} onClick={(e)=>{e.stopPropagation();selectCategory?.(childItem.id); onClose()}}>
+                                {childItem.name}
+                            </li>
+
+                        ))
+                    }
+                </Fragment>
+            ))}
+            {searchBy && searchBy.map((item, index)=>(
+                <li key={index} onClick={(e)=>{e.stopPropagation();selectSearchBy?.(item.value); onClose()}}>{item.label}</li>
             ))}
         </ul>
     )

@@ -6,9 +6,7 @@ import type {  GetSuppliersParams, SupplierBlackListReasonParams, SuppliersInvit
 
 export function useSuppliers(
     params: GetSuppliersParams = {},
-    id: number | null = null
 ) {
-    const queryClient = useQueryClient();
 
     const suppliers = useQuery({
         queryKey: ['suppliers', 'list', params],
@@ -19,6 +17,13 @@ export function useSuppliers(
         staleTime: 30_000,
     });
 
+
+    return  {suppliers}
+
+}
+
+
+export function useSupplierItem(id:number){
     const supplier = useQuery({
         queryKey: ['supplier', id],
 
@@ -34,7 +39,11 @@ export function useSuppliers(
 
         staleTime: 60_000,
     });
+    return {supplier}
+}
 
+export function useInviteSupplier(){
+    const queryClient = useQueryClient();
     const inviteSupplier = useMutation({
 
         mutationKey: ['suppliers', 'invite'],
@@ -48,24 +57,11 @@ export function useSuppliers(
             });
         }
     });
+    return {inviteSupplier}
+}
 
-    const blackListSupplier = useMutation({
-
-        mutationKey: ['suppliers', 'blacklist'],
-
-        mutationFn: ({params, id}: {
-            params: SupplierBlackListReasonParams;
-            id: number;
-        }) => 
-            suppliersApi.addSupplierToBlackList(params, id),
-
-        onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: ['suppliers']
-            });
-        }
-    });
-
+export function useAddFavoriteSupplier(){
+    const queryClient = useQueryClient();
     const addFavorite = useMutation({
         mutationFn: (id: number) =>
             suppliersApi.addSupplierToFavorite(id),
@@ -76,6 +72,11 @@ export function useSuppliers(
             });
         },
     });
+    return {addFavorite}
+}
+
+export function useRemoveFavoriteSupplier(){
+    const queryClient = useQueryClient();
 
     const removeFavorite = useMutation({
         mutationFn: (id: number) =>
@@ -88,12 +89,57 @@ export function useSuppliers(
         },
     });
 
-    return {
-        suppliers,
-        supplier,
-        addFavorite,
-        blackListSupplier,
-        removeFavorite,
-        inviteSupplier
-    };
+    return {removeFavorite}
+}
+
+export function useBlackListSupplier(id:number){
+    const queryClient = useQueryClient();
+
+    const blackListSupplier = useMutation({
+
+        mutationKey: ['suppliers', 'blacklist', id],
+
+        mutationFn: ({params, id}: {
+            params: SupplierBlackListReasonParams;
+            id: number;
+        }) => 
+            suppliersApi.addSupplierToBlackList(params, id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers']
+            });
+            await queryClient.invalidateQueries({
+                queryKey: ['supplier', id]
+            });
+        }
+    });
+
+    return {blackListSupplier}
+}
+
+export function useSupplierDeleteFromBlackList(id:number){
+    const queryClient = useQueryClient();
+
+    const deleteFromBlackList = useMutation({
+
+        mutationKey: ['suppliers', 'blacklist', id],
+
+        mutationFn: ({id}: {
+            id: number;
+        }) => 
+            suppliersApi.deleteSupplierFromBlackList(id),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['suppliers']
+            });
+            await queryClient.invalidateQueries({
+                queryKey: ['supplier', id]
+            });
+            
+        }
+    });
+
+    return {deleteFromBlackList}
 }

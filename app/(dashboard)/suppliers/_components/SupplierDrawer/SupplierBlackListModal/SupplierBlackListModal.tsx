@@ -3,9 +3,10 @@ import cls from './SupplierBlackListModal.module.css'
 import Title from '@/components/shared/ui/Title';
 import Button from '@/components/shared/ui/Button';
 import { useState } from 'react';
-import { useSuppliers } from '@/components/modules/hooks/useSuppliers';
+import { useBlackListSupplier, useSuppliers } from '@/components/modules/hooks/useSuppliers';
 import { SupplierBlackListReasonParams } from '../../../suppliers.types';
 import type { Supplier } from '../../../suppliers.types';
+import { useDictionaries } from '@/components/modules/hooks/useDictionaries';
 type Props = {
     supplier: Supplier,
     onClose: ()=>void;
@@ -17,13 +18,26 @@ export default function SupplierBlackListModal ({supplier, onClose}:Props) {
     const [showList, setShowList] = useState(false);
     const [reason, setReason] = useState('Недобросовестный поставщик');
 
+    const {dictionaries} = useDictionaries();
+
     const [reasonText, setReasonText] = useState('')
     const handleShowList = () =>{
         setShowList(true)
     }
-    const list = ['Недобросовестный поставщик','Срыв сроков','Не корректное поведение на площадке','Другое']
 
-    const {blackListSupplier} = useSuppliers()
+    const {blackListSupplier} = useBlackListSupplier(supplier.id);
+
+    if (dictionaries.isLoading) return <span>Загрузка...</span>
+    if (dictionaries.isError) return <span>{dictionaries.error.message}</span>
+    if (!dictionaries.data) return 
+
+    const list = [    ...(dictionaries.data?.reasons.blacklist ?? []),
+    {
+        id: -1,
+        context: 'blacklist',
+        name: 'Другое',
+    }]
+
 
     const handleSelectReason = (reason:string) =>{
         setReason(reason);
@@ -76,8 +90,8 @@ export default function SupplierBlackListModal ({supplier, onClose}:Props) {
                                 {showList==true && 
                                 <ul className={cls.reasonListContent} onClick={(e)=>e.stopPropagation()}>
                                     {list.map((item, index)=>
-                                        <li key={index} onClick={()=>handleSelectReason(item)}>
-                                            {item}
+                                        <li key={index} onClick={()=>handleSelectReason(item.name)}>
+                                            {item.name}
                                         </li>
                                     )}
                                 </ul>}

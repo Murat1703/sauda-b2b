@@ -5,9 +5,8 @@ import { useQueryTab } from '@/components/modules/hooks/useQueryTab';
 import Tabs from '@/components/shared/ui/Tabs';
 import SupplierDrawerInfo from '../SupplierDrawerInfo';
 import Title from '@/components/shared/ui/Title';
-import { SupplierCategory, SupplierInfo } from '../../../suppliers.types';
+import { SupplierInfo } from '../../../suppliers.types';
 import CategoryBadge from '@/components/shared/ui/CategoryBadge';
-import { act } from 'react';
 import SupplierDrawerResponses from '../SupplierDrawerResponses';
 import SupplierDrawerDeals from '../SupplierDrawerDeals';
 
@@ -23,8 +22,7 @@ export default function SupplierDrawerContent({id, data}:props){
         allowedDrawerTabs,
         'supplier_tab'
     );
-
-
+    
     return(
         <div className={`${cls.supplierDrawerContent} ${(activeTab=='responses'  || activeTab=='deals')? cls.responsesDrawerContent: ''}`}>
             <Tabs 
@@ -32,38 +30,40 @@ export default function SupplierDrawerContent({id, data}:props){
                 value={activeTab}
                 onChange={setActiveTab}
             />
-            {activeTab == 'info' && <SupplierDrawerInfo id={id}/>}
-            {activeTab == 'responses' && <SupplierDrawerResponses id={id}/>}
-            {activeTab == 'deals' && <SupplierDrawerDeals id={id}/>}
-            <div className={cls.supplierDrawerInfoItem}>
-                <Title as='h4' size='md'>
-                    Категории
-                </Title>
-                <div className={cls.categoriesList}>
-                    {data.categories.map((category, index)=>{
-                        return(
-                        <CategoryBadge 
-                            key={index}
-                            category={category.name} 
-                        />
-                    )
-                    })}
+            <div className={cls.scrolled}>
+                {activeTab == 'info' && <SupplierDrawerInfo id={id}/>}
+                {activeTab == 'responses' && <SupplierDrawerResponses id={id}/>}
+                {activeTab == 'deals' && <SupplierDrawerDeals id={id}/>}
+                <div className={cls.supplierDrawerInfoItem}>
+                    <Title as='h4' size='md'>
+                        Категории
+                    </Title>
+                    <div className={cls.categoriesList}>
+                        {data.categories.map((category, index)=>{
+                            return(
+                            <CategoryBadge 
+                                key={index}
+                                category={category.name} 
+                            />
+                        )
+                        })}
+                    </div>
                 </div>
-            </div>
-            <div className={cls.supplierDrawerInfoItem}>
-                <Title as='h4' size='md'>
-                    О поставщике
-                </Title>
-                <div>
-                    <p>{data.about}</p>
+                <div className={cls.supplierDrawerInfoItem}>
+                    <Title as='h4' size='md'>
+                        О поставщике
+                    </Title>
+                    <div>
+                        <p>{data.about}</p>
+                    </div>
                 </div>
-            </div>
-            <div className={cls.supplierDrawerInfoItem}>
-                <Title as='h4' size='md'>
-                    Вложения
-                </Title>
-                <div className={cls.attachments}>
-                    
+                <div className={cls.supplierDrawerInfoItem}>
+                    <Title as='h4' size='md'>
+                        Вложения
+                    </Title>
+                    <ul className={cls.attachments}>
+                        {data.attachments.length==0 && <li>Вложений нет</li>}
+                    </ul>
                 </div>
             </div>
         </div>

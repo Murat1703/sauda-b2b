@@ -1,7 +1,7 @@
 export type DictionariesResponse = {
     units: Unit[];
     payment_terms: PaymentTerm[];
-    reasons: DictionariesReason;
+    reasons: DictionarieReasons;
     rfq_types: DictionariesOptions[];
     object_types: DictionariesOptions[];
     document_types: DictionariesOptions[];
@@ -44,6 +44,15 @@ export type ReasonContext =
     | 'delivery_reject'
     | 'deal_decline';
 
+export type DictionarieReasons = {
+    blacklist: DictionariesReason[],
+    deal_decline: DictionariesReason[],
+    deal_reject: DictionariesReason[],
+    delivery_reject: DictionariesReason[],
+    invoice_reject: DictionariesReason[],
+    response_reject: DictionariesReason[],
+    rfq_reject: DictionariesReason[],
+}
 export type DictionariesReason = {
     id: number;
     context: ReasonContext;

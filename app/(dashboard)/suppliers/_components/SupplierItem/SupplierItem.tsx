@@ -76,7 +76,7 @@ export default function SupplierItem({item}: suppplierItemProps){
             <div className={cls.supplierItemActions}>
                 <button     
                     onClick={handleFavorite}
-                    disabled={toggleFavorite.isPending}
+                    disabled={toggleFavorite.isPending || item.is_blacklisted}
                 >
                     {isFavorite
                     ?<FavoriteFilledIcon />
@@ -85,8 +85,8 @@ export default function SupplierItem({item}: suppplierItemProps){
                 </button>
                 <button>
                     <NoteBookIcon />
-                    {(item.notes_count || item.notes_count!==0) && <Counter value={item.notes_count} />}
-
+                    {(item.notes_count || item.notes_count!==0) && 
+                    <Counter value={item.notes_count} />}
                     <Tooltip text='Мои заметки'/>
                 </button>
                 <button onClick={()=>handleToOpenDrawer(item.id)}>

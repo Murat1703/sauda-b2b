@@ -1,11 +1,10 @@
 
 'use client'
-
 import {useState} from 'react'; 
 import cls from '../../SuppliersPage.module.css'
 import Title from "@/components/shared/ui/Title"
 import Button from "@/components/shared/ui/Button"
-import { ChevronDropDownIcon, EmailIconWhite, RecommendedIcon,  SearchOpacityIcon } from '@/components/shared/ui/icons';
+import { ChevronDropDownIcon, EmailIconWhite, SearchOpacityIcon } from '@/components/shared/ui/icons';
 import PageContent from "@/components/shared/ui/PageContent";
 import { useQueryTab } from '@/components/modules/hooks/useQueryTab';
 import Tabs from '@/components/shared/ui/Tabs';
@@ -18,7 +17,6 @@ import { useSupplierFilters } from '@/components/modules/hooks/useSupplierFilter
 import Switcher from '@/components/shared/ui/Switcher';
 import Pagination from '@/components/shared/ui/Pagination';
 import { useCategories } from '@/components/modules/hooks/useCategories';
-import FilterTagsCategories from '../FilterTags/FilterTagsCategories';
 import {CloseCircleIcon} from '@/components/shared/ui/icons'
 import SupplierInviteModal from '../SupplierInviteModal';
 import DropDownMenu from '@/components/shared/ui/DropDownMenu/DropDownMenu';
@@ -28,8 +26,6 @@ import { useDictionaries } from '@/components/modules/hooks/useDictionaries';
 
 export default function SupplierPageContent(){
 
-  const [perPage, setPerPage] = useState(10);
-  const [page, setPage] = useState(1);
   const [showFilterTags, setShowFilterTags] = useState(false);
   const [showSearchBy, setShowSearchBy] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
@@ -72,8 +68,6 @@ export default function SupplierPageContent(){
         categories: {
           data: categoriesData,
           isLoading: isCategoriesLoading,
-          isError: isCategoriesError,
-          isFetching: isCategoriesFetching,
         }
       } = useCategories();
 
@@ -82,12 +76,11 @@ export default function SupplierPageContent(){
     if (!dictionaries.data) return 
 
     const handlePerPageChange = (value: number) => {
-        setPerPage(value);
-        setPage(1);
+        setFilter('per_page', value);
     };
-
-
-
+    const handleChangePage = (page:number)=>{
+      setFilter('page', page)
+    }
 
     if (categoriesData==undefined || isCategoriesLoading) return <div>Загрузка...</div>;
 
@@ -100,14 +93,7 @@ export default function SupplierPageContent(){
           'category_id',
           (filters.category_id ?? []).filter(id => id !== categoryId)
       );
-
-      setPage(1);
     };
-
-    const handleCloseFilterTags = () =>{
-      setShowFilterTags(false)
-    } 
-
     const handleAddCategory = (categoryId:number) =>{
       const selected = filters.category_id ?? [];
       setFilter(
@@ -116,19 +102,13 @@ export default function SupplierPageContent(){
               ? selected.filter(id => id !== categoryId)
               : [...selected, categoryId]
       );
-      setPage(1)
-
     }
-
     const handleSwitcherClick = () => {
       setFilter(
           'worked_with',
           filters.worked_with == 1? 0: 1,
       );
-      setPage(1);
     }
-
-
     const handleShowInviteModal = () =>{
       setShowInviteModal(true);
     }
@@ -141,15 +121,18 @@ export default function SupplierPageContent(){
           'search_by',
           value
       );
-      setPage(1);
     }
 
-  const selectedCategories = categoriesData?.categories.filter(
-      category => filters?.category_id?.includes(category.id)
-  ) ?? [];
   const hasFilter = filters?.category_id?.length > 0
 
-    return(
+  const searchByArr = [{
+    value: 'bin',
+    label: 'По БИН'
+  }, {
+    value: 'name',
+    label: 'По Названию'
+  }]
+  return(
         <>
         <div className={cls.suppliersTitleBlock}>
           <Title as='h1' size='xl'>
@@ -199,31 +182,20 @@ export default function SupplierPageContent(){
                   <ChevronDropDownIcon />
                 </div>                
               </div>
-              {showSearchBy && 
-              <div 
-                className={` ${cls.dropDownSearchBy}`}
-                onClick={()=>{setShowSearchBy(false)
-                  setFilter(
-                    'search_by',
-                    filters.search_by === 'bin' ? 'name' : 'bin'
-                  );
-                  setPage(1);
-                }}
-              >
-                <span>
-                  {filters.search_by === 'bin' ? 
-                  'По Названию' : ' По БИН'}
-                </span>
-              </div>
-              }
+                {showSearchBy &&  
+                <DropDownMenu 
+                    searchBy={searchByArr} 
+                    onClose={()=>setShowSearchBy(false)}
+                    selectSearchBy={handleChangeSearchBy}
+                />}
+
               <div className={cls.filterSearchInput}>
                 <input 
                   placeholder='Поиск'
                   value={filters.q ?? ''}
                   onChange={(e) =>{ 
                     setFilter('q', e.target.value);
-                    setShowSearchBy(false); 
-                    setPage(1)}
+                    setShowSearchBy(false); }
                   } 
                   />
               </div>
@@ -240,9 +212,7 @@ export default function SupplierPageContent(){
                     <div>
                       <span>Категория</span>
                       <span>
-                        {findCategoryById(
-                                categoriesData.categories ?? [],
-                                cat)?.name ?? cat}
+                        {findCategoryById(categoriesData.categories ?? [],cat)?.name ?? cat}
                       </span>
                     </div>
                     <CloseCircleIcon />
@@ -261,14 +231,14 @@ export default function SupplierPageContent(){
               />
           )}
           <Pagination 
-            currentPage={page}
+            currentPage={filters.page}
             lastPage={data?.last_page ?? 1}
-            perPage={perPage}
-            onPageChange={setPage}
+            perPage={filters.per_page}
+            onPageChange={handleChangePage}
             onPerPageChange={handlePerPageChange}
           />
         </PageContent>
         {showInviteModal && <SupplierInviteModal onClose={handleCloseInviteModal} />}
         </>
-    )
+  )
 }
