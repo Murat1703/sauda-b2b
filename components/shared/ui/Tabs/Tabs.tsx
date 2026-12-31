@@ -25,7 +25,7 @@ export default function Tabs<T extends string>({
                 >
                     <div className={cls.tabContent}>
                         {item.label}
-                        {item.count !== undefined && (
+                        {((item.count !== undefined)&& (item.count !==0 ) )&& (
                             <span className={cls.count}>
                                 {item.count}
                             </span>

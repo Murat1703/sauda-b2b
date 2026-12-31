@@ -23,6 +23,9 @@ export type SupplierCategory = {
     parent_id: number | null;
 };
 
+export type SupplierResponse = {
+    supplier: SupplierInfo
+}
 export type Supplier = {
     id: number;
     number: string;

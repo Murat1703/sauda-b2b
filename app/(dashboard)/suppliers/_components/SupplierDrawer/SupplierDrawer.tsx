@@ -7,6 +7,7 @@ import { useSupplierFavorite } from '@/components/modules/hooks/useFavoritesSupp
 import { useSupplierDeleteFromBlackList, useSupplierItem, useSuppliers } from '@/components/modules/hooks/useSuppliers';
 import { useState } from 'react';
 import SupplierBlackListModal from './SupplierBlackListModal';
+import SupplierDrawerActionsModal from './SupplierDrawerActionsModal';
 
 type drawerProps = {
     onClose: ()=> void, 
@@ -24,13 +25,15 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
         }
     } = useSupplierItem(id);
 
-    const [showBlackListModal, setShowBlackListModal] = useState(false)
+    const [showBlackListModal, setShowBlackListModal] = useState(false);
+    const [showActionsModal, setShowActionsModal] = useState(false)
 
     const {toggleFavorite} = useSupplierFavorite()
     const {deleteFromBlackList} = useSupplierDeleteFromBlackList(id);
 
     if (isLoading) return 
     if (error) return <span>{error?.message}</span>
+    if(!data) return
 
 
     const isFavorite = toggleFavorite.isPending
@@ -56,6 +59,12 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
     }
     const handleCloseModalBlackList = () => {
         setShowBlackListModal(false)
+    }
+    const handleOpenActionsModal = () =>{
+        setShowActionsModal(true)
+    }
+    const handleCloseActionsModal = () =>{
+        setShowActionsModal(false)
     }
     console.log('data drawer', data)
 
@@ -111,13 +120,14 @@ export default function SupplierDrawer({ onClose, id }: drawerProps){
                             {data.supplier.notes_count !== 0 &&  <span className={cls.notesCounter}>{data.supplier.notes_count}</span>}
                             <span>Мои заметки</span>
                         </button>
-                        <button className={`${cls.moreIcon}`} onClick={handleOpenModalBlackList}>
+                        <button className={`${cls.moreIcon}`} onClick={handleOpenActionsModal}>
+                            {showActionsModal && <SupplierDrawerActionsModal onClose={handleCloseActionsModal} setShowBlackListModal={handleOpenModalBlackList}/>}
                             <MoreIcon />
                         </button>
                     </div>
                 </div>
             </div>
-            {showBlackListModal && <SupplierBlackListModal supplier={data?.supplier} onClose={handleCloseModalBlackList}/>}
+            {showBlackListModal && <SupplierBlackListModal supplier={data.supplier} onClose={handleCloseModalBlackList}/>}
         </div>
     )
 }

@@ -102,6 +102,9 @@
     border-radius: 15px;
     background: var(--Bg-Secondary, #E3E5E2);
 }
+.supplierDrawerFooter > button:last-child{
+    padding: 10px;
+}
 .supplierDrawerFooterBtn{
     background: var(--bg-secondary);
     color: var(--content-primary);
@@ -112,6 +115,7 @@
 .moreIcon{
     padding: 10px;
     background: transparent;
+    position: relative;
 }
 .notesCounter{
     position: absolute;

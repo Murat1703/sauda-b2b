@@ -116,7 +116,6 @@ export const dealsStatuses = [
         label: 'Отменена'
     }
 ]
-
 export const deliveryStatuses = [
     {
         value: 'in_transit',
@@ -139,7 +138,6 @@ export const deliveryStatuses = [
         label: 'Расхождения'
     }
 ]
-
 export const paymentStatuses = [
     {
         value: 'cancelled',

@@ -1,4 +1,4 @@
-import { CloseIcon, CloseIconWhite } from '../icons'
+import { CloseIconWhite } from '../icons'
 import cls from './SnackBar.module.css'
 
 type Props ={
@@ -6,6 +6,11 @@ type Props ={
     onClose: ()=>void}
 
 export default function  SnackBar ({onClose, text}:Props){
+
+    const handleCloseSnackBar = () =>{
+        setTimeout(onClose, 2000)
+    }
+    // handleCloseSnackBar()
     return(
         <div className={cls.snackBar}>
             <span>{text}</span>

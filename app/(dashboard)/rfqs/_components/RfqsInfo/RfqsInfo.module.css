@@ -4,7 +4,7 @@
     align-items: flex-end;
     gap: 20px;
     align-self: stretch;
-    height: calc(100% - 68px);
+    height: calc(100%);
 }
 .rfqsInfoInner{
     display: flex;
@@ -12,7 +12,7 @@
     flex-direction: column;
     gap: 20px;
     height: 100%;
-    overflow-y: auto;
+    /* overflow-y: auto; */
 }
 .filters{
     align-self: stretch;

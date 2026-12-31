@@ -4,4 +4,6 @@
     align-items: flex-start;
     gap: 8px;
     align-self: stretch;
+    flex: 1 0 0;
+    overflow-y: auto;
 }

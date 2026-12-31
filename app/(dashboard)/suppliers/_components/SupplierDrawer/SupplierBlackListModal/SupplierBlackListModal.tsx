@@ -5,10 +5,11 @@ import Button from '@/components/shared/ui/Button';
 import { useState } from 'react';
 import { useBlackListSupplier, useSuppliers } from '@/components/modules/hooks/useSuppliers';
 import { SupplierBlackListReasonParams } from '../../../suppliers.types';
-import type { Supplier } from '../../../suppliers.types';
+import type { Supplier, SupplierInfo } from '../../../suppliers.types';
 import { useDictionaries } from '@/components/modules/hooks/useDictionaries';
+import SnackBar from '@/components/shared/ui/SnackBar/SnackBar';
 type Props = {
-    supplier: Supplier,
+    supplier: SupplierInfo,
     onClose: ()=>void;
 }
 
@@ -21,6 +22,7 @@ export default function SupplierBlackListModal ({supplier, onClose}:Props) {
     const {dictionaries} = useDictionaries();
 
     const [reasonText, setReasonText] = useState('')
+    const [snackBarText, setSnackBarText] = useState<string | null>(null)
     const handleShowList = () =>{
         setShowList(true)
     }
@@ -44,10 +46,11 @@ export default function SupplierBlackListModal ({supplier, onClose}:Props) {
         setShowList(false)
     }
 
-    const handleError = (supplier:Supplier) => {
+    const handleError = (supplier:SupplierInfo) => {
         window.alert(`Поставщик: ${supplier.name} уже в черном списке `)
     }
 
+    
     const handleAddToBlackList = (id:number) => {
         blackListSupplier.mutate({
             id, 
@@ -56,12 +59,16 @@ export default function SupplierBlackListModal ({supplier, onClose}:Props) {
             }, 
         }, {
             onSuccess: ()=>{
-                setReason('F')
-                onClose();
+                setSnackBarText('Поставщик добавлен в ЧС');
+                setTimeout(onClose, 3000)
             }
         })
 
-    }
+    } 
+
+    const handleCloseSnackBar = ()=>{setSnackBarText(null)}
+
+    console.log(snackBarText)
 
     return(
         <div className={cls.supplierBlackListModalWrapper} onClick={onClose}>
@@ -117,6 +124,7 @@ export default function SupplierBlackListModal ({supplier, onClose}:Props) {
                     </Button>
                 </div>
             </div>
+            {snackBarText!==null && <SnackBar text={snackBarText} onClose={handleCloseSnackBar}/>}
         </div>
     )
 }

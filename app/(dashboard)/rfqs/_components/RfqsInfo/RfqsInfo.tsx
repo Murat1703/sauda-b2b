@@ -21,6 +21,7 @@ import { findCategoryById } from '@/components/shared/lib/categories/findCategor
 import RfqsFiltersListDropDown from '../RfqsFiltersListDropDown'
 import { sortByList } from '@/components/shared/lib/variables'
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
+import DropDownMenu from '@/components/shared/ui/DropDownMenu/DropDownMenu'
 
 export default function RfqsInfo(){
 
@@ -103,9 +104,7 @@ export default function RfqsInfo(){
         setShowSortBy(true)
     }
 
-    const handleSetSortBy = (e:MouseEvent<HTMLLIElement>, item:string) =>{
-        e.stopPropagation();
-        setSortBy(item);
+    const handleSetSortBy = (item:string) =>{
         setFilter('sort',item);
         setShowSortBy(false)
     }
@@ -220,11 +219,8 @@ export default function RfqsInfo(){
                                 {sortBy == 'deadline' && 'По срокам сдачи'}
                             </span>
                             {showSortBy && 
-                            <RfqsFiltersListDropDown 
-                                sorBylist={sortByList} 
-                                onSelect={handleSetSortBy} 
-                                onClose={handleCloseSortBy}
-                            />}
+                            <DropDownMenu sortByList={sortByList} setSortBy={handleSetSortBy} onClose={handleCloseSortBy}/>
+                            }
                         </FilterButton>
                         <FilterButton onClick={()=>{handleShowStatuses()}}>
                             <span>Статусы</span>

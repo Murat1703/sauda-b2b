@@ -1,11 +1,11 @@
 'use client'
 import DashboardMetricsCounter from '@/components/widgets/DashboardMetrics/DashboardMetricsCounter'
 import cls from './SupplierDrawerInfo.module.css'
-import { useSupplierDrawerInfo } from '@/components/modules/hooks/useSupplierDrawerInfo'
 import Title from '@/components/shared/ui/Title'
 import { CopyIcon, StarIcon } from '@/components/shared/ui/icons'
 import { formatShortDate } from '@/components/shared/lib/date/formatShortDate'
 import DashboardMetrics from '@/components/widgets/DashboardMetrics/DashboardMetrics'
+import { useSupplierItem } from '@/components/modules/hooks/useSuppliers'
 
 type props = {
     id: number
@@ -13,30 +13,37 @@ type props = {
 
 export default function SupplierDrawerInfo({id}:props){
 
-    const {data, isLoading, error} = useSupplierDrawerInfo(id);
+    // const {data, isLoading, error} = useSupplierDrawerInfo(id);
+
+    const {
+        supplier:{
+        data, isLoading, isError, error
+    }} = useSupplierItem(id)
 
     if (isLoading) return <span>Загрузка...</span>
+    if (isError) return <span>{error.message}</span>
+    if (!data) return
 
     console.log('SupplierDrawerInfo', data)
 
     return(
         <div className={cls.supplierDrawerInfo}>
-            {data?.is_blacklisted && 
+            {data.supplier.is_blacklisted && 
             <DashboardMetrics className={cls.supplierDrawerBlackList}>
                 <div className={cls.supplierInfoDrawerBlackListTitle}>
                     <Title as='h4' size='md'>
                         Поставщик в черном списке
                     </Title>
-                    <span>Причина: {data?.blacklist_reason?.text}</span>
+                    <span>Причина: {data.supplier.blacklist_reason?.text}</span>
                 </div>
-                {data?.blacklist_reason?.name !==null && <span className={cls.blackListAdded}>Добавил: {data?.blacklist_reason?.name}</span>}
+                {data.supplier.blacklist_reason?.name !==null && <span className={cls.blackListAdded}>Добавил: {data.supplier.blacklist_reason?.name}</span>}
             </DashboardMetrics>}
             <div className={cls.supplierDrawerInfoCounters}>
                 <DashboardMetricsCounter className={cls.supplierInfoCounter}>
                     <div>
                         <div>
                             <Title as='h3' size='lg'>
-                                {data?.stats.rating ? data?.stats.rating : '0'}
+                                {data.supplier.stats.rating ? data.supplier.stats.rating : '0'}
                             </Title>
                             <StarIcon />
                         </div>
@@ -47,7 +54,7 @@ export default function SupplierDrawerInfo({id}:props){
                     <div>
                         <div>
                             <Title as='h3' size='lg'>
-                                {data?.stats.deals_count}
+                                {data.supplier.stats.deals_count}
                             </Title>
                         </div>
                         <span>Всего сделок</span>
@@ -57,7 +64,7 @@ export default function SupplierDrawerInfo({id}:props){
                     <div>
                         <div>
                             <Title as='h3' size='lg'>
-                                {data?.stats.deals_amount}₸
+                                {data.supplier.stats.deals_amount}₸
                             </Title>
                         </div>
                         <span>Всего сделок</span>
@@ -67,7 +74,7 @@ export default function SupplierDrawerInfo({id}:props){
                     <div>
                         <div>
                             <Title as='h3' size='lg'>
-                                {data?.stats.disputes_count}
+                                {data.supplier.stats.disputes_count}
                             </Title>
                         </div>
                         <span>Расхождений и споров</span>
@@ -85,23 +92,23 @@ export default function SupplierDrawerInfo({id}:props){
                             <ul className={cls.tableInfoBody}>
                                 <li>
                                     <span>ID поставщика</span>
-                                    <span>{data?.number}</span>
+                                    <span>{data.supplier.number}</span>
                                 </li>
                                 <li>
                                     <span>Дата добавления</span>
-                                    <span>{formatShortDate(data?.registered_at)}</span>
+                                    <span>{formatShortDate(data.supplier.registered_at)}</span>
                                 </li>
                                 <li>
                                     <span>Работает на платформе</span>
-                                    <span>{data?.days_on_platform}</span>
+                                    <span>{data.supplier.days_on_platform}</span>
                                 </li>
                                 <li>
                                     <span>Регионы доставки</span>
-                                    <div>{data?.delivery_regions.map((item, index)=><span key={index}>{item}</span>)}</div>
+                                    <div>{data.supplier.delivery_regions.map((item, index)=><span key={index}>{item}</span>)}</div>
                                 </li>
                                 <li>
                                     <span>Собственная доставка</span>
-                                    <span>{data?.has_own_delivery == true ? 'Есть': 'Нет'}</span>
+                                    <span>{data.supplier.has_own_delivery == true ? 'Есть': 'Нет'}</span>
                                 </li>
                             </ul>
                         </div>
@@ -113,7 +120,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>БИН</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.requisites.bin}</span>
+                                        <span>{data.supplier.requisites.bin}</span>
                                         <button>
                                             <CopyIcon />
                                         </button>
@@ -122,7 +129,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>IBAN</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.requisites.iban}</span>
+                                        <span>{data.supplier.requisites.iban}</span>
                                         <button>
                                             <CopyIcon/>
                                         </button>
@@ -131,7 +138,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>Наим. банка</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.requisites.bank_name}</span>
+                                        <span>{data.supplier.requisites.bank_name}</span>
                                         <button>
                                             <CopyIcon />
                                         </button>
@@ -140,7 +147,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>БИК</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.requisites.bik}</span>
+                                        <span>{data.supplier.requisites.bik}</span>
                                         <button>
                                             <CopyIcon/>
                                         </button>
@@ -149,7 +156,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>ФИО владельца</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.requisites.owner_name? data?.requisites.owner_name: 'Не указан'}</span>
+                                        <span>{data.supplier.requisites.owner_name? data.supplier.requisites.owner_name: 'Не указан'}</span>
                                         <button>
                                             <CopyIcon />
                                         </button>
@@ -167,7 +174,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>Телефон</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.contacts.phone}</span>
+                                        <span>{data.supplier.contacts.phone}</span>
                                         <button>
                                             <CopyIcon />
                                         </button>
@@ -176,7 +183,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>Whatsapp</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.contacts.whatsapp}</span>
+                                        <span>{data.supplier.contacts.whatsapp}</span>
                                         <button>
                                             <CopyIcon/>
                                         </button>
@@ -185,7 +192,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>Телеграм</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.contacts.telegram}</span>
+                                        <span>{data.supplier.contacts.telegram}</span>
                                         <button>
                                             <CopyIcon />
                                         </button>
@@ -194,7 +201,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 <li>
                                     <span>Email</span>
                                     <div className={cls.tableInfoBodyCopyRow}>
-                                        <span>{data?.contacts.email}</span>
+                                        <span>{data.supplier.contacts.email}</span>
                                         <button>
                                             <CopyIcon/>
                                         </button>
@@ -202,7 +209,7 @@ export default function SupplierDrawerInfo({id}:props){
                                 </li>
                                 <li>
                                     <span>Адрес</span>
-                                    <span>{data?.contacts.address? data?.contacts.address: 'Не указан'}</span>
+                                    <span>{data.supplier.contacts.address? data.supplier.contacts.address: 'Не указан'}</span>
                                 </li>
                             </ul>
                         </div>

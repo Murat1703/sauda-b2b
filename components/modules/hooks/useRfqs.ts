@@ -232,7 +232,6 @@ export function useDeleteDrafts() {
 
 }
 
-
 export function useSupplierRfqs(params: RfqsSupplierParams) {
     const supplierRfqs =  useQuery({
         queryKey: ['supplier-rfqs', 'list', params],
@@ -245,7 +244,6 @@ export function useSupplierRfqs(params: RfqsSupplierParams) {
     });
     return {supplierRfqs}
 }
-
 
 export function useSupplierRfqsItem(id?: number | null) {
     const rfqsItem =  useQuery({
@@ -264,7 +262,6 @@ export function useSupplierRfqsItem(id?: number | null) {
     });
     return {rfqsItem}
 }
-
 
 export function useSupplierAddFavoriteRfqsItem() {
     const queryClient = useQueryClient();

@@ -12,6 +12,7 @@ import RfqsDrawerViews from './RfqsDrawerViews';
 import { useCancelRfq, useDownloadRfq, useRfqsItem, useRfqsItemResonses } from '@/components/modules/hooks/useRfqs';
 import RfqsDrawerResponses from './RfqsDrawerResponses';
 import { isAxiosError } from 'axios';
+import Drawer from '@/components/shared/ui/Drawer';
 
 type RfqsDrawerProps = {
     id: number ,
@@ -46,7 +47,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
 
 
     return(
-        <div className={cls.drawerContent}>
+        <Drawer onClose={onClose}>
             <div className={cls.drawerHeader}>
                 <Title as="h3" size='lg'>
                     {rfqsItem.data.rfq.title}
@@ -69,11 +70,13 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     value={activeTab}
                     onChange={setActiveTab}
                 />
-                {activeTab=='info' && <RfqsDrawerInfo rfq={rfqsItem.data.rfq}/>}
-                {activeTab=='reviews' && <RfqsDrawerViews id={id}/>}
-                {activeTab=='responses' && <RfqsDrawerResponses id={id}/>}
-                <RfqsDelivery rfq={rfqsItem.data.rfq}/>
-                <RfqsAttachments rfq={rfqsItem.data.rfq}/>
+                <div className={cls.tabContent}>
+                    {activeTab=='info' && <RfqsDrawerInfo rfq={rfqsItem.data.rfq}/>}
+                    {activeTab=='reviews' && <RfqsDrawerViews id={id}/>}
+                    {activeTab=='responses' && <RfqsDrawerResponses id={id}/>}
+                    <RfqsDelivery rfq={rfqsItem.data.rfq}/>
+                    <RfqsAttachments rfq={rfqsItem.data.rfq}/>
+                </div>
             </div>
             <div className={cls.drawerFooter}>
                 <Button onClick={()=>
@@ -95,6 +98,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     <span>Скачать пакет документов</span>
                 </Button>
             </div>
-        </div>
+
+        </Drawer>
     )
 }

@@ -13,9 +13,11 @@ type Props ={
     selectCategory?: (id:number)=>void, 
     onClose: ()=>void,
     searchBy?: searchBy[],
-    selectSearchBy?: (label:string)=>void
+    selectSearchBy?: (label:string)=>void,
+    sortByList?: searchBy[],
+    setSortBy?: (item:string)=>void, 
 }
-export default function DropDownMenu({searchBy, selectSearchBy, categories, onClose, selectCategory}:Props){
+export default function DropDownMenu({sortByList, setSortBy, searchBy, selectSearchBy, categories, onClose, selectCategory}:Props){
 
     const dropDownRef = useRef<HTMLUListElement>(null);
     useClickOutside(dropDownRef, onClose);
@@ -37,6 +39,9 @@ export default function DropDownMenu({searchBy, selectSearchBy, categories, onCl
             ))}
             {searchBy && searchBy.map((item, index)=>(
                 <li key={index} onClick={(e)=>{e.stopPropagation();selectSearchBy?.(item.value); onClose()}}>{item.label}</li>
+            ))}
+            {sortByList && sortByList.map((item, index)=>(
+                <li key={index} onClick={(e)=>{e.stopPropagation();setSortBy?.(item.value); onClose()}}>{item.label}</li>
             ))}
         </ul>
     )

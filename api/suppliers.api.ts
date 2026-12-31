@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { SuppliersResponse, GetSuppliersParams,SupplierFilters, SuppliersInvite, SupplierBlackListReasonParams } from '@/app/(dashboard)/suppliers/suppliers.types';
+import { type SuppliersResponse, type GetSuppliersParams,type SupplierFilters, type SuppliersInvite, type SupplierBlackListReasonParams, SupplierInfo, SupplierResponse } from '@/app/(dashboard)/suppliers/suppliers.types';
 import { cleanParams } from '@/components/shared/lib/cleanParams';
 
 
@@ -45,7 +45,7 @@ export const suppliersApi = {
         return response.data;
     },
     async getSupplier(supplierId: number, signal?: AbortSignal){
-        const response = await api.get(
+        const response = await api.get<SupplierResponse>(
             `/procurement/suppliers/${supplierId}`,
             {signal}
         );

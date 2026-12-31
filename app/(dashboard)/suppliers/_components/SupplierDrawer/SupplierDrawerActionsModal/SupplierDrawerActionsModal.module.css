@@ -1,0 +1,25 @@
+.actionsModal{
+    position: absolute;
+    display: flex;
+    width: 256px;
+    padding: 4px;
+    flex-direction: column;
+    align-items: flex-start;
+    right: 0px;
+    top: -110px;
+    border-radius: 20px;
+    background: var(--bg-primary, #FFF);
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.04), 0 8px 24px 0 rgba(0, 0, 0, 0.12);
+}
+.actionsModal > div{
+    display: flex;
+    width: 100%;
+    padding: 12px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 16px;
+    cursor: pointer;
+}
+.actionsModal > div:hover{
+    background: var(--border-low);
+}
