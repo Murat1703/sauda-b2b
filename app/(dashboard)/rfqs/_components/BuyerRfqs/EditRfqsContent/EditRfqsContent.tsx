@@ -1,7 +1,7 @@
 'use client';
 
 import { useRfqsItem } from '@/components/modules/hooks/useRfqs';
-import AddRfqsContent from '../../make-rfqs/_components/AddRfqsContent';
+import AddRfqsContent from '../../../make-rfqs/_components/AddRfqsContent';
 import type { RfqsDraft } from '@/components/modules/types/rfq-form.types';
 
 type Props = {

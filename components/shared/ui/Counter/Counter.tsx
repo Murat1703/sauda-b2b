@@ -1,11 +1,12 @@
 import cls from './Counter.module.css'
 
 type Props = {
-    value:number
+    value:number,
+    className?: string
 }
-export default function Counter({value}:Props){
+export default function Counter({className, value}:Props){
     return(
-        <span className={cls.counter}>
+        <span className={`${cls.counter} ${className? className: '' }`}>
             {value}
         </span>
     )

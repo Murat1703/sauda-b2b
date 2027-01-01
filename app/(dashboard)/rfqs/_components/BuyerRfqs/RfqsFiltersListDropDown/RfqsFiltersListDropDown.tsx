@@ -3,7 +3,7 @@ import { useClickOutside } from '@/components/modules/hooks/useClickOutside'
 import { Category } from '@/components/modules/types/categories.types'
 import { ObjectItem } from '@/components/modules/types/objects.type'
 import { useRef } from 'react'
-import CategoriesTree from '../../make-rfqs/_components/CategoriesTree'
+import CategoriesTree from '../../../make-rfqs/_components/CategoriesTree'
 
 type sortItem = {
     value: string,

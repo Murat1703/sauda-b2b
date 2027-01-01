@@ -15,7 +15,6 @@ type RfqsListProps = {
 export default function RfqsList({rfqsList}:RfqsListProps){
     const drawer = useDrawer();
     const [deletedId, setDeletedId] = useState<number | null>(null)
-
     const handleShowDrawer = (id:number) =>{
         drawer.open(id)
     }
@@ -29,12 +28,16 @@ export default function RfqsList({rfqsList}:RfqsListProps){
         setDeletedId(null)
     }
 
-
+    console.log('list = ',rfqsList)
     return(
         <>
         <ul className={cls.rfqsList}>
             {rfqsList.length!==0 && rfqsList.map((item)=>(
-                <RfqsListItem key={item.id} rfq={item} openDrawer={()=>handleShowDrawer(item.id)} showDeleteDraftModal={handleShowDeleteDraftModal}/>
+                <RfqsListItem 
+                    key={item.id} 
+                    rfq={item} 
+                    openDrawer={()=>handleShowDrawer(item.id)} showDeleteDraftModal={handleShowDeleteDraftModal}
+                />
             ))}
             {rfqsList.length == 0 && <RfqsListEmpty />}
         </ul>

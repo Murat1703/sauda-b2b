@@ -169,3 +169,10 @@ export const paymentStatuses = [
     }
 
 ]
+export const searchByList = [{
+    value: 'number', 
+    label: 'По № заявки'
+},{
+    value: 'title', 
+    label: 'По названию заявки'
+}]

@@ -5,8 +5,13 @@ import { useObjects } from '@/components/modules/hooks/useObjects';
 import { useCategories } from '@/components/modules/hooks/useCategories';
 import { findCategoryById } from '@/components/shared/lib/categories/findCategoryById';
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate';
+import FilterTags from '@/app/(dashboard)/suppliers/_components/FilterTags';
+import { CategoriesResponse } from '@/components/modules/types/categories.types';
+import { ObjectsResponse } from '@/components/modules/types/objects.type';
 
 type Props = {
+    categories: CategoriesResponse,
+    objects: ObjectsResponse,
     filters: RfqsFilters,
     setFilter: <K extends keyof RfqsFilters>(
         key: K,
@@ -15,10 +20,8 @@ type Props = {
     onReset: () => void,
 
 }
-export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
+export default function RfqsFiltersBar({categories, objects, filters,setFilter, onReset}:Props){
 
-    const {objects} =useObjects();    
-    const {categories} =useCategories();   
 
     const handleRemove = (status: string) =>{
         setFilter(
@@ -58,12 +61,10 @@ export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
         );
     }
 
-    console.log(categories.data?.categories)
-
     return(
-        <div className={cls.filtersBar}>
+        <FilterTags>
             {filters.sort && (
-                <div className={cls.filterItem} >
+                <button className={cls.filterItem} onClick={handleRemoveSort} >
                     <div>
                         <span>Сортировать по:</span>
                         <span>
@@ -72,18 +73,11 @@ export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
                             {filters.sort == 'oldest' && 'Сначала старые'}
                         </span>
                     </div>
-
-
-                    <button
-                        type="button"
-                        onClick={handleRemoveSort}
-                    >
-                        <RemoveIcon />
-                    </button>
-                </div>
+                    <RemoveIcon />
+                </button>
             )}
             {filters.status.map(status => (
-                <div className={cls.filterItem} key={status}>
+                <button onClick={() => handleRemove(status)} className={cls.filterItem} key={status}>
                     <div>
                         <span>Статус:</span>
                         <span>
@@ -97,55 +91,36 @@ export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
                             {status == 'cancelled' && 'Отменена'}
                         </span>
                     </div>
-
-
-                    <button
-                        type="button"
-                        onClick={() => handleRemove(status)}
-                    >
-                        <RemoveIcon />
-                    </button>
-                </div>
+                    <RemoveIcon />
+                </button>
             ))}
             {filters.object_id.map(object => (
-                <div className={cls.filterItem} key={object}>
+                <button className={cls.filterItem} key={object}
+                onClick={() => handleRemoveObject(object)}>
                     <div>
                         <span>Объект:</span>
                         <span>
-                            {objects.data?.data.find(
+                            {objects.data.find(
                                 item => item.id === object
                             )?.name ?? object}
                         </span>
                     </div>
-
-
-                    <button
-                        type="button"
-                        onClick={() => handleRemoveObject(object)}
-                    >
-                        <RemoveIcon />
-                    </button>
-                </div>
+                    <RemoveIcon />
+                </button>
             ))}
             {filters.category_id.map(cat => (
-                <div className={cls.filterItem} key={cat}>
+                <button className={cls.filterItem} key={cat} onClick={() => handleRemoveCategory(cat)}>
                     <div>
                         <span>Категория:</span>
                         <span>
                             {findCategoryById(
-                                categories.data?.categories ?? [],
+                                categories.categories ?? [],
                                 cat
                             )?.name ?? cat}
                         </span>
                     </div>
-
-                    <button
-                        type="button"
-                        onClick={() => handleRemoveCategory(cat)}
-                    >
-                        <RemoveIcon />
-                    </button>
-                </div>
+                    <RemoveIcon />
+                </button>
             ))}
             {filters.created_to && (
                 <div className={cls.filterItem} >
@@ -184,6 +159,6 @@ export default function RfqsFiltersBar({filters,setFilter, onReset}:Props){
             <button className={cls.resetBtn} onClick={onReset}>
                 <span>Сбросить</span>
             </button>
-        </div>
+        </FilterTags>
     )
 }

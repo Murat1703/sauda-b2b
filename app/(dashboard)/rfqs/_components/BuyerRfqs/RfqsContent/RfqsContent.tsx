@@ -2,10 +2,10 @@
 import Title from '@/components/shared/ui/Title'
 import cls from './RfqsContent.module.css'
 import { PlusIcon } from '@/components/shared/ui/icons'
-import RfqsInfo from '../RfqsInfo'
 import Link from 'next/link'
 import { useAuthStore } from '@/stores/useAuthStore'
-import SupplierRfqsList from '../SupplierRfqs/SupplierRfqsList'
+import SupplierRfqsList from '../../SupplierRfqs/SupplierRfqsList'
+import BuyerRfqs from '../BuyerRfqs'
 
 export default function RfqsContent(){
     const side = useAuthStore(state => state.user?.side);
@@ -21,7 +21,7 @@ export default function RfqsContent(){
                     <span>Создать заявку</span>
                 </Link>}
             </div>
-            {side==='buyer' && <RfqsInfo />}
+            {side==='buyer' && <BuyerRfqs />}
             {side==='supplier' && <SupplierRfqsList />}
         </div>
     )

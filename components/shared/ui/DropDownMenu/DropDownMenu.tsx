@@ -2,6 +2,7 @@ import { useClickOutside } from '@/components/modules/hooks/useClickOutside';
 import cls from './DropDownMenu.module.css'
 import { Fragment, useRef } from 'react'
 import { Category } from '@/components/modules/types/responses.types';
+import { ObjectItem } from '@/components/modules/types/objects.type';
 
 
 type searchBy = {
@@ -16,8 +17,12 @@ type Props ={
     selectSearchBy?: (label:string)=>void,
     sortByList?: searchBy[],
     setSortBy?: (item:string)=>void, 
+    statuses?: searchBy[],
+    setStatus?: (label:string)=>void,
+    objects?: ObjectItem[],
+    selectObjectId?: (id:number)=>void,
 }
-export default function DropDownMenu({sortByList, setSortBy, searchBy, selectSearchBy, categories, onClose, selectCategory}:Props){
+export default function DropDownMenu({objects, selectObjectId, statuses, setStatus, sortByList, setSortBy, searchBy, selectSearchBy, categories, onClose, selectCategory}:Props){
 
     const dropDownRef = useRef<HTMLUListElement>(null);
     useClickOutside(dropDownRef, onClose);
@@ -42,6 +47,14 @@ export default function DropDownMenu({sortByList, setSortBy, searchBy, selectSea
             ))}
             {sortByList && sortByList.map((item, index)=>(
                 <li key={index} onClick={(e)=>{e.stopPropagation();setSortBy?.(item.value); onClose()}}>{item.label}</li>
+            ))}
+            {statuses && statuses.map((item, index)=>(
+                <li key={index} onClick={(e)=>{e.stopPropagation();setStatus?.(item.value); onClose()}}>{item.label}</li>
+            ))}
+            {objects && objects.map((object)=>(
+                <li key={object.id} onClick={(e)=>{e.stopPropagation();selectObjectId?.(object.id)}}>
+                    {object.name}
+                </li>
             ))}
         </ul>
     )

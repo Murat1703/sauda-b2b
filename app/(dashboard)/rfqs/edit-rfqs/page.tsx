@@ -2,7 +2,7 @@
 
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import EditRfqsContent from '../_components/EditRfqsContent';
+import EditRfqsContent from '../_components/BuyerRfqs/EditRfqsContent';
 
 function EditRfqsPageContent() {
     const searchParams = useSearchParams();

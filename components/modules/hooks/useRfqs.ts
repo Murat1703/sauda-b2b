@@ -17,6 +17,7 @@ export function useRfqs(params: RfqsParams = {}) {
         queryFn: ({ signal }) =>
             rfqsApi.getRfqs(params, signal),
 
+        placeholderData: keepPreviousData,
         staleTime: 30_000,
     });
     return {rfqs}

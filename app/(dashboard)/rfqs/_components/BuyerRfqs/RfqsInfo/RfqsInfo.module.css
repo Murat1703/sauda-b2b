@@ -163,3 +163,6 @@
     pointer-events: none;
     opacity: .5!important;
 }
+.counter{
+    position: relative!important;
+}

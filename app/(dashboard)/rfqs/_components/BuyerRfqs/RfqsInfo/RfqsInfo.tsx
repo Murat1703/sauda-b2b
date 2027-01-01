@@ -3,7 +3,7 @@
 import Tabs from '@/components/shared/ui/Tabs'
 import { MouseEvent, useRef } from 'react'
 import cls from './RfqsInfo.module.css'
-import { tabs, rfqsFilters } from '../../rfqs.config'
+import { tabs, rfqsFilters } from '../../../rfqs.config'
 import { useQueryTab } from '@/components/modules/hooks/useQueryTab'
 import { useRfqs } from '@/components/modules/hooks/useRfqs'
 import RfqsList from '../RfqsList'
@@ -22,7 +22,8 @@ import RfqsFiltersListDropDown from '../RfqsFiltersListDropDown'
 import { sortByList } from '@/components/shared/lib/variables'
 import { formatUniversalDate } from '@/components/shared/lib/date/formatUniversalDate'
 import DropDownMenu from '@/components/shared/ui/DropDownMenu/DropDownMenu'
-
+import { searchByList } from '@/components/shared/lib/variables'
+import Counter from '@/components/shared/ui/Counter'
 export default function RfqsInfo(){
 
     const [showSearchBy, setShowSearchBy] = useState(false)
@@ -50,10 +51,7 @@ export default function RfqsInfo(){
         resetFilter
     } = useRfqsFilters();
 
-    console.log('filters', filters)
 
-    const [perPage, setPerPage] = useState(10);
-    const [page, setPage] = useState(1);
 
 
   const { activeTab, setActiveTab } = useQueryTab(
@@ -75,14 +73,21 @@ export default function RfqsInfo(){
 
     const {objects} = useObjects();
     const {categories} = useCategories();
+    
 
-    if (rfqs.isLoading) return <span>Loading...</span>
+    if (objects.isLoading) return <span>Загрузка обьектов...</span>
+    if (objects.isError) return <span>{objects.error.message}</span>
+    if (!objects.data) return
+    if (categories.isLoading) return <span>Загрузка категорий...</span>
+    if (categories.isError) return <span>{categories.error.message}</span>
+    if (!categories.data) return
+    if (rfqs.isLoading) return <span>Загрузка заявок...</span>
     if (rfqs.isError) return <span>{rfqs.error.message}</span>
     if (!rfqs.data) return
 
     const rfqsTabs = tabs.map(tab => ({
         ...tab,
-        count: rfqs?.data?.tabs?.[tab.value] ?? 0
+        count: rfqs.data.tabs?.[tab.value] ?? 0
     }));
     
     const handleShowSearchBy = () =>{
@@ -93,8 +98,7 @@ export default function RfqsInfo(){
         setShowSortBy(false)
     }
 
-    const handleSetShowSearchBy = (e:MouseEvent<HTMLLIElement>, item:string) =>{
-        e.stopPropagation();
+    const handleSetShowSearchBy = ( item:string) =>{
         setSearchBy(item);
         setFilter('search_by',item);
         setShowSearchBy(false)
@@ -116,9 +120,7 @@ export default function RfqsInfo(){
         setShowStatus(false)
     }
 
-    const handleSetStatus = (e:MouseEvent<HTMLLIElement>,item:string) =>{
-        e.stopPropagation();
-        // setStat(prev => [...prev, item])
+    const handleSetStatus = (item:string) =>{
         const nextStatuses = filters.status.includes(item)
             ? filters.status.filter(status => status !== item)
             : [...filters.status, item];
@@ -146,14 +148,11 @@ export default function RfqsInfo(){
             setShowObjectsList(true)
         }
     }
-
     const handleCloseObjectsList = () =>{
         setShowObjectsList(false)
     }
 
-    const handleSetObjectIds = (e:React.MouseEvent<HTMLLIElement>,id:number) =>{
-        e.stopPropagation();
-        // setStat(prev => [...prev, item])
+    const handleSetObjectIds = (id:number) =>{
         const object_ids = filters.object_id.includes(id)
             ? filters.object_id.filter(id => id !== id)
             : [...filters.object_id, id];
@@ -170,8 +169,7 @@ export default function RfqsInfo(){
         setShowCategoryList(false)
     }
 
-    const handleSetCategoryIds = (e:React.MouseEvent<HTMLDivElement>,id:number) =>{
-        e.stopPropagation();
+    const handleSetCategoryIds = (id:number) =>{
         const category_ids = filters.category_id.includes(id)
             ? filters.category_id.filter(item => item !== id)
             : [...filters.category_id, id];
@@ -193,14 +191,6 @@ export default function RfqsInfo(){
         setShowDateInputs(true)
     }
 
-    // const handleAddSelectCat = (cat: Category) => {
-    //     setSelectedCat(prev=>[...prev, cat])
-    //     if (selectedIds.includes(cat.id)) return;
-
-    //     setFilter('category')
-    // };
-
-
     return(
         <div className={cls.rfqsInfo}>
             <div className={cls.rfqsInfoInner}>
@@ -219,16 +209,21 @@ export default function RfqsInfo(){
                                 {sortBy == 'deadline' && 'По срокам сдачи'}
                             </span>
                             {showSortBy && 
-                            <DropDownMenu sortByList={sortByList} setSortBy={handleSetSortBy} onClose={handleCloseSortBy}/>
+                            <DropDownMenu 
+                                sortByList={sortByList} 
+                                setSortBy={handleSetSortBy} 
+                                onClose={handleCloseSortBy}
+                            />
                             }
                         </FilterButton>
                         <FilterButton onClick={()=>{handleShowStatuses()}}>
                             <span>Статусы</span>
+                            {filters.status.length !==0 && <Counter className={cls.counter} value={filters.status.length}/>}
                             <ChevronDropDownIcon />
                             {showStatus &&
-                            <RfqsFiltersListDropDown 
+                            <DropDownMenu 
                                 statuses={statuses} 
-                                onSelect={handleSetStatus} 
+                                setStatus={handleSetStatus} 
                                 onClose={handleCloseStatuses}
                             />
                             
@@ -236,25 +231,25 @@ export default function RfqsInfo(){
                         </FilterButton>
                         <FilterButton onClick={handleShowObjectsList}>
                             <span>Объекты</span>
+                            {filters.object_id.length !==0 && <Counter className={cls.counter} value={filters.object_id.length}/>}
                             <ChevronDropDownIcon />
                             {showObjectsList && 
-                            <RfqsFiltersListDropDown 
+                            <DropDownMenu 
                                 objects={objects.data?.data} 
-                                onSelectId={handleSetObjectIds} 
+                                selectObjectId={handleSetObjectIds} 
                                 onClose={handleCloseObjectsList}
-                            />
-                            }
+                            />}
                         </FilterButton>
                         <FilterButton onClick={handleToShowCategoryList}>
                             <span>Категория</span>
+                            {filters.category_id.length !==0 && <Counter className={cls.counter} value={filters.category_id.length}/>}
                             <ChevronDropDownIcon />
                             {showCategoryList && 
-                            <RfqsFiltersListDropDown 
+                            <DropDownMenu 
                                 categories={categories.data?.categories} 
-                                onSelectCat={handleSetCategoryIds} 
+                                selectCategory={handleSetCategoryIds} 
                                 onClose={handleToCloseCategoryList}
-                            />
-                            }
+                            />}
                         </FilterButton>
                         {!showDateInputs &&
                         <FilterButton onClick={handleToShowInputDates}>
@@ -294,14 +289,21 @@ export default function RfqsInfo(){
                             <SearchIcon />
                         </div>
                         {showSearchBy && 
-                        <ul className={cls.searchByList}>
-                            <li onClick={(e)=>handleSetShowSearchBy(e,'number')}>По номеру заявки</li>
-                            <li onClick={(e)=>handleSetShowSearchBy(e,'title')}>По наименованию заявки</li>
-                        </ul>}
+                        <DropDownMenu 
+                            searchBy={searchByList}
+                            selectSearchBy={handleSetShowSearchBy}
+                            onClose={()=>setShowSearchBy(false)}
+                        />}
                     </button>
                 </div>
                 {hasFilters && 
-                (<RfqsFiltersBar onReset={handleResetFilter} filters={filters} setFilter={setFilter}/>)}
+                (<RfqsFiltersBar 
+                    categories={categories.data}
+                    objects={objects.data}
+                    onReset={handleResetFilter} 
+                    filters={filters} 
+                    setFilter={setFilter}
+                />)}
 
                 <RfqsList rfqsList={rfqs.data.data}/>
             </div>
