@@ -1,0 +1,58 @@
+.dealsList{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: stretch;
+}
+.dealItem{
+    display: flex;
+    height: 68px;
+    padding: 12px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 20px;
+    background: var(--bg-white);
+}
+.left{
+    display: flex;
+    align-items: flex-start;
+    flex: 1 0 0;
+}
+.dealsTitle{
+    display: flex;
+    width: 444px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+.dealsTitle > p{
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px
+}
+.dealsTitle > div{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 16px;
+}
+.dealsTitle > div > span:nth-child(2){
+    color: var(--content-secondary);
+}
+.right{
+    display: flex;
+    width: 276px;
+    align-items: center;
+}
+.statusWrapper{
+    display: flex;
+    justify-content: start;
+    width: 236px;
+}
+.statusWrapper > span{
+    width: fit-content;
+    font-variant-numeric: lining-nums tabular-nums;
+
+}

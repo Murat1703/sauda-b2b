@@ -299,3 +299,7 @@ type SupplierResItemItemUnit = {
     name: string,
     code: string
 }
+
+export type CancelResponse = {
+    reason_text: string,
+}

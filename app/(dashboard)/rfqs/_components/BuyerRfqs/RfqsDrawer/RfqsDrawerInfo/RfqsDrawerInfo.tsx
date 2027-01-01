@@ -8,23 +8,31 @@ import { formatDateTime } from '@/components/shared/lib/date/formatDateTime'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
 import { formatRelativeDate } from '@/components/shared/lib/date/formatRelativeDate'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
+import { useState } from 'react'
 
 type Props = { 
     rfq: RfqsItem
 }
 
 export default function RfqsDrawerInfo({rfq}:Props){
+
+    const [showInfo, setShowInfo] = useState(false);
+    const [showDetails, setShowDetails] = useState(false)
+
     return(
         <>
         <RfqsDrawerItem>
-            <div className={cls.titleBlock}>
+            <div className={cls.titleBlock} onClick={()=>setShowInfo(!showInfo)}>
                 <Title as="h4" size='md'>
                     О заявке
                 </Title>
-                <button>
+                <button style={{
+                    rotate: showInfo? '180deg': '0deg'
+                }}>
                     <ChevronDropDownIcon/>
                 </button>
             </div>
+            {showInfo && 
             <div className={cls.content}>
                 <div className={cls.details}>
                     <div className={cls.left}>
@@ -135,17 +143,20 @@ export default function RfqsDrawerInfo({rfq}:Props){
                         </div>
                     </RfqsDrawerDetails>
                 </div>
-            </div>
+            </div>}
         </RfqsDrawerItem>
         <RfqsDrawerItem>
-            <div className={cls.titleBlock}>
+            <div className={cls.titleBlock} onClick={()=>setShowDetails(!showDetails)}>
                 <Title as="h4" size='md'>
                     Предмет закупки
                 </Title>
-                <button>
+                <button style={{
+                    rotate: showDetails? '180deg': '0deg'
+                }}>
                     <ChevronDropDownIcon/>
                 </button>
             </div>
+            {showDetails && 
             <table className={cls.infoTable}>
                 <thead>
                     <tr>
@@ -169,7 +180,7 @@ export default function RfqsDrawerInfo({rfq}:Props){
                         </tr>
                     ))}
                 </tbody>
-            </table>
+            </table>}
         </RfqsDrawerItem>
         </>
     )

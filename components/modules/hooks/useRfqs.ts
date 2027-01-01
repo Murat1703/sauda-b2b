@@ -108,6 +108,28 @@ export function useRfqsItemComparison(
 
 }
 
+export function useRfqsItemDeals(
+    id?: number | null,
+) {
+    const rfqsItemDeals = useQuery({
+        queryKey: ['rfqs', 'deals', id, 'deals'],
+
+        queryFn: ({signal}) => {
+            if (id == null) {
+                throw new Error('Не указан ID заявки');
+            }
+
+            return rfqsApi.getRfqItemDeals(id, signal);
+        },
+
+        enabled: id != null,
+        staleTime: 60_000,
+    });    
+
+    return {rfqsItemDeals}
+
+}
+
 export function useCreateRfqs(){
     const queryClient = useQueryClient();
 

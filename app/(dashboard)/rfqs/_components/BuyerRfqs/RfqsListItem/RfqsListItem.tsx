@@ -22,9 +22,9 @@ type rfqListItemProps = {
 }
 
 
-export default function RfqsListItem ({rfq, openDrawer, showDeleteDraftModal}:rfqListItemProps){  
+export default function RfqsListItem ({
+    rfq, openDrawer, showDeleteDraftModal}:rfqListItemProps){  
     return(
-        <>
         <li className={cls.listItem} onClick={()=>openDrawer(rfq.id)}>
             <div className={cls.left}>
                 <div className={cls.rfqsInfo}>
@@ -54,18 +54,18 @@ export default function RfqsListItem ({rfq, openDrawer, showDeleteDraftModal}:rf
                 </div>
             </div>
             <div className={cls.right} onClick={(e)=>e.stopPropagation()}>
-                {rfq.status.value == 'draft' && <RfqDraftActions rfq={rfq} showDeleteDraftModal={()=>showDeleteDraftModal?.(rfq.id)}/>}
+                {rfq.status.value == 'draft' && 
+                <RfqDraftActions rfq={rfq} showDeleteDraftModal={()=>showDeleteDraftModal?.(rfq.id)}/>}
                 {rfq.status.value == 'closed' && <RfqClosedActions rfq={rfq}/>}
                 {rfq.status.value == 'on_approval' && <RfqApprovalActions rfq={rfq}/>                }
                 {rfq.status.value == 'deal_approval' && <RfqDealApprovalActions rfq={rfq}/>                }
                 {rfq.status.value == 'summarizing' && <RfqSummarizingActions rfq={rfq}/>
                 }
-                {rfq.status.value == 'cancelled' && <RfqCancelledACtions rfq={rfq} />}
+                {rfq.status.value == 'cancelled' && <RfqCancelledACtions rfq={rfq} openDrawer={()=>openDrawer(rfq.id)}/>}
                 {rfq.status.value == 'collecting' && <RfqCollectingActions rfq={rfq}/>
                 }
                 {rfq.status.value == 'rejected' && <RfqRejectedActions rfq={rfq}/>}
             </div>
         </li>
-        </>
     )
 }

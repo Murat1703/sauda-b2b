@@ -1,12 +1,12 @@
 'use client';
 
-import { useQuery, QueryClient, keepPreviousData } from '@tanstack/react-query';
+import { useQuery, useQueryClient, keepPreviousData, useMutation } from '@tanstack/react-query';
 import { responsesApi } from '@/api/responses.api';
-import { SupplierResponseParams } from '../types/responses.types';
+import { CancelResponse, SupplierResponseParams } from '../types/responses.types';
 
 export function useResponses(id:number | null) {
     const response =  useQuery({
-        queryKey: ['responses', 'detail', id],
+        queryKey: ['responses'],
 
         queryFn: ({ signal }) => {
             if (id == null) {
@@ -20,6 +20,26 @@ export function useResponses(id:number | null) {
         staleTime: 30_000,
     });
     return {response}
+}
+
+export function useCancelResponseItem (){
+
+    const queryClient = useQueryClient();
+
+    const cancelResponse = useMutation({
+        mutationKey: ['responses'],
+
+        mutationFn: ({id, text}: {text:CancelResponse, id:number}) =>
+            responsesApi.rejectResponse(id, text),
+
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({
+                queryKey: ['responses']
+            });
+        }
+    });
+
+    return { cancelResponse };
 }
 
 export function useSupplierResponses (params: SupplierResponseParams, signal?: AbortSignal){

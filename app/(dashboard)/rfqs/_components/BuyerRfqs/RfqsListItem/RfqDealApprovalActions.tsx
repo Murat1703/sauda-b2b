@@ -3,6 +3,7 @@ import cls from './RfqsListItem.module.css'
 import StatusBadge from '@/components/shared/ui/StatusBadge'
 import { ShowMoreIcon, HandShakeIcon } from '@/components/shared/ui/icons'
 import Link from 'next/link'
+import Tooltip from '@/components/shared/ui/Tooltip'
 
 type Props = {
     rfq: RfqsItem
@@ -14,6 +15,7 @@ export default function RfqDealApprovalActions({rfq}:Props){
                 <StatusBadge status={rfq.status}/>
                 <button className={cls.actionBtn}>
                     <ShowMoreIcon />
+                    <Tooltip text='К заявке'/>
                 </button>
             </div>
             <ul className={cls.selectedInfo}>

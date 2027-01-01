@@ -5,6 +5,7 @@ export const rfqsDrawerFilters = [
     'info',
     'reviews',
     'responses',
+    'deals'
 ] as const;
 
 
@@ -20,5 +21,9 @@ export const tabs: TabItem<RfqsDrawerFilter>[] = [
     {
         value: 'responses',
         label: 'Отклики',
+    },
+    {
+        value: 'deals',
+        label: 'Сделки',
     },
 ];

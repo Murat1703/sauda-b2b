@@ -235,7 +235,7 @@ import { DeliveryGroupItem, Unit } from "./responses.types"
         search_by: string,
     }
 
-    export type RfqsDrawerFilter  =  'info' | 'reviews' | 'responses';
+    export type RfqsDrawerFilter  =  'info' | 'reviews' | 'responses' | 'deals';
 
     export type RfqsViewsParams = {
         current_page?: number,
@@ -426,4 +426,26 @@ type RfqsSupplierItemRfq = {
     created_at: string,
     buyer: [],
     
+}
+
+export type RfqItemDealsResponse = {
+    deals: RfqItemDeal[]
+}
+
+type RfqItemDeal = {
+    id:number, 
+    number: string, 
+    status: RfqsStatus,
+    supplier: RfqItemDealSupplier
+}
+
+type RfqItemDealSupplier = {
+    id:number, 
+    number: string, 
+    type: string, 
+    name: string, 
+    bin: string | null,
+    logo_url: string | null,
+    city: string, 
+    rating: number | null
 }

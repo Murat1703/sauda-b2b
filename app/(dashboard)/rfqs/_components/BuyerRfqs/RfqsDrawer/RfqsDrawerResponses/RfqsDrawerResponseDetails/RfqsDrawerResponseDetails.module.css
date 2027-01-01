@@ -116,8 +116,11 @@
 .responseInfoTableFooter > button{
     background: var(--bg-secondary);
     color: var(--content-primary);
+    padding: 9px 16px;
+    border-radius: 15px;
     font-size: 16px;
     line-height: 22px;
+    gap: 6px;
 }
 .responseInfoTableFooter > button:last-child{
     background-color: var(--bg-accent);

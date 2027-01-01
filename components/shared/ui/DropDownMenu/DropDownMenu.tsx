@@ -4,7 +4,11 @@ import { Fragment, useRef } from 'react'
 import { Category } from '@/components/modules/types/responses.types';
 import { ObjectItem } from '@/components/modules/types/objects.type';
 
-
+type rfqReject = {
+    id:number, 
+    context: string,
+    name: string
+}
 type searchBy = {
     value: string, 
     label: string
@@ -21,8 +25,10 @@ type Props ={
     setStatus?: (label:string)=>void,
     objects?: ObjectItem[],
     selectObjectId?: (id:number)=>void,
+    rfq_rejects?: rfqReject[],
+    setRejectItem?: (value:string)=>void
 }
-export default function DropDownMenu({objects, selectObjectId, statuses, setStatus, sortByList, setSortBy, searchBy, selectSearchBy, categories, onClose, selectCategory}:Props){
+export default function DropDownMenu({rfq_rejects, objects, selectObjectId, statuses, setStatus, sortByList, setSortBy, searchBy, selectSearchBy, categories, onClose, selectCategory, setRejectItem}:Props){
 
     const dropDownRef = useRef<HTMLUListElement>(null);
     useClickOutside(dropDownRef, onClose);
@@ -54,6 +60,11 @@ export default function DropDownMenu({objects, selectObjectId, statuses, setStat
             {objects && objects.map((object)=>(
                 <li key={object.id} onClick={(e)=>{e.stopPropagation();selectObjectId?.(object.id)}}>
                     {object.name}
+                </li>
+            ))}
+            {rfq_rejects && rfq_rejects.map((reject)=>(
+                <li key={reject.id} onClick={(e)=>{e.stopPropagation();setRejectItem?.(reject.name)}}>
+                    {reject.name}
                 </li>
             ))}
         </ul>

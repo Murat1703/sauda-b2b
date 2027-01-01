@@ -28,7 +28,7 @@ export default function RfqsList({rfqsList}:RfqsListProps){
         setDeletedId(null)
     }
 
-    console.log('list = ',rfqsList)
+    console.log(rfqsList)
     return(
         <>
         <ul className={cls.rfqsList}>

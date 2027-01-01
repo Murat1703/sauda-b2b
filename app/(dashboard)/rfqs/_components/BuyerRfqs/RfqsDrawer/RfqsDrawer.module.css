@@ -17,11 +17,17 @@
 }
 .drawerInner{
     align-self: stretch;
-    padding: 0 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;
     height: calc(100% - 142px);
+}
+.drawerInner.bg{
+    background: var(--border-thin);
+}
+.drawerInner > div:nth-child(1){
+    background: var(--bg-white);
+    padding: 0 24px;
 }
 .drawerFooter{
     display: flex;
@@ -32,10 +38,15 @@
     background: var(--bg-white)
 }
 .drawerFooter > button{
+    padding: 9px 16px;
     background: #E3E5E2;
+    font-size: 16px;
+    line-height: 22px;
+    border-radius: 15px;
     color: var(--content-primary);
 }
 .tabContent{
+    padding: 0 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;

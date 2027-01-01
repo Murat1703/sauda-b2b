@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import { ResponsesResponse, SupplierResponseItemContenRes, SupplierResponseParams, SupplierResponsesResponse } from '@/components/modules/types/responses.types';
+import { CancelResponse, ResponsesResponse, SupplierResponseItemContenRes, SupplierResponseParams, SupplierResponsesResponse } from '@/components/modules/types/responses.types';
 import { SupplierResponses } from '@/app/(dashboard)/suppliers/supplier.responses.type';
 
 
@@ -8,6 +8,14 @@ export const responsesApi = {
         const response = await api.get<ResponsesResponse>(
             `procurement/responses/${id}`,
             {signal}
+        );
+        return response.data;
+    },
+
+    async rejectResponse(id:number, text:CancelResponse, signal?: AbortSignal){
+        const response = await api.post(
+            `procurement/responses/${id}/reject`,
+            text, {signal}
         );
         return response.data;
     },

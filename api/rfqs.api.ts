@@ -1,5 +1,5 @@
 import { api } from '@/components/shared/api/client';
-import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItemResponse } from '@/components/modules/types/rfqs.types';
+import type { RfqsParams, RfqsResponse, RfqsViewsParams, RfqsViewsResponse, RfqsResponseTabResponse, RfqItemComparisonResponse, RfqsItemResponse, RfqItemDealsResponse } from '@/components/modules/types/rfqs.types';
 import type { RfqsDraft } from '@/components/modules/types/rfq-form.types';
 import { RfqsSupplierParams, RfqsSupplierResponse, SupplierRfqItemResponse } from '@/components/modules/types/rfqs.supplier.types';
 
@@ -47,6 +47,14 @@ export const rfqsApi = {
         );
         return response.data;
     }, 
+    async getRfqItemDeals(id:number, signal?:AbortSignal){
+        const response = await api.get<RfqItemDealsResponse>(
+            `/procurement/rfqs/${id}/deals`,
+            {signal}
+        );
+        return response.data;
+
+    },
     async postRfqs(body: RfqsDraft, signal?: AbortSignal){
         const response = await api.post<RfqItemComparisonResponse>(
             `/procurement/rfqs`,

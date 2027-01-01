@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { formatNumber } from '@/components/shared/lib/counts/formatNumber'
 import Button from '@/components/shared/ui/Button'
 import { CancelIcon, CheckIcon, EditIcon } from '@/components/shared/ui/icons'
+import RfqsDrawerResposnseCancel from '../RfqsDrawerResposnseCancel'
 
 type Props ={
     responseItem : ResponseItem
@@ -14,6 +15,8 @@ type Props ={
 export default function RfqsDrawerResponseDetails({responseItem}: Props){
 
     const [isActive, setIsActive] = useState(false)
+
+    const [showCancelModal, setShowCancelModal] = useState(false)
 
     const handleToggleIsActive = () =>{
         setIsActive(!isActive)
@@ -77,7 +80,7 @@ export default function RfqsDrawerResponseDetails({responseItem}: Props){
                 </table>
             </div>
             <div className={cls.responseInfoTableFooter}>
-                <Button>
+                <Button onClick={()=>setShowCancelModal(true)}>
                     <CancelIcon />
                     <span>Отклонить</span>
                 </Button>
@@ -90,6 +93,7 @@ export default function RfqsDrawerResponseDetails({responseItem}: Props){
                     <span>Выбрать предложение</span>
                 </Button>
             </div>
+            {showCancelModal && <RfqsDrawerResposnseCancel responseItem={responseItem} onClose={()=>setShowCancelModal(false)}/>}
         </div>
     )
 }

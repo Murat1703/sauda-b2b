@@ -173,10 +173,19 @@
     align-items: center;
     border-radius: 48px;
     width: 40px;
+    position: relative;
     height: 40px;
 }
 .actionBtn:hover{
     background: var(--hover-low)
+}
+.actionBtn > div:last-child{
+    display: none;
+}
+.actionBtn:hover > div:last-child{
+    display: flex;
+    margin-left: 0;
+    margin-top: -40px;
 }
 .approval{
     display: flex;

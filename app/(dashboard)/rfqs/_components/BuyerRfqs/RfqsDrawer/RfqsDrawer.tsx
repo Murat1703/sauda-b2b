@@ -13,6 +13,7 @@ import { useCancelRfq, useDownloadRfq, useRfqsItem, useRfqsItemResonses } from '
 import RfqsDrawerResponses from './RfqsDrawerResponses';
 import { isAxiosError } from 'axios';
 import Drawer from '@/components/shared/ui/Drawer';
+import RfqsDrawerDeals from './RfqsDrawerDeals';
 
 type RfqsDrawerProps = {
     id: number ,
@@ -23,24 +24,37 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
     const {rfqsItem} = useRfqsItem(id);
 
     const {cancelRfq} = useCancelRfq();
-
     const { downloadRfq } = useDownloadRfq();
-
     
     const { activeTab, setActiveTab } = useQueryTab(
             'info',
             rfqsDrawerFilters,
     );
-    
-  if (!rfqsItem.data) return <span>Загрузка</span>
-
-
-  const rfqsTabs = tabs.map(tab => ({
-      ...tab,
-      count: tab.value== 'reviews' ? rfqsItem?.data?.rfq.stats?.views_count: tab.value == 'responses' ? rfqsItem?.data?.rfq.stats?.responses_count: 0 
-  }));
-
+    if (rfqsItem.isLoading) return <span>Загрузка деталей...</span>
+    if (rfqsItem.isError) return <span>{rfqsItem.error.message}</span>
     if (!rfqsItem.data) return
+    
+    console.log(rfqsItem.data);
+    const hasDeals = (rfqsItem.data.rfq.deals.length ?? 0) > 0;
+
+    // const rfqsTabs = tabs.map(tab => ({
+    //   ...tab,
+    //   count: tab.value== 'reviews' ? rfqsItem?.data?.rfq.stats?.views_count: tab.value == 'responses' ? rfqsItem?.data?.rfq.stats?.responses_count: 0 
+    // }));
+
+    const rfqsTabs = tabs
+    .filter(tab => tab.value !== 'deals' || hasDeals)
+    .map(tab => ({
+        ...tab,
+        count:
+            tab.value === 'reviews'
+                ? rfqsItem.data.rfq.stats?.views_count ?? 0
+                : tab.value === 'responses'
+                    ? rfqsItem.data.rfq.stats?.responses_count ?? 0
+                    : tab.value === 'deals'
+                        ? rfqsItem.data.rfq.deals?.length ?? 0
+                        : 0
+    }));
 
 
 
@@ -64,7 +78,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     <CloseIcon />
                 </button>
             </div>
-            <div className={cls.drawerInner}>
+            <div className={`${cls.drawerInner} ${activeTab!=='info'?cls.bg:''}`}>
                 <Tabs 
                     items={rfqsTabs}
                     value={activeTab}
@@ -74,6 +88,7 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     {activeTab=='info' && <RfqsDrawerInfo rfq={rfqsItem.data.rfq}/>}
                     {activeTab=='reviews' && <RfqsDrawerViews id={id}/>}
                     {activeTab=='responses' && <RfqsDrawerResponses id={id}/>}
+                    {(activeTab=='deals' && hasDeals) && <RfqsDrawerDeals id={id}/>}
                     <RfqsDelivery rfq={rfqsItem.data.rfq}/>
                     <RfqsAttachments rfq={rfqsItem.data.rfq}/>
                 </div>
@@ -98,7 +113,6 @@ export default function RfqsDrawer({id, onClose}:RfqsDrawerProps){
                     <span>Скачать пакет документов</span>
                 </Button>
             </div>
-
         </Drawer>
     )
 }

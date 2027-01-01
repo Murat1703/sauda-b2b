@@ -4,21 +4,26 @@ import Title from "@/components/shared/ui/Title"
 import RfqsDrawerItem from "../RfqsDrawerItem"
 import { ChevronDropDownIcon, ClockIcon, DeliveryIcon, PaymentIcon } from "@/components/shared/ui/icons"
 import { formatUniversalDate } from "@/components/shared/lib/date/formatUniversalDate"
+import { useState } from "react"
 
 type Props = {
     rfq: RfqsItem
 }
 export default function RfqsDelivery({rfq}:Props){
+
+    const [showDetails, setShowDetails] = useState(false)
+
     return(
         <RfqsDrawerItem>
-            <div className={cls.titleBlock}>
+            <div className={cls.titleBlock} onClick={()=>setShowDetails(!showDetails)}>
                 <Title as="h3" size='md'>
                     Условия доставки и оплаты
                 </Title>
-                <button>
+                <button style={{rotate: showDetails? '180deg': '0deg'}}>
                     <ChevronDropDownIcon />
                 </button>
             </div>
+            {showDetails && 
             <div className={cls.deliveryContent}>
                 <div className={cls.deliveryTime}>
                     <ClockIcon />
@@ -46,7 +51,7 @@ export default function RfqsDelivery({rfq}:Props){
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>}
         </RfqsDrawerItem>
     )
 }

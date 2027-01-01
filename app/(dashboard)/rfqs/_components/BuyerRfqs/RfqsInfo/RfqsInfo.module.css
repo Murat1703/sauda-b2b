@@ -22,7 +22,7 @@
 }
 .searchWrapper{
     display: flex;
-    width: 400px;
+    width: 360px;
     padding: 7px 10px 7px 12px;
     align-items: center;
     gap: 12px;

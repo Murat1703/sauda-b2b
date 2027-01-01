@@ -260,12 +260,12 @@ export default function RfqsInfo(){
                         {showDateInputs &&
                         <>
                         <FilterButton onClick={()=>createdFromRef.current?.showPicker()} className={cls.dateInputWrapper}>
-                            <span>{filters.created_from?formatUniversalDate(filters.created_from): 'Выберите дату создания' }</span>
+                            <span>{filters.created_from?formatUniversalDate(filters.created_from): 'Дата с' }</span>
                             <CalendarIcon />
                             <input type='date' ref={createdFromRef} value={filters.created_from} max={filters.created_to || undefined} onChange={(e)=>setFilter('created_from', e.target.value)}/>
                         </FilterButton>
                         <FilterButton className={cls.dateInputWrapper} onClick={()=>createdToRef.current?.showPicker()}>
-                            <span>{filters.created_to?formatUniversalDate(filters.created_to): 'Выберите дату дедлайна' }</span>
+                            <span>{filters.created_to?formatUniversalDate(filters.created_to): 'Дата по' }</span>
                             <CalendarIcon />
                             <input 
                                 type='date' 
@@ -283,7 +283,7 @@ export default function RfqsInfo(){
                             <ChevronDropDownIcon />
                         </div>
                         <div>
-                            <input value={filters.q} onChange={(e)=>setFilter('q', e.target.value)}/>
+                            <input placeholder='Поиск' value={filters.q} onChange={(e)=>setFilter('q', e.target.value)}/>
                         </div>
                         <div>
                             <SearchIcon />
